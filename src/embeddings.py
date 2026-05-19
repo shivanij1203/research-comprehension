@@ -24,6 +24,26 @@ from sentence_transformers import SentenceTransformer
 EMBED_MODEL = "BAAI/bge-small-en-v1.5"
 EMBED_DIM = 384
 
+# Lazily-loaded shared model for one-off text embedding (schema induction, etc.)
+_text_model: SentenceTransformer | None = None
+
+
+def embed_texts(texts: list[str]) -> np.ndarray:
+    """Embed short texts into normalized vectors. Lazy-loads the model once.
+
+    Used by schema induction to match entity-type descriptions across runs.
+    No API cost — the model runs locally.
+    """
+    global _text_model
+    if not texts:
+        return np.zeros((0, EMBED_DIM), dtype=np.float32)
+    if _text_model is None:
+        _text_model = SentenceTransformer(EMBED_MODEL)
+    embeddings = _text_model.encode(
+        texts, normalize_embeddings=True, show_progress_bar=False
+    )
+    return np.array(embeddings, dtype=np.float32)
+
 
 class SectionIndex:
     """FAISS index over section embeddings, with SQLite-backed metadata."""
