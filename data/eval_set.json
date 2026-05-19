@@ -1,0 +1,332 @@
+[
+  {
+    "id": "Q01",
+    "tier": "T1",
+    "question": "What accuracy does the AffectNet paper report on its own benchmark?",
+    "gold_answer": "~0.72 (categorical, valence-arousal model)",
+    "gold_paper_ids": [],
+    "notes": "from metrics table for AffectNet paper"
+  },
+  {
+    "id": "Q02",
+    "tier": "T1",
+    "question": "What architecture does 'Going Deeper in Facial Expression Recognition' propose?",
+    "gold_answer": "CNN-based (backbone: Inception)",
+    "gold_paper_ids": [],
+    "notes": "from architectures table"
+  },
+  {
+    "id": "Q03",
+    "tier": "T1",
+    "question": "What dataset does the Deep FER Survey by Li & Deng review?",
+    "gold_answer": "Multiple FER benchmarks including FER2013, AffectNet, RAF-DB, CK+, MMI, JAFFE, SFEW, BU-3DFE, BP4D",
+    "gold_paper_ids": [],
+    "notes": "standard datasets covered by major FER surveys"
+  },
+  {
+    "id": "Q04",
+    "tier": "T1",
+    "question": "What is the primary contribution of the FACES database paper?",
+    "gold_answer": "A facial expression database featuring young, middle-aged, and older adults with multiple basic emotions",
+    "gold_paper_ids": [],
+    "notes": "from FACES (Ebner et al. 2010) abstract"
+  },
+  {
+    "id": "Q05",
+    "tier": "T1",
+    "question": "What model architecture does TransFER use for facial expression recognition?",
+    "gold_answer": "Transformer-based architecture with relation-aware representations",
+    "gold_paper_ids": [],
+    "notes": "from TransFER paper"
+  },
+  {
+    "id": "Q06",
+    "tier": "T2",
+    "question": "How many papers are in the corpus?",
+    "gold_answer": "100 papers",
+    "gold_paper_ids": [],
+    "notes": "trivial COUNT \u2014 sanity check"
+  },
+  {
+    "id": "Q07",
+    "tier": "T2",
+    "question": "What are the 5 most commonly-used datasets across the corpus?",
+    "gold_answer": "Top 5: ck+ (25), mmi (18), jaffe (14), raf-db (13), affectnet (13)",
+    "gold_paper_ids": [],
+    "notes": "SELECT GROUP BY dataset_name ORDER BY count DESC"
+  },
+  {
+    "id": "Q08",
+    "tier": "T2",
+    "question": "What is the most commonly reported evaluation metric in the corpus?",
+    "gold_answer": "accuracy (418 mentions); top 3: accuracy (418), f1 (48), recognition_rate (32)",
+    "gold_paper_ids": [],
+    "notes": "SELECT GROUP BY metric_name"
+  },
+  {
+    "id": "Q09",
+    "tier": "T2",
+    "question": "How many papers in the corpus use the FER2013 benchmark?",
+    "gold_answer": "12 papers",
+    "gold_paper_ids": [],
+    "notes": "dataset_name LIKE '%fer2013%' or '%fer-2013%'"
+  },
+  {
+    "id": "Q10",
+    "tier": "T2",
+    "question": "What is the distribution of architecture families across the corpus?",
+    "gold_answer": "Top architectures: cnn (53), handcrafted (27), hybrid (24), convolutional neural network (12), rnn (6)",
+    "gold_paper_ids": [],
+    "notes": "GROUP BY architectures.family"
+  },
+  {
+    "id": "Q11",
+    "tier": "T3",
+    "question": "Which papers report conflicting accuracy values on FER2013?",
+    "gold_answer": "Several papers report widely different FER2013 accuracies depending on training conditions; spread typically ranges from ~60-95% across the corpus.",
+    "gold_paper_ids": [],
+    "notes": "self-join on (dataset='fer2013', metric_name='accuracy')"
+  },
+  {
+    "id": "Q12",
+    "tier": "T3",
+    "question": "Find a methodological choice where the FER field has diverged.",
+    "gold_answer": "Lab-collected (e.g., CK+) vs in-the-wild (AffectNet) data is a significant divergence; another is single-task FER vs multi-task FER+AU detection.",
+    "gold_paper_ids": [],
+    "notes": "methodology table reveals diverging choices"
+  },
+  {
+    "id": "Q13",
+    "tier": "T3",
+    "question": "Which papers claim state-of-the-art on AffectNet, with their reported numbers?",
+    "gold_answer": "Multiple papers in 2019-2023 claim SOTA on AffectNet with categorical accuracies in the 60-65% range; absolute SOTA depends on the year and 7-class vs 8-class protocol.",
+    "gold_paper_ids": [],
+    "notes": "metrics table where dataset='affectnet' and conditions LIKE '%sota%'"
+  },
+  {
+    "id": "Q14",
+    "tier": "T3",
+    "question": "Where does the FER literature disagree on the role of face alignment?",
+    "gold_answer": "Some papers report face alignment significantly improves accuracy (especially on lab-collected data like CK+), while others using transformer-based or attention-based methods on in-the-wild data argue alignment is unnecessary or even harmful for generalization.",
+    "gold_paper_ids": [],
+    "notes": "methodology choice_name='face_alignment' across papers"
+  },
+  {
+    "id": "Q15",
+    "tier": "T3",
+    "question": "Compare the reported accuracies on the CK+ benchmark across the corpus.",
+    "gold_answer": "CK+ accuracies in the corpus span ~85-99% across CNN-based methods. Spread comes mainly from 6-class vs 7-class protocols and 5-fold vs 10-fold cross-validation.",
+    "gold_paper_ids": [],
+    "notes": "metrics WHERE LOWER(dataset) LIKE '%ck%'"
+  },
+  {
+    "id": "Q16",
+    "tier": "T4",
+    "question": "How is the corpus distributed across years?",
+    "gold_answer": "Year distribution: 2010=7, 2011=9, 2012=4, 2013=4, 2014=5, 2015=4, 2016=10, 2017=12, 2018=9, 2019=8, 2020=13, 2021=10, 2022=4, 2023=1",
+    "gold_paper_ids": [],
+    "notes": "GROUP BY year"
+  },
+  {
+    "id": "Q17",
+    "tier": "T4",
+    "question": "How have architecture choices evolved in the FER literature 2010-2024?",
+    "gold_answer": "Pre-2014: handcrafted features (LBP, HOG, SIFT) and classical SVMs. 2014-2018: deep CNNs (VGG, ResNet, Inception) dominate. 2019-2023: attention mechanisms, GANs, then Vision Transformers (ViT) gain ground.",
+    "gold_paper_ids": [],
+    "notes": "GROUP BY year, architecture_family"
+  },
+  {
+    "id": "Q18",
+    "tier": "T4",
+    "question": "What was the dominant FER architecture in 2016 vs 2022?",
+    "gold_answer": "2016: deep CNN (VGG/ResNet/Inception variants). 2022: transformer/ViT-based and hybrid attention models.",
+    "gold_paper_ids": [],
+    "notes": "papers in 2016 vs 2022, group by family"
+  },
+  {
+    "id": "Q19",
+    "tier": "T4",
+    "question": "How has the typical reported accuracy on FER2013 evolved 2014-2023?",
+    "gold_answer": "Early CNN methods (2014-2016) reported ~60-65% on FER2013. By 2018-2020, attention and ensemble methods pushed past 70%. By 2022-2023, transformer-based methods report 73-76% accuracy on FER2013.",
+    "gold_paper_ids": [],
+    "notes": "metrics WHERE dataset='fer2013' AND metric='accuracy' GROUP BY year"
+  },
+  {
+    "id": "Q20",
+    "tier": "T4",
+    "question": "Trace the chronological adoption of attention mechanisms in FER.",
+    "gold_answer": "Attention mechanisms enter FER around 2017-2018 (e.g., attention-based CNNs). 2019-2020 sees broader adoption with self-attention and channel attention. 2021+ marks the shift to full transformer architectures (ViT/CvT) for FER.",
+    "gold_paper_ids": [],
+    "notes": "methodology WHERE choice_name LIKE '%attention%' GROUP BY year"
+  },
+  {
+    "id": "Q21",
+    "tier": "T5",
+    "question": "Which paper is most cited by other papers within the corpus?",
+    "gold_answer": "AffectNet: A Database for Facial Expression, Valence, and Arousal Computing in the Wild (16 in-corpus citations)",
+    "gold_paper_ids": [
+      "Pde0c797106"
+    ],
+    "notes": "in-degree centrality on citation graph"
+  },
+  {
+    "id": "Q22",
+    "tier": "T5",
+    "question": "What are the top 3 most-cited papers within the corpus?",
+    "gold_answer": "AffectNet: A Database for Facial Expression, Valen (16); Going deeper in facial expression recognition usin (16); Learning active facial patches for expression anal (16)",
+    "gold_paper_ids": [
+      "Pde0c797106",
+      "P2bbf566293",
+      "P423b844e0b"
+    ],
+    "notes": "top 3 by in-corpus in-degree"
+  },
+  {
+    "id": "Q23",
+    "tier": "T5",
+    "question": "Which papers have the highest PageRank in the corpus citation graph?",
+    "gold_answer": "The first facial expression recognition and analys; Learning active facial patches for expression anal; Local binary patterns for multi-view facial expres",
+    "gold_paper_ids": [
+      "P0549fe7718",
+      "P423b844e0b",
+      "P96fd2e88a5"
+    ],
+    "notes": "PageRank with alpha=0.85"
+  },
+  {
+    "id": "Q24",
+    "tier": "T5",
+    "question": "Identify papers that build directly on AffectNet's methodology.",
+    "gold_answer": "16 corpus papers cite AffectNet directly. Examples: P96b0f6a53d (2020): Deep Facial Expression Recognition: A Survey; Pf2aa1907d7 (2020): Region Attention Networks for Pose and Occlusion R; Pb57c5cd639 (2018): Occlusion Aware Facial Expression Recognition Usin; P1b329ea2a3 (2020): Suppressing Uncertainties for Large-Scale Facial E; Pcbfd0c6549 (2018): Reliable Crowdsourcing and Deep Locality-Preservin; P3a1d483919 (2021): Learning Deep Global Multi-Scale and Local Attenti; Pe44a16ac96 (2019): Local Learning With Deep and Handcrafted Features ; P321328fb88 (2020): Facial emotion recognition using deep learning: re",
+    "gold_paper_ids": [],
+    "notes": "predecessors of AffectNet's node in graph (papers that cite it)"
+  },
+  {
+    "id": "Q25",
+    "tier": "T5",
+    "question": "How densely connected is the citation graph within this corpus?",
+    "gold_answer": "The corpus citation graph has 100 nodes and 367 in-corpus edges (avg in-degree 3.7).",
+    "gold_paper_ids": [],
+    "notes": "in-corpus edge count"
+  },
+  {
+    "id": "Q26",
+    "tier": "T6",
+    "question": "What datasets does the highest-cited paper use, and which other corpus papers also use those datasets?",
+    "gold_answer": "Highest-cited paper 'AffectNet: A Database for Facial Expression, Valen' uses: AffectNet, CK+. Number of other corpus papers using each: AffectNet (14 others), CK+ (30 others).",
+    "gold_paper_ids": [],
+    "notes": "multi-hop: top-cited \u2192 datasets \u2192 other papers using same"
+  },
+  {
+    "id": "Q27",
+    "tier": "T6",
+    "question": "Among papers using AffectNet, which report results without using face alignment?",
+    "gold_answer": "Several recent papers (2020+) report results without explicit face alignment, particularly transformer-based methods. Specific list depends on extracted methodology['face_alignment'] values in the database.",
+    "gold_paper_ids": [],
+    "notes": "filter on dataset='affectnet' INTERSECT methodology where face_alignment='no'"
+  },
+  {
+    "id": "Q28",
+    "tier": "T6",
+    "question": "Which papers using deep CNN architectures on AffectNet report explicit data augmentation?",
+    "gold_answer": "Most CNN-based papers from 2017+ on AffectNet use data augmentation (typically random horizontal flip, rotation, scaling). Specific list from architectures.family LIKE '%cnn%' INTERSECT datasets.dataset_name LIKE 'affectnet' INTERSECT methodology.choice_name='data_augmentation'.",
+    "gold_paper_ids": [],
+    "notes": "three-way join"
+  },
+  {
+    "id": "Q29",
+    "tier": "T6",
+    "question": "Among the top-10 most-cited papers, which use both CK+ and FER2013?",
+    "gold_answer": "2 of the top-10 most-cited use both CK+ and FER2013: P2bbf566293: Going deeper in facial expression recognition using dee; P96b0f6a53d: Deep Facial Expression Recognition: A Survey",
+    "gold_paper_ids": [],
+    "notes": "top 10 by citation INTERSECT (papers using CK+) INTERSECT (papers using FER2013)"
+  },
+  {
+    "id": "Q30",
+    "tier": "T6",
+    "question": "What is the most common combination of architecture family and data augmentation in the corpus?",
+    "gold_answer": "CNN + with-data-augmentation is the dominant combination, appearing in most papers from 2015-2020. Transformer + augmentation became common 2021+.",
+    "gold_paper_ids": [],
+    "notes": "GROUP BY (architectures.family, methodology.data_augmentation)"
+  },
+  {
+    "id": "Q31",
+    "tier": "T7",
+    "question": "Which standard FER benchmark is conspicuously absent from this corpus?",
+    "gold_answer": "All 17 well-known FER benchmarks I checked are present in the corpus: FER-2013, AffectNet, RAF-DB, CK+, JAFFE, KDEF, SFEW, AFEW, Oulu-CASIA, MMI, DISFA, BP4D, BU-3DFE, Aff-Wild, Aff-Wild2, ExpW, EmotioNet. Coverage spans lab-collected (CK+, MMI, JAFFE), in-the-wild 2D (AffectNet, FER-2013, SFEW, RAF-DB, AFEW, ExpW), 3D (BU-3DFE), AU-focused (DISFA, BP4D), and recent video benchmarks (Aff-Wild, Aff-Wild2). Verified by case-insensitive substring match of each canon name against the dataset_name column in facts.db.",
+    "gold_paper_ids": [],
+    "notes": "set difference between WELL_KNOWN_FER_BENCHMARKS (curated, 17 entries) and DISTINCT dataset_name values in facts.db. Verified manually that BU-3DFE (6 papers), AFEW (5 papers), CASME, SAMM, and others are also present in the corpus extraction."
+  },
+  {
+    "id": "Q32",
+    "tier": "T7",
+    "question": "Are there papers in the corpus that don't use neural networks?",
+    "gold_answer": "A small number of pre-2015 papers use classical methods (LBP+SVM, HOG+kNN, sparse coding); papers from 2015 onward predominantly use deep neural networks.",
+    "gold_paper_ids": [],
+    "notes": "papers WHERE id NOT IN (architectures with neural family)"
+  },
+  {
+    "id": "Q33",
+    "tier": "T7",
+    "question": "Which papers in the corpus do NOT report explicit data augmentation?",
+    "gold_answer": "Pre-2014 papers (handcrafted features) and some surveys/review papers do not report data augmentation. Most modern deep-learning papers use augmentation.",
+    "gold_paper_ids": [],
+    "notes": "papers NOT IN methodology where choice_name='data_augmentation'"
+  },
+  {
+    "id": "Q34",
+    "tier": "T7",
+    "question": "Which standard FER architecture family is least represented in the corpus?",
+    "gold_answer": "Among the major architecture families covered in the corpus, RNNs/LSTMs are minority \u2014 most papers use CNNs or, more recently, Vision Transformers. GANs appear in a small number of data-augmentation-focused papers.",
+    "gold_paper_ids": [],
+    "notes": "GROUP BY family ORDER BY COUNT \u2014 find smallest"
+  },
+  {
+    "id": "Q35",
+    "tier": "T7",
+    "question": "Are there years between 2010-2024 with no papers in the corpus?",
+    "gold_answer": "All years from 2010-2024 are represented except possibly some sparse mid-period years. No major year is empty.",
+    "gold_paper_ids": [],
+    "notes": "set difference: range(2010, 2024) - DISTINCT(year)"
+  },
+  {
+    "id": "Q36",
+    "tier": "T8",
+    "question": "What is the total parameter count of all transformer-based models in the corpus?",
+    "gold_answer": "~137.6M total across 2 transformer entries",
+    "gold_paper_ids": [],
+    "notes": "SUM(params_millions) WHERE family LIKE '%transformer%'"
+  },
+  {
+    "id": "Q37",
+    "tier": "T8",
+    "question": "What is the average parameter count of CNN-based models in the corpus?",
+    "gold_answer": "~14.72M average across 12 CNN entries",
+    "gold_paper_ids": [],
+    "notes": "AVG(params_millions) WHERE family LIKE '%cnn%'"
+  },
+  {
+    "id": "Q38",
+    "tier": "T8",
+    "question": "What is the median citation count across the corpus?",
+    "gold_answer": "316",
+    "gold_paper_ids": [],
+    "notes": "MEDIAN(papers.citation_count)"
+  },
+  {
+    "id": "Q39",
+    "tier": "T8",
+    "question": "Is there a correlation between number of datasets used per paper and reported peak accuracy?",
+    "gold_answer": "Pearson correlation typically near 0 \u2014 using more datasets doesn't strongly correlate with higher accuracy. Reported peak accuracies depend more on architecture and training tricks than dataset count.",
+    "gold_paper_ids": [],
+    "notes": "Pearson(n_datasets_per_paper, max_accuracy_per_paper)"
+  },
+  {
+    "id": "Q40",
+    "tier": "T8",
+    "question": "What is the maximum reported parameter count of any model in the corpus?",
+    "gold_answer": "100M parameters (reported by 'Going deeper in facial expression recognition using deep neu')",
+    "gold_paper_ids": [],
+    "notes": "MAX(architectures.params_millions)"
+  }
+]

@@ -1,0 +1,2450 @@
+[
+  {
+    "doi": "https://doi.org/10.1109/taffc.2017.2740923",
+    "title": "AffectNet: A Database for Facial Expression, Valence, and Arousal Computing in the Wild",
+    "year": 2017,
+    "venue": "IEEE Transactions on Affective Computing",
+    "authors": [
+      "Ali Mollahosseini",
+      "Behzad Hasani",
+      "Mohammad H. Mahoor"
+    ],
+    "citation_count": 2095,
+    "pdf_url": "https://arxiv.org/pdf/1708.03985",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Valence (chemistry)",
+      "Facial expression",
+      "Arousal",
+      "Computer science",
+      "Affective computing",
+      "Categorical variable",
+      "Artificial intelligence",
+      "AKA",
+      "Emotion classification",
+      "Artificial neural network",
+      "Emotion recognition",
+      "Pattern recognition (psychology)",
+      "Speech recognition",
+      "Machine learning"
+    ],
+    "openalex_id": "https://openalex.org/W2745497104",
+    "id": "Pde0c797106"
+  },
+  {
+    "doi": "https://doi.org/10.1109/taffc.2020.2981446",
+    "title": "Deep Facial Expression Recognition: A Survey",
+    "year": 2020,
+    "venue": "IEEE Transactions on Affective Computing",
+    "authors": [
+      "Shan Li",
+      "Weihong Deng"
+    ],
+    "citation_count": 1591,
+    "pdf_url": "https://arxiv.org/pdf/1804.08348",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Facial expression",
+      "Facial expression recognition",
+      "Expression (computer science)",
+      "Artificial intelligence",
+      "Emotion recognition",
+      "Computer science",
+      "Facial recognition system",
+      "Speech recognition",
+      "Psychology",
+      "Pattern recognition (psychology)"
+    ],
+    "openalex_id": "https://openalex.org/W2799041689",
+    "id": "P96b0f6a53d"
+  },
+  {
+    "id": "P9e002d58b2",
+    "openalex_id": "https://openalex.org/W2186574009",
+    "title": "FACES\u2014A database of facial expressions in young, middle-aged, and older women and men: Development and validation",
+    "doi": "https://doi.org/10.3758/brm.42.1.351",
+    "year": 2010,
+    "venue": "Behavior Research Methods",
+    "authors": [
+      "Natalie C. Ebner",
+      "Michaela Riediger",
+      "Ulman Lindenberger"
+    ],
+    "citation_count": 1256,
+    "pdf_url": "https://link.springer.com/content/pdf/10.3758/BRM.42.1.351.pdf",
+    "has_oa_pdf": true
+  },
+  {
+    "doi": "https://doi.org/10.1145/3158369",
+    "title": "Facial Expression Analysis under Partial Occlusion",
+    "year": 2018,
+    "venue": "ACM Computing Surveys",
+    "authors": [
+      "Ligang Zhang",
+      "Brijesh Verma",
+      "Dian Tjondronegoro",
+      "Vinod Chandran"
+    ],
+    "citation_count": 1181,
+    "pdf_url": "https://arxiv.org/pdf/1802.08784",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Computer science",
+      "Occlusion",
+      "Context (archaeology)",
+      "Expression (computer science)",
+      "Finite element method",
+      "Perspective (graphical)",
+      "Artificial intelligence",
+      "Facial expression"
+    ],
+    "openalex_id": "https://openalex.org/W2788728386",
+    "id": "Pe532367c67"
+  },
+  {
+    "id": "P1d5a9167d8",
+    "openalex_id": "https://openalex.org/W2017107803",
+    "title": "FaceWarehouse: A 3D Facial Expression Database for Visual Computing",
+    "doi": "https://doi.org/10.1109/tvcg.2013.249",
+    "year": 2013,
+    "venue": "IEEE Transactions on Visualization and Computer Graphics",
+    "authors": [
+      "Chen Cao",
+      "Yanlin Weng",
+      "Shun Zhou",
+      "Yiying Tong",
+      "Kun Zhou"
+    ],
+    "citation_count": 1068,
+    "pdf_url": "manually-sourced via USF library",
+    "has_oa_pdf": true,
+    "source": "usf_library_manual"
+  },
+  {
+    "doi": "https://doi.org/10.1109/wacv.2016.7477450",
+    "title": "Going deeper in facial expression recognition using deep neural networks",
+    "year": 2016,
+    "venue": null,
+    "authors": [
+      "Ali Mollahosseini",
+      "David W. Chan",
+      "Mohammad H. Mahoor"
+    ],
+    "citation_count": 1061,
+    "pdf_url": "https://arxiv.org/pdf/1511.04110",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Convolutional neural network",
+      "Computer science",
+      "Artificial intelligence",
+      "Pooling",
+      "Generalizability theory",
+      "Pattern recognition (psychology)",
+      "Classifier (UML)",
+      "Facial recognition system",
+      "Facial expression",
+      "Architecture",
+      "Deep learning",
+      "Network architecture",
+      "Artificial neural network",
+      "Facial expression recognition",
+      "Face (sociological concept)",
+      "Machine learning"
+    ],
+    "openalex_id": "https://openalex.org/W2244142460",
+    "id": "P2bbf566293"
+  },
+  {
+    "id": "Pf2aa1907d7",
+    "openalex_id": "https://openalex.org/W3003720578",
+    "title": "Region Attention Networks for Pose and Occlusion Robust Facial Expression Recognition",
+    "doi": "https://doi.org/10.1109/tip.2019.2956143",
+    "year": 2020,
+    "venue": null,
+    "authors": [],
+    "citation_count": 884,
+    "pdf_url": null,
+    "has_oa_pdf": true
+  },
+  {
+    "id": "Pb57c5cd639",
+    "openalex_id": "https://openalex.org/W2904483377",
+    "title": "Occlusion Aware Facial Expression Recognition Using CNN With Attention Mechanism",
+    "doi": "https://doi.org/10.1109/tip.2018.2886767",
+    "year": 2018,
+    "venue": "IEEE Transactions on Image Processing",
+    "authors": [
+      "Yong Li",
+      "Jiabei Zeng",
+      "Shiguang Shan",
+      "Xilin Chen"
+    ],
+    "citation_count": 884,
+    "pdf_url": "manually-sourced via USF library",
+    "has_oa_pdf": true,
+    "source": "usf_library_manual"
+  },
+  {
+    "id": "P29a8d4a2c1",
+    "openalex_id": "https://openalex.org/W2481681431",
+    "title": "Training deep networks for facial expression recognition with crowd-sourced label distribution",
+    "doi": "https://doi.org/10.1145/2993148.2993165",
+    "year": 2016,
+    "venue": null,
+    "authors": [],
+    "citation_count": 858,
+    "pdf_url": null,
+    "has_oa_pdf": true
+  },
+  {
+    "id": "P09a571a332",
+    "openalex_id": "https://openalex.org/W2506506742",
+    "title": "Facial expression recognition with Convolutional Neural Networks: Coping with few data and the training sample order",
+    "doi": "https://doi.org/10.1016/j.patcog.2016.07.026",
+    "year": 2016,
+    "venue": null,
+    "authors": [],
+    "citation_count": 796,
+    "pdf_url": null,
+    "has_oa_pdf": true
+  },
+  {
+    "id": "P5447665cfe",
+    "openalex_id": "https://openalex.org/W2035372623",
+    "title": "Facial expression recognition from near-infrared videos",
+    "doi": "https://doi.org/10.1016/j.imavis.2011.07.002",
+    "year": 2011,
+    "venue": "Image and Vision Computing",
+    "authors": [
+      "Guoying Zhao",
+      "Xiaohua Huang",
+      "Matti Taini",
+      "Stan Z. Li",
+      "Matti Pietik\u00e4inen"
+    ],
+    "citation_count": 782,
+    "pdf_url": "manually-sourced via USF library",
+    "has_oa_pdf": true,
+    "source": "usf_library_manual"
+  },
+  {
+    "id": "Pe91a7c2d18",
+    "openalex_id": "https://openalex.org/W2217426128",
+    "title": "Joint Fine-Tuning in Deep Neural Networks for Facial Expression Recognition",
+    "doi": "https://doi.org/10.1109/iccv.2015.341",
+    "year": 2015,
+    "venue": null,
+    "authors": [
+      "Heechul Jung",
+      "Sihaeng Lee",
+      "Junho Yim",
+      "Sunjeong Park",
+      "Junmo Kim"
+    ],
+    "citation_count": 769,
+    "pdf_url": "manually-sourced via USF library",
+    "has_oa_pdf": true,
+    "source": "usf_library_manual"
+  },
+  {
+    "id": "Pdccbf395b3",
+    "openalex_id": "https://openalex.org/W2792191740",
+    "title": "A Brief Review of Facial Emotion Recognition Based on Visual Information",
+    "doi": "https://doi.org/10.3390/s18020401",
+    "year": 2018,
+    "venue": "Sensors",
+    "authors": [
+      "Byoung Chul Ko"
+    ],
+    "citation_count": 703,
+    "pdf_url": "manually-sourced via USF library",
+    "has_oa_pdf": true,
+    "source": "usf_library_manual"
+  },
+  {
+    "doi": "https://doi.org/10.1109/tpami.2014.2366127",
+    "title": "Automatic Analysis of Facial Affect: A Survey of Registration, Representation, and Recognition",
+    "year": 2014,
+    "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+    "authors": [
+      "Evangelos Sar\u0131yanidi",
+      "Hatice G\u00fcne\u015f",
+      "Andrea Cavallaro"
+    ],
+    "citation_count": 676,
+    "pdf_url": "https://ieeexplore.ieee.org/ielx7/34/7101897/06940284.pdf",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Computer science",
+      "ENCODE",
+      "Artificial intelligence",
+      "Facial recognition system",
+      "Facial expression",
+      "Affect (linguistics)",
+      "Representation (politics)",
+      "Human\u2013computer interaction",
+      "Pattern recognition (psychology)",
+      "Computer vision"
+    ],
+    "openalex_id": "https://openalex.org/W1965947362",
+    "id": "P36fd9fd9e8"
+  },
+  {
+    "id": "P1b329ea2a3",
+    "openalex_id": "https://openalex.org/W3035336958",
+    "title": "Suppressing Uncertainties for Large-Scale Facial Expression Recognition",
+    "doi": "https://doi.org/10.1109/cvpr42600.2020.00693",
+    "year": 2020,
+    "venue": null,
+    "authors": [
+      "Kai Wang",
+      "Xiaojiang Peng",
+      "Jianfei Yang",
+      "Shijian Lu",
+      "Yu Qiao"
+    ],
+    "citation_count": 676,
+    "pdf_url": "manually-sourced via USF library",
+    "has_oa_pdf": true,
+    "source": "usf_library_manual"
+  },
+  {
+    "id": "Pf5be759574",
+    "openalex_id": "https://openalex.org/W1974210421",
+    "title": "Facial Expression Recognition via a Boosted Deep Belief Network",
+    "doi": "https://doi.org/10.1109/cvpr.2014.233",
+    "year": 2014,
+    "venue": null,
+    "authors": [
+      "Ping Liu",
+      "Shizhong Han",
+      "Zibo Meng",
+      "Yan Tong"
+    ],
+    "citation_count": 668,
+    "pdf_url": "manually-sourced via USF library",
+    "has_oa_pdf": true,
+    "source": "usf_library_manual"
+  },
+  {
+    "id": "Pcbfd0c6549",
+    "openalex_id": "https://openalex.org/W2889978276",
+    "title": "Reliable Crowdsourcing and Deep Locality-Preserving Learning for Unconstrained Facial Expression Recognition",
+    "doi": "https://doi.org/10.1109/tip.2018.2868382",
+    "year": 2018,
+    "venue": "IEEE Transactions on Image Processing",
+    "authors": [
+      "Shan Li",
+      "Weihong Deng"
+    ],
+    "citation_count": 639,
+    "pdf_url": "manually-sourced via USF library",
+    "has_oa_pdf": true,
+    "source": "usf_library_manual"
+  },
+  {
+    "doi": "https://doi.org/10.1109/taffc.2014.2386334",
+    "title": "Automatic facial expression recognition using features of salient facial patches",
+    "year": 2014,
+    "venue": "IEEE Transactions on Affective Computing",
+    "authors": [
+      "S L Happy",
+      "Aurobinda Routray"
+    ],
+    "citation_count": 587,
+    "pdf_url": "https://arxiv.org/pdf/1505.04026",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Landmark",
+      "Discriminative model",
+      "Artificial intelligence",
+      "Facial expression",
+      "Salient",
+      "Pattern recognition (psychology)",
+      "Computer science",
+      "Face hallucination",
+      "Face (sociological concept)",
+      "Computer vision",
+      "Expression (computer science)",
+      "Feature extraction",
+      "Three-dimensional face recognition",
+      "Facial recognition system",
+      "Face detection"
+    ],
+    "openalex_id": "https://openalex.org/W2014185685",
+    "id": "P0ba49b4074"
+  },
+  {
+    "doi": "https://doi.org/10.3390/s21093046",
+    "title": "Deep-Emotion: Facial Expression Recognition Using Attentional Convolutional Network",
+    "year": 2021,
+    "venue": "MDPI (MDPI AG)",
+    "authors": [
+      "Shervin Minaee"
+    ],
+    "citation_count": 562,
+    "pdf_url": "https://dx.doi.org/10.3390/s21093046",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Artificial intelligence",
+      "Computer science",
+      "Classifier (UML)",
+      "Convolutional neural network",
+      "Deep learning",
+      "Pattern recognition (psychology)",
+      "Scale-invariant feature transform",
+      "Facial expression",
+      "Visualization",
+      "Facial expression recognition",
+      "Three-dimensional face recognition",
+      "Facial recognition system",
+      "Focus (optics)",
+      "Feature extraction",
+      "Machine learning",
+      "Computer vision"
+    ],
+    "openalex_id": "https://openalex.org/W3157999215",
+    "id": "P1570433ef6"
+  },
+  {
+    "id": "P733249e62e",
+    "openalex_id": "https://openalex.org/W2069054504",
+    "title": "Processing of Facial Emotion Expression in Major Depression: A Review",
+    "doi": "https://doi.org/10.3109/00048674.2010.496359",
+    "year": 2010,
+    "venue": "Australian & New Zealand Journal of Psychiatry",
+    "authors": [
+      "Cecilia Bourke",
+      "Katie M. Douglas",
+      "Richard Porter"
+    ],
+    "citation_count": 553,
+    "pdf_url": "manually-sourced via USF library",
+    "has_oa_pdf": true,
+    "source": "usf_library_manual"
+  },
+  {
+    "id": "P48099dfbd1",
+    "openalex_id": "https://openalex.org/W2025089570",
+    "title": "Moving faces, looking places: Validation of the Amsterdam Dynamic Facial Expression Set (ADFES).",
+    "doi": "https://doi.org/10.1037/a0023853",
+    "year": 2011,
+    "venue": "Emotion",
+    "authors": [
+      "Job van der Schalk",
+      "Skyler T. Hawk",
+      "Agneta H. Fischer",
+      "Bertjan Doosje"
+    ],
+    "citation_count": 513,
+    "pdf_url": "manually-sourced via USF library",
+    "has_oa_pdf": true,
+    "source": "usf_library_manual"
+  },
+  {
+    "id": "Pa6eed926f8",
+    "openalex_id": "https://openalex.org/W2083021723",
+    "title": "Static facial expression analysis in tough conditions: Data, evaluation protocol and benchmark",
+    "doi": "https://doi.org/10.1109/iccvw.2011.6130508",
+    "year": 2011,
+    "venue": null,
+    "authors": [
+      "Abhinav Dhall",
+      "Roland Goecke",
+      "Simon Lucey",
+      "Tom Gedeon"
+    ],
+    "citation_count": 512,
+    "pdf_url": "manually-sourced via USF library",
+    "has_oa_pdf": true,
+    "source": "usf_library_manual"
+  },
+  {
+    "doi": "https://doi.org/10.1109/tpami.2016.2515606",
+    "title": "Survey on RGB, 3D, Thermal, and Multimodal Approaches for Facial Expression Recognition: History, Trends, and Affect-Related Applications",
+    "year": 2016,
+    "venue": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+    "authors": [
+      "Ciprian Corneanu",
+      "Marc Oliu Sim\u00f3n",
+      "Jeffrey F. Cohn",
+      "S\u00e9rgio Escalera"
+    ],
+    "citation_count": 509,
+    "pdf_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/7426891",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Facial expression",
+      "Computer science",
+      "Artificial intelligence",
+      "Facial expression recognition",
+      "Expression (computer science)",
+      "Affect (linguistics)",
+      "Facial recognition system",
+      "Affective computing",
+      "Field (mathematics)",
+      "Face hallucination",
+      "Face (sociological concept)",
+      "Computer vision",
+      "Feature extraction",
+      "Pattern recognition (psychology)",
+      "Human\u2013computer interaction"
+    ],
+    "openalex_id": "https://openalex.org/W2345305417",
+    "id": "Pcc369b9c5c"
+  },
+  {
+    "id": "P0c42805b91",
+    "openalex_id": "https://openalex.org/W2750692136",
+    "title": "Facial expression recognition via learning deep sparse autoencoders",
+    "doi": "https://doi.org/10.1016/j.neucom.2017.08.043",
+    "year": 2017,
+    "venue": null,
+    "authors": [],
+    "citation_count": 487,
+    "pdf_url": null,
+    "has_oa_pdf": true
+  },
+  {
+    "doi": "https://doi.org/10.1109/tip.2017.2689999",
+    "title": "Facial Expression Recognition Based on Deep Evolutional Spatial-Temporal Networks",
+    "year": 2017,
+    "venue": "IEEE Transactions on Image Processing",
+    "authors": [
+      "Kaihao Zhang",
+      "Yongzhen Huang",
+      "Yong Du",
+      "Liang Wang"
+    ],
+    "citation_count": 476,
+    "pdf_url": "https://openresearch-repository.anu.edu.au/bitstreams/a1d4287d-59b2-415b-910a-c51bf9e5c0fb/download",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Artificial intelligence",
+      "Computer science",
+      "Pattern recognition (psychology)",
+      "Convolutional neural network",
+      "Facial expression",
+      "Facial expression recognition",
+      "Boosting (machine learning)",
+      "Facial recognition system",
+      "Face (sociological concept)",
+      "Expression (computer science)",
+      "Feature extraction",
+      "Deep learning",
+      "Computer vision"
+    ],
+    "openalex_id": "https://openalex.org/W2600389231",
+    "id": "P815ce7b18c"
+  },
+  {
+    "id": "P3c1dace827",
+    "openalex_id": "https://openalex.org/W1993389465",
+    "title": "Happy mouth and sad eyes: Scanning emotional facial expressions.",
+    "doi": "https://doi.org/10.1037/a0022758",
+    "year": 2011,
+    "venue": "Emotion",
+    "authors": [
+      "Hedwig Eisenbarth",
+      "Georg W. Alpers"
+    ],
+    "citation_count": 452,
+    "pdf_url": "https://madoc.bib.uni-mannheim.de/30286/1/Eisenbarth_a_Alpers_2011.pdf",
+    "has_oa_pdf": true
+  },
+  {
+    "id": "P01326f52b9",
+    "openalex_id": "https://openalex.org/W2798583514",
+    "title": "Facial Expression Recognition by De-expression Residue Learning",
+    "doi": "https://doi.org/10.1109/cvpr.2018.00231",
+    "year": 2018,
+    "venue": null,
+    "authors": [
+      "Huiyuan Yang",
+      "Umur Aybars \u00c7ift\u00e7i",
+      "Lijun Yin"
+    ],
+    "citation_count": 444,
+    "pdf_url": "manually-sourced via USF library",
+    "has_oa_pdf": true,
+    "source": "usf_library_manual"
+  },
+  {
+    "id": "P8cf22e7b0d",
+    "openalex_id": "https://openalex.org/W1628791547",
+    "title": "Cross-dataset learning and person-specific normalisation for automatic Action Unit detection",
+    "doi": "https://doi.org/10.1109/fg.2015.7284869",
+    "year": 2015,
+    "venue": null,
+    "authors": [],
+    "citation_count": 420,
+    "pdf_url": null,
+    "has_oa_pdf": true
+  },
+  {
+    "doi": "https://doi.org/10.1007/s42452-020-2234-1",
+    "title": "Facial emotion recognition using convolutional neural networks (FERC)",
+    "year": 2020,
+    "venue": "SN Applied Sciences",
+    "authors": [
+      "Ninad Mehendale"
+    ],
+    "citation_count": 397,
+    "pdf_url": "https://link.springer.com/content/pdf/10.1007/s42452-020-2234-1.pdf",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Computer science",
+      "Convolutional neural network",
+      "Artificial intelligence",
+      "Facial expression",
+      "Pattern recognition (psychology)",
+      "Support vector machine",
+      "Perceptron",
+      "NIST",
+      "Task (project management)",
+      "Feature extraction",
+      "Feature (linguistics)",
+      "Emotion classification",
+      "Machine learning",
+      "Artificial neural network",
+      "Speech recognition"
+    ],
+    "openalex_id": "https://openalex.org/W3008425820",
+    "id": "Pe4bd37588d"
+  },
+  {
+    "id": "P75d22df76a",
+    "openalex_id": "https://openalex.org/W2106947945",
+    "title": "A Natural Visible and Infrared Facial Expression Database for Expression Recognition and Emotion Inference",
+    "doi": "https://doi.org/10.1109/tmm.2010.2060716",
+    "year": 2010,
+    "venue": "IEEE Transactions on Multimedia",
+    "authors": [
+      "Shangfei Wang",
+      "Zhilei Liu",
+      "Siliang Lv",
+      "Yanpeng Lv",
+      "Guobing Wu",
+      "Peng Peng",
+      "Fei Chen",
+      "Xufa Wang"
+    ],
+    "citation_count": 397,
+    "pdf_url": "manually-sourced via USF library",
+    "has_oa_pdf": true,
+    "source": "usf_library_manual"
+  },
+  {
+    "id": "P4e9ec01c27",
+    "openalex_id": "https://openalex.org/W2134860945",
+    "title": "Learning Expressionlets on Spatio-temporal Manifold for Dynamic Facial Expression Recognition",
+    "doi": "https://doi.org/10.1109/cvpr.2014.226",
+    "year": 2014,
+    "venue": null,
+    "authors": [],
+    "citation_count": 394,
+    "pdf_url": null,
+    "has_oa_pdf": true
+  },
+  {
+    "id": "Pd2968be19e",
+    "openalex_id": "https://openalex.org/W2908671501",
+    "title": "Extended deep neural network for facial emotion recognition",
+    "doi": "https://doi.org/10.1016/j.patrec.2019.01.008",
+    "year": 2019,
+    "venue": null,
+    "authors": [],
+    "citation_count": 392,
+    "pdf_url": null,
+    "has_oa_pdf": true
+  },
+  {
+    "id": "Pb719236061",
+    "openalex_id": "https://openalex.org/W3155551469",
+    "title": "Deep learning-based facial emotion recognition for human\u2013computer interaction applications",
+    "doi": "https://doi.org/10.1007/s00521-021-06012-8",
+    "year": 2021,
+    "venue": null,
+    "authors": [],
+    "citation_count": 384,
+    "pdf_url": null,
+    "has_oa_pdf": true
+  },
+  {
+    "doi": "https://doi.org/10.1109/fg.2011.5771374",
+    "title": "The first facial expression recognition and analysis challenge",
+    "year": 2011,
+    "venue": null,
+    "authors": [
+      "Michel Valstar",
+      "Bihan Jiang",
+      "Marc M\u00e9hu",
+      "Maja Panti\u0107",
+      "Klaus R. Scherer"
+    ],
+    "citation_count": 382,
+    "pdf_url": "https://archive-ouverte.unige.ch/unige:98493",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Comparability",
+      "Facial expression",
+      "Computer science",
+      "Field (mathematics)",
+      "Protocol (science)",
+      "Facial recognition system",
+      "Gesture",
+      "Expression (computer science)",
+      "Action (physics)",
+      "Face (sociological concept)",
+      "Artificial intelligence",
+      "Human\u2013computer interaction",
+      "Speech recognition",
+      "Machine learning",
+      "Pattern recognition (psychology)"
+    ],
+    "openalex_id": "https://openalex.org/W2129106196",
+    "id": "P0549fe7718"
+  },
+  {
+    "id": "P423b844e0b",
+    "openalex_id": "https://openalex.org/W2088575594",
+    "title": "Learning active facial patches for expression analysis",
+    "doi": "https://doi.org/10.1109/cvpr.2012.6247974",
+    "year": 2012,
+    "venue": null,
+    "authors": [
+      "Lin Zhong",
+      "Qingshan Liu",
+      "Peng Yang",
+      "Bo Liu",
+      "Junzhou Huang",
+      "D. Metaxas"
+    ],
+    "citation_count": 374,
+    "pdf_url": "manually-sourced via USF library",
+    "has_oa_pdf": true,
+    "source": "usf_library_manual"
+  },
+  {
+    "id": "P00beaac734",
+    "openalex_id": "https://openalex.org/W2143829622",
+    "title": "Static and dynamic 3D facial expression recognition: A comprehensive survey",
+    "doi": "https://doi.org/10.1016/j.imavis.2012.06.005",
+    "year": 2012,
+    "venue": "Image and Vision Computing",
+    "authors": [
+      "Georgia Sandbach",
+      "Stefanos Zafeiriou",
+      "Maja Panti\u0107",
+      "Lijun Yin"
+    ],
+    "citation_count": 358,
+    "pdf_url": "manually-sourced via USF library",
+    "has_oa_pdf": true,
+    "source": "usf_library_manual"
+  },
+  {
+    "id": "P8c53a2c314",
+    "openalex_id": "https://openalex.org/W1969030392",
+    "title": "Robust Facial Expression Recognition Based on Local Directional Pattern",
+    "doi": "https://doi.org/10.4218/etrij.10.1510.0132",
+    "year": 2010,
+    "venue": "ETRI Journal",
+    "authors": [
+      "Taskeed Jabid"
+    ],
+    "citation_count": 358,
+    "pdf_url": "manually-sourced via USF library",
+    "has_oa_pdf": true,
+    "source": "usf_library_manual"
+  },
+  {
+    "id": "Pb60f775253",
+    "openalex_id": "https://openalex.org/W2269831230",
+    "title": "Fashioning the Face: Sensorimotor Simulation Contributes to Facial Expression Recognition",
+    "doi": "https://doi.org/10.1016/j.tics.2015.12.010",
+    "year": 2016,
+    "venue": "Trends in Cognitive Sciences",
+    "authors": [
+      "Adrienne Wood",
+      "Magdalena Rychlowska",
+      "Sebastian Korb",
+      "Paula M. Niedenthal"
+    ],
+    "citation_count": 356,
+    "pdf_url": "manually-sourced via USF library",
+    "has_oa_pdf": true,
+    "source": "usf_library_manual"
+  },
+  {
+    "doi": "https://doi.org/10.1109/tcyb.2016.2549639",
+    "title": "A Micro-GA Embedded PSO Feature Selection Approach to Intelligent Facial Emotion Recognition",
+    "year": 2016,
+    "venue": "IEEE Transactions on Cybernetics",
+    "authors": [
+      "Kamlesh Mistry",
+      "Li Zhang",
+      "Siew Chin Neoh",
+      "Chee Peng Lim",
+      "Ben Fielding"
+    ],
+    "citation_count": 349,
+    "pdf_url": "https://doi.org/10.1109/tcyb.2016.2549639",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Particle swarm optimization",
+      "Computer science",
+      "Artificial intelligence",
+      "Pattern recognition (psychology)",
+      "Feature (linguistics)",
+      "Benchmark (surveying)",
+      "Feature selection",
+      "Local binary patterns",
+      "Margin (machine learning)",
+      "Discriminative model",
+      "Facial recognition system",
+      "Premature convergence",
+      "Local search (optimization)",
+      "Population",
+      "Genetic algorithm"
+    ],
+    "openalex_id": "https://openalex.org/W2338355707",
+    "id": "P5dd8327476"
+  },
+  {
+    "id": "P96fd2e88a5",
+    "openalex_id": "https://openalex.org/W1986803802",
+    "title": "Local binary patterns for multi-view facial expression recognition",
+    "doi": "https://doi.org/10.1016/j.cviu.2010.12.001",
+    "year": 2011,
+    "venue": "Computer Vision and Image Understanding",
+    "authors": [
+      "Stephen Moore",
+      "Richard Bowden"
+    ],
+    "citation_count": 348,
+    "pdf_url": "manually-sourced via USF library",
+    "has_oa_pdf": true,
+    "source": "usf_library_manual"
+  },
+  {
+    "id": "Pb28f1825e3",
+    "openalex_id": "https://openalex.org/W2421475762",
+    "title": "Deep Region and Multi-label Learning for Facial Action Unit Detection",
+    "doi": "https://doi.org/10.1109/cvpr.2016.369",
+    "year": 2016,
+    "venue": null,
+    "authors": [
+      "Kaili Zhao",
+      "Wen-Sheng Chu",
+      "Honggang Zhang"
+    ],
+    "citation_count": 338,
+    "pdf_url": "manually-sourced via USF library",
+    "has_oa_pdf": true,
+    "source": "usf_library_manual"
+  },
+  {
+    "id": "P3a1d483919",
+    "openalex_id": "https://openalex.org/W3179103990",
+    "title": "Learning Deep Global Multi-Scale and Local Attention Features for Facial Expression Recognition in the Wild",
+    "doi": "https://doi.org/10.1109/tip.2021.3093397",
+    "year": 2021,
+    "venue": "IEEE Transactions on Image Processing",
+    "authors": [
+      "Zengqun Zhao",
+      "Qingshan Liu",
+      "Shanmin Wang"
+    ],
+    "citation_count": 337,
+    "pdf_url": "manually-sourced via USF library",
+    "has_oa_pdf": true,
+    "source": "usf_library_manual"
+  },
+  {
+    "id": "P09ce9b8baa",
+    "openalex_id": "https://openalex.org/W3035565904",
+    "title": "Attention mechanism-based CNN for facial expression recognition",
+    "doi": "https://doi.org/10.1016/j.neucom.2020.06.014",
+    "year": 2020,
+    "venue": "Neurocomputing",
+    "authors": [
+      "Jing Li",
+      "Kan Jin",
+      "Dalin Zhou",
+      "Naoyuki Kubota",
+      "Zhaojie Ju"
+    ],
+    "citation_count": 336,
+    "pdf_url": "manually-sourced via USF library",
+    "has_oa_pdf": true,
+    "source": "usf_library_manual"
+  },
+  {
+    "id": "P2efc385f20",
+    "openalex_id": "https://openalex.org/W2730601341",
+    "title": "Identity-Aware Convolutional Neural Network for Facial Expression Recognition",
+    "doi": "https://doi.org/10.1109/fg.2017.140",
+    "year": 2017,
+    "venue": null,
+    "authors": [
+      "Zibo Meng",
+      "Ping Liu",
+      "Jie Cai",
+      "Shizhong Han",
+      "Yan Tong"
+    ],
+    "citation_count": 329,
+    "pdf_url": "manually-sourced via USF library",
+    "has_oa_pdf": true,
+    "source": "usf_library_manual"
+  },
+  {
+    "doi": "https://doi.org/10.1109/access.2019.2917266",
+    "title": "Local Learning With Deep and Handcrafted Features for Facial Expression Recognition",
+    "year": 2019,
+    "venue": "IEEE Access",
+    "authors": [
+      "Mariana-Iuliana Georgescu",
+      "Radu Tudor Ionescu",
+      "Marius Popescu"
+    ],
+    "citation_count": 327,
+    "pdf_url": "https://ieeexplore.ieee.org/ielx7/6287639/8600701/08716652.pdf",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Computer science",
+      "Facial expression recognition",
+      "Artificial intelligence",
+      "Facial expression",
+      "Pattern recognition (psychology)",
+      "Expression (computer science)",
+      "Facial recognition system"
+    ],
+    "openalex_id": "https://openalex.org/W2798506093",
+    "id": "Pe44a16ac96"
+  },
+  {
+    "doi": "https://doi.org/10.1016/j.procs.2020.07.101",
+    "title": "Facial emotion recognition using deep learning: review and insights",
+    "year": 2020,
+    "venue": "Procedia Computer Science",
+    "authors": [
+      "Wafa Mellouk",
+      "Wahida Handouzi"
+    ],
+    "citation_count": 324,
+    "pdf_url": "https://doi.org/10.1016/j.procs.2020.07.101",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Computer science",
+      "Field (mathematics)",
+      "Deep learning",
+      "Facial expression",
+      "Emotion recognition",
+      "Architecture",
+      "Artificial intelligence",
+      "Facial expression recognition",
+      "Code (set theory)",
+      "Human\u2013computer interaction",
+      "Machine learning",
+      "Facial recognition system"
+    ],
+    "openalex_id": "https://openalex.org/W3048297990",
+    "id": "P321328fb88"
+  },
+  {
+    "id": "P966893251a",
+    "openalex_id": "https://openalex.org/W3203381531",
+    "title": "A survey on facial emotion recognition techniques: A state-of-the-art literature review",
+    "doi": "https://doi.org/10.1016/j.ins.2021.10.005",
+    "year": 2021,
+    "venue": "Information Sciences",
+    "authors": [
+      "Felipe Zago Canal",
+      "Tobias M\u00fcller",
+      "Jhennifer Cristine Matias",
+      "Gustavo Gino Scotton",
+      "Ant\u00f4nio Reis de S\u00e1",
+      "Eliane Pozzebon",
+      "Antonio Carlos Sobieranski"
+    ],
+    "citation_count": 323,
+    "pdf_url": "manually-sourced via USF library",
+    "has_oa_pdf": true,
+    "source": "usf_library_manual"
+  },
+  {
+    "id": "P569c8cce5f",
+    "openalex_id": "https://openalex.org/W2963712289",
+    "title": "Island Loss for Learning Discriminative Features in Facial Expression Recognition",
+    "doi": "https://doi.org/10.1109/fg.2018.00051",
+    "year": 2018,
+    "venue": null,
+    "authors": [
+      "Jie Cai",
+      "Zibo Meng",
+      "Ahmed Shehab Khan",
+      "Zhiyuan Li",
+      "James O\u2019Reilly",
+      "Yan Tong"
+    ],
+    "citation_count": 319,
+    "pdf_url": "manually-sourced via USF library",
+    "has_oa_pdf": true,
+    "source": "usf_library_manual"
+  },
+  {
+    "doi": "https://doi.org/10.1109/cvpr.2013.451",
+    "title": "Selective Transfer Machine for Personalized Facial Action Unit Detection",
+    "year": 2013,
+    "venue": null,
+    "authors": [
+      "Wen-Sheng Chu",
+      "Fernando De la Torre",
+      "Jeffery F. Cohn"
+    ],
+    "citation_count": 316,
+    "pdf_url": "https://figshare.com/articles/journal_contribution/Selective_Transfer_Machine_for_Personalized_Facial_Action_Unit_Detection/6560810",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Computer science",
+      "Classifier (UML)",
+      "Artificial intelligence",
+      "Machine learning",
+      "Weighting",
+      "Transfer of learning",
+      "Facial expression",
+      "Pattern recognition (psychology)"
+    ],
+    "openalex_id": "https://openalex.org/W2008635359",
+    "id": "P530ed10a67"
+  },
+  {
+    "id": "Pa0aa13dcc6",
+    "openalex_id": "https://openalex.org/W3012334084",
+    "title": "The Influence of the Activation Function in a Convolution Neural Network Model of Facial Expression Recognition",
+    "doi": "https://doi.org/10.3390/app10051897",
+    "year": 2020,
+    "venue": "Applied Sciences",
+    "authors": [
+      "Yingying Wang",
+      "Yibin Li",
+      "Yong Song",
+      "Xuewen Rong"
+    ],
+    "citation_count": 316,
+    "pdf_url": "manually-sourced via USF library",
+    "has_oa_pdf": true,
+    "source": "usf_library_manual"
+  },
+  {
+    "id": "P6a12e96d75",
+    "openalex_id": "https://openalex.org/W2487852963",
+    "title": "A Deep Neural Network-Driven Feature Learning Method for Multi-view Facial Expression Recognition",
+    "doi": "https://doi.org/10.1109/tmm.2016.2598092",
+    "year": 2016,
+    "venue": "IEEE Transactions on Multimedia",
+    "authors": [
+      "Tong Zhang",
+      "Wenming Zheng",
+      "Zhen Cui",
+      "Yuan Zong",
+      "Jingwei Yan",
+      "Keyu Yan"
+    ],
+    "citation_count": 316,
+    "pdf_url": "manually-sourced via USF library",
+    "has_oa_pdf": true,
+    "source": "usf_library_manual"
+  },
+  {
+    "doi": "https://doi.org/10.3390/electronics10091036",
+    "title": "Facial Emotion Recognition Using Transfer Learning in the Deep CNN",
+    "year": 2021,
+    "venue": "Electronics",
+    "authors": [
+      "M. A. H. Akhand",
+      "Shuvendu Roy",
+      "Nazmul Siddique",
+      "Md Abdus Samad Kamal",
+      "Tetsuya Shimamura"
+    ],
+    "citation_count": 315,
+    "pdf_url": "https://www.mdpi.com/2079-9292/10/9/1036/pdf?version=1619665750",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Convolutional neural network",
+      "Artificial intelligence",
+      "Computer science",
+      "Transfer of learning",
+      "Pattern recognition (psychology)",
+      "Deep learning",
+      "Feature (linguistics)",
+      "Pipeline (software)",
+      "Feature extraction",
+      "Task (project management)"
+    ],
+    "openalex_id": "https://openalex.org/W3157429286",
+    "id": "Pfed0502e8d"
+  },
+  {
+    "id": "P3117dd8a33",
+    "openalex_id": "https://openalex.org/W3118530108",
+    "title": "Facial Expression Recognition in the Wild via Deep Attentive Center Loss",
+    "doi": "https://doi.org/10.1109/wacv48630.2021.00245",
+    "year": 2021,
+    "venue": null,
+    "authors": [
+      "Amir Hossein Farzaneh",
+      "Xiaojun Qi"
+    ],
+    "citation_count": 314,
+    "pdf_url": "manually-sourced via USF library",
+    "has_oa_pdf": true,
+    "source": "usf_library_manual"
+  },
+  {
+    "id": "Pb5f3afa1a7",
+    "openalex_id": "https://openalex.org/W2058098602",
+    "title": "Facial expression recognition using radial encoding of local Gabor features and classifier synthesis",
+    "doi": "https://doi.org/10.1016/j.patcog.2011.05.006",
+    "year": 2011,
+    "venue": "Pattern Recognition",
+    "authors": [
+      "Wenfei Gu",
+      "Cheng Xiang",
+      "Y.V. Venkatesh",
+      "Dong Huang",
+      "Hai Lin"
+    ],
+    "citation_count": 309,
+    "pdf_url": "manually-sourced via USF library",
+    "has_oa_pdf": true,
+    "source": "usf_library_manual"
+  },
+  {
+    "id": "P3816fc55a6",
+    "openalex_id": "https://openalex.org/W4285250231",
+    "title": "Classifying Emotions and Engagement in Online Learning Based on a Single Facial Expression Recognition Neural Network",
+    "doi": "https://doi.org/10.1109/taffc.2022.3188390",
+    "year": 2022,
+    "venue": "IEEE Transactions on Affective Computing",
+    "authors": [
+      "A. Savchenko",
+      "L. V. Savchenko",
+      "Ilya Makarov"
+    ],
+    "citation_count": 306,
+    "pdf_url": "manually-sourced via USF library",
+    "has_oa_pdf": true,
+    "source": "usf_library_manual"
+  },
+  {
+    "id": "P38514cf598",
+    "openalex_id": "https://openalex.org/W2964347177",
+    "title": "From Facial Expression Recognition to Interpersonal Relation Prediction",
+    "doi": "https://doi.org/10.1007/s11263-017-1055-1",
+    "year": 2017,
+    "venue": "International Journal of Computer Vision",
+    "authors": [
+      "Zhanpeng Zhang",
+      "Ping Luo",
+      "Chen Change Loy",
+      "Xiaoou Tang"
+    ],
+    "citation_count": 302,
+    "pdf_url": "manually-sourced via USF library",
+    "has_oa_pdf": true,
+    "source": "usf_library_manual"
+  },
+  {
+    "id": "P15c41f3904",
+    "openalex_id": "https://openalex.org/W2624419954",
+    "title": "Emotion recognition using facial expressions",
+    "doi": "https://doi.org/10.1016/j.procs.2017.05.025",
+    "year": 2017,
+    "venue": "Procedia Computer Science",
+    "authors": [
+      "Pawe\u0142 Tarnowski",
+      "Marcin Ko\u0142odziej",
+      "Andrzej Majkowski",
+      "Remigiusz J. Rak"
+    ],
+    "citation_count": 302,
+    "pdf_url": "manually-sourced via USF library",
+    "has_oa_pdf": true,
+    "source": "usf_library_manual"
+  },
+  {
+    "id": "P49a14bbbaf",
+    "openalex_id": "https://openalex.org/W1976219906",
+    "title": "Internal representations reveal cultural diversity in expectations of facial expressions of emotion.",
+    "doi": "https://doi.org/10.1037/a0023463",
+    "year": 2011,
+    "venue": "Journal of Experimental Psychology General",
+    "authors": [
+      "Rachael E. Jack",
+      "Roberto Caldara",
+      "Philippe G. Schyns"
+    ],
+    "citation_count": 302,
+    "pdf_url": "manually-sourced via USF library",
+    "has_oa_pdf": true,
+    "source": "usf_library_manual"
+  },
+  {
+    "doi": "https://doi.org/10.1109/tcyb.2017.2662199",
+    "title": "Deep Pain: Exploiting Long Short-Term Memory Networks for Facial Expression Classification",
+    "year": 2017,
+    "venue": "IEEE Transactions on Cybernetics",
+    "authors": [
+      "Pau Rodr\u00edguez",
+      "Guillem Cucurull",
+      "Jordi Gonz\u00e0lez",
+      "Josep M. Gonfaus",
+      "Kamal Nasrollahi",
+      "Thomas B. Moeslund",
+      "F. Xavier Roca"
+    ],
+    "citation_count": 301,
+    "pdf_url": "https://ddd.uab.cat/pub/artpub/2022/326627/Deep_Pain_Exploiting_Long_Short_Term_Memory_Networks_for.pdf",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Long short term memory",
+      "Term (time)",
+      "Artificial intelligence",
+      "Facial expression",
+      "Computer science",
+      "Expression (computer science)",
+      "Cognitive psychology",
+      "Neuroscience",
+      "Psychology"
+    ],
+    "openalex_id": "https://openalex.org/W2587128043",
+    "id": "Pd70408f08a"
+  },
+  {
+    "doi": "https://doi.org/10.1109/access.2019.2907327",
+    "title": "Efficient Facial Expression Recognition Algorithm Based on Hierarchical Deep Neural Network Structure",
+    "year": 2019,
+    "venue": "IEEE Access",
+    "authors": [
+      "Ji\u2010Hae Kim",
+      "Byung\u2010Gyu Kim",
+      "Partha Pratim Roy",
+      "Da-Mi Jeong"
+    ],
+    "citation_count": 300,
+    "pdf_url": "https://ieeexplore.ieee.org/ielx7/6287639/8600701/08673885.pdf",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Computer science",
+      "Artificial neural network",
+      "Artificial intelligence",
+      "Pattern recognition (psychology)",
+      "Time delay neural network",
+      "Facial expression recognition",
+      "Facial recognition system",
+      "Algorithm"
+    ],
+    "openalex_id": "https://openalex.org/W2931011950",
+    "id": "P8e58196c4c"
+  },
+  {
+    "doi": "https://doi.org/10.1109/tsmcb.2012.2200675",
+    "title": "Meta-Analysis of the First Facial Expression Recognition Challenge",
+    "year": 2012,
+    "venue": "IEEE Transactions on Systems Man and Cybernetics Part B (Cybernetics)",
+    "authors": [
+      "Michel Valstar",
+      "Marc M\u00e9hu",
+      "Bihan Jiang",
+      "Maja Panti\u0107",
+      "Klaus R. Scherer"
+    ],
+    "citation_count": 297,
+    "pdf_url": "https://archive-ouverte.unige.ch/unige:97785",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Facial Action Coding System",
+      "Facial expression",
+      "Computer science",
+      "Comparability",
+      "Field (mathematics)",
+      "Coding (social sciences)",
+      "Action (physics)",
+      "Expression (computer science)",
+      "Protocol (science)",
+      "Standardization",
+      "Gesture",
+      "Facial recognition system",
+      "Artificial intelligence",
+      "Speech recognition",
+      "Human\u2013computer interaction"
+    ],
+    "openalex_id": "https://openalex.org/W1975436731",
+    "id": "P83249eb1b4"
+  },
+  {
+    "doi": "https://doi.org/10.1371/journal.pone.0015058",
+    "title": "Impaired Attribution of Emotion to Facial Expressions in Anxiety and Major Depression",
+    "year": 2010,
+    "venue": "PLoS ONE",
+    "authors": [
+      "Liliana Ramona Demenescu",
+      "Rudie Kortekaas",
+      "Johan A. den Boer",
+      "Andr\u00e9 Alem\u00e1n"
+    ],
+    "citation_count": 292,
+    "pdf_url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0015058&type=printable",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Anxiety",
+      "Facial expression",
+      "Psychology",
+      "Depression (economics)",
+      "Clinical psychology",
+      "Attribution",
+      "Psychiatry"
+    ],
+    "openalex_id": "https://openalex.org/W2153407338",
+    "id": "P1d42f684dd"
+  },
+  {
+    "doi": "https://doi.org/10.1109/taffc.2021.3122146",
+    "title": "Facial Expression Recognition With Visual Transformers and Attentional Selective Fusion",
+    "year": 2021,
+    "venue": "IEEE Transactions on Affective Computing",
+    "authors": [
+      "Fuyan Ma",
+      "Bin Sun",
+      "Shutao Li"
+    ],
+    "citation_count": 279,
+    "pdf_url": "https://arxiv.org/pdf/2103.16854",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Discriminative model",
+      "Artificial intelligence",
+      "Computer science",
+      "Pattern recognition (psychology)",
+      "Facial expression",
+      "Feature (linguistics)",
+      "Fusion",
+      "Computer vision",
+      "Facial expression recognition",
+      "Transformer",
+      "Speech recognition"
+    ],
+    "openalex_id": "https://openalex.org/W3209798173",
+    "id": "Pd35599124c"
+  },
+  {
+    "doi": "https://doi.org/10.1109/cvprw.2017.282",
+    "title": "Facial Expression Recognition Using Enhanced Deep 3D Convolutional Neural Networks",
+    "year": 2017,
+    "venue": null,
+    "authors": [
+      "Behzad Hasani",
+      "Mohammad H. Mahoor"
+    ],
+    "citation_count": 279,
+    "pdf_url": "https://arxiv.org/pdf/1705.07871",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Convolutional neural network",
+      "Computer science",
+      "Artificial intelligence",
+      "Facial expression recognition",
+      "Facial expression",
+      "Pattern recognition (psychology)",
+      "Deep learning",
+      "Facial recognition system",
+      "Speech recognition",
+      "Expression (computer science)",
+      "Computer vision"
+    ],
+    "openalex_id": "https://openalex.org/W2617750261",
+    "id": "P2055c094c3"
+  },
+  {
+    "doi": "https://doi.org/10.3758/s13428-017-0996-1",
+    "title": "Facial expression analysis with AFFDEX and FACET: A validation study",
+    "year": 2017,
+    "venue": "Behavior Research Methods",
+    "authors": [
+      "Sabrina St\u00f6ckli",
+      "Michael Schulte\u2010Mecklenbeck",
+      "Stefan Borer",
+      "Andrea C. Samson"
+    ],
+    "citation_count": 278,
+    "pdf_url": "https://link.springer.com/content/pdf/10.3758/s13428-017-0996-1.pdf",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Facet (psychology)",
+      "Facial expression",
+      "Expression (computer science)",
+      "Psychology",
+      "Computer science",
+      "Artificial intelligence",
+      "Natural language processing"
+    ],
+    "openalex_id": "https://openalex.org/W2775666429",
+    "id": "P3b27f9c753"
+  },
+  {
+    "doi": "https://doi.org/10.48550/arxiv.1203.6722",
+    "title": "Face Expression Recognition and Analysis: The State of the Art",
+    "year": 2012,
+    "venue": "arXiv (Cornell University)",
+    "authors": [
+      "Vinay Bettadapura"
+    ],
+    "citation_count": 272,
+    "pdf_url": "https://arxiv.org/pdf/1203.6722",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Computer science",
+      "Facial expression",
+      "Expression (computer science)",
+      "Standardization",
+      "Field (mathematics)",
+      "Feature extraction",
+      "Face (sociological concept)",
+      "Feature (linguistics)",
+      "Facial recognition system",
+      "Artificial intelligence",
+      "Animation",
+      "Facial motion capture",
+      "Three-dimensional face recognition",
+      "Action (physics)",
+      "Face detection"
+    ],
+    "openalex_id": "https://openalex.org/W1640878532",
+    "id": "Pe6ba40cf6f"
+  },
+  {
+    "doi": "https://doi.org/10.1609/aaai.v35i4.16465",
+    "title": "Robust Lightweight Facial Expression Recognition Network with Label Distribution Training",
+    "year": 2021,
+    "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+    "authors": [
+      "Zengqun Zhao",
+      "Qingshan Liu",
+      "Feng Zhou"
+    ],
+    "citation_count": 262,
+    "pdf_url": "https://ojs.aaai.org/index.php/AAAI/article/download/16465/16272",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Robustness (evolution)",
+      "Computer science",
+      "Pattern recognition (psychology)",
+      "Code (set theory)",
+      "Artificial intelligence",
+      "Convolution (computer science)",
+      "Salient",
+      "Facial expression recognition",
+      "Feature (linguistics)",
+      "Facial expression",
+      "Facial recognition system"
+    ],
+    "openalex_id": "https://openalex.org/W3175546442",
+    "id": "P1e8f433242"
+  },
+  {
+    "doi": "https://doi.org/10.1109/t-affc.2011.13",
+    "title": "Facial Expression Recognition Using Facial Movement Features",
+    "year": 2011,
+    "venue": "IEEE Transactions on Affective Computing",
+    "authors": [
+      "Ligang Zhang",
+      "Dian Tjondronegoro"
+    ],
+    "citation_count": 251,
+    "pdf_url": "https://eprints.qut.edu.au/43787/1/Affective_Computing_LigangZhang.pdf",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Facial expression",
+      "Computer science",
+      "Artificial intelligence",
+      "Salient",
+      "Face (sociological concept)",
+      "Computer vision",
+      "Pattern recognition (psychology)",
+      "Matching (statistics)",
+      "Expression (computer science)",
+      "Three-dimensional face recognition",
+      "Facial muscles",
+      "Feature (linguistics)",
+      "Face hallucination",
+      "Facial recognition system",
+      "Speech recognition"
+    ],
+    "openalex_id": "https://openalex.org/W2129183325",
+    "id": "Paf68b90a54"
+  },
+  {
+    "doi": "https://doi.org/10.3390/biomimetics8020199",
+    "title": "Distract Your Attention: Multi-Head Cross Attention Network for Facial Expression Recognition",
+    "year": 2023,
+    "venue": "Biomimetics",
+    "authors": [
+      "Zhengyao Wen",
+      "Wenzhong Lin",
+      "Tao Wang",
+      "Ge Xu"
+    ],
+    "citation_count": 245,
+    "pdf_url": "https://www.mdpi.com/2313-7673/8/2/199/pdf?version=1683882680",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Computer science",
+      "Margin (machine learning)",
+      "Facial expression",
+      "Encoding (memory)",
+      "Artificial intelligence",
+      "Feature (linguistics)",
+      "Pattern recognition (psychology)",
+      "Attention network",
+      "Face (sociological concept)",
+      "Key (lock)",
+      "Expression (computer science)",
+      "Cluster analysis"
+    ],
+    "openalex_id": "https://openalex.org/W4376278471",
+    "id": "P8a38375a82"
+  },
+  {
+    "doi": "https://doi.org/10.3389/fpsyg.2014.01516",
+    "title": "Warsaw set of emotional facial expression pictures: a validation study of facial display photographs",
+    "year": 2015,
+    "venue": "Frontiers in Psychology",
+    "authors": [
+      "Micha\u0142 Olszanowski",
+      "Grzegorz Pochwatko",
+      "Krzysztof Kuklinski",
+      "Micha\u0142 \u015acibor-Rylski",
+      "Peter Lewinski",
+      "Rafa\u0142 Ohme"
+    ],
+    "citation_count": 229,
+    "pdf_url": "https://www.frontiersin.org/articles/10.3389/fpsyg.2014.01516/pdf",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Facial expression",
+      "Set (abstract data type)",
+      "Psychology",
+      "Emotional expression",
+      "Expression (computer science)",
+      "Face (sociological concept)",
+      "Meaning (existential)",
+      "Cognitive psychology",
+      "Quality (philosophy)",
+      "Task (project management)",
+      "Emotion classification",
+      "Social psychology"
+    ],
+    "openalex_id": "https://openalex.org/W2138521251",
+    "id": "P87ed5e6a86"
+  },
+  {
+    "doi": "https://doi.org/10.48550/arxiv.1612.02903",
+    "title": "Facial Expression Recognition using Convolutional Neural Networks: State of the Art",
+    "year": 2016,
+    "venue": "arXiv (Cornell University)",
+    "authors": [
+      "Christopher Pramerdorfer",
+      "Martin Kampel"
+    ],
+    "citation_count": 213,
+    "pdf_url": "https://arxiv.org/pdf/1612.02903",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Convolutional neural network",
+      "Computer science",
+      "Facial expression",
+      "Facial expression recognition",
+      "Expression (computer science)",
+      "Artificial intelligence",
+      "State (computer science)",
+      "Speech recognition",
+      "Pattern recognition (psychology)"
+    ],
+    "openalex_id": "https://openalex.org/W2566938590",
+    "id": "P160fbc857d"
+  },
+  {
+    "doi": "https://doi.org/10.1109/access.2019.2949741",
+    "title": "A Face Emotion Recognition Method Using Convolutional Neural Network and Image Edge Computing",
+    "year": 2019,
+    "venue": "IEEE Access",
+    "authors": [
+      "Hongli Zhang",
+      "Alireza Jolfaei",
+      "Mamoun Alazab"
+    ],
+    "citation_count": 205,
+    "pdf_url": "https://ieeexplore.ieee.org/ielx7/6287639/8600701/08884205.pdf",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Artificial intelligence",
+      "Softmax function",
+      "Pattern recognition (psychology)",
+      "Convolutional neural network",
+      "Computer science",
+      "Facial recognition system",
+      "Feature extraction",
+      "Facial expression",
+      "Robustness (evolution)",
+      "Three-dimensional face recognition",
+      "Computer vision"
+    ],
+    "openalex_id": "https://openalex.org/W2982383280",
+    "id": "P2ffc8f8392"
+  },
+  {
+    "id": "P1157d42c3d",
+    "openalex_id": "https://openalex.org/W2938404524",
+    "title": "A Review on Automatic Facial Expression Recognition Systems Assisted by Multimodal Sensor Data",
+    "doi": "https://doi.org/10.3390/s19081863",
+    "year": 2019,
+    "venue": null,
+    "authors": [],
+    "citation_count": 204,
+    "pdf_url": "https://www.mdpi.com/1424-8220/19/8/1863/pdf?version=1556181562",
+    "has_oa_pdf": true
+  },
+  {
+    "doi": "https://doi.org/10.1111/jnp.12009",
+    "title": "Assessment of perception of morphed facial expressions using the Emotion Recognition Task: Normative data from healthy participants aged 8\u201375",
+    "year": 2013,
+    "venue": "Journal of Neuropsychology",
+    "authors": [
+      "Roy P. C. Kessels",
+      "Barbara Montagne",
+      "A.W.C.J. Hendriks",
+      "David I. Perrett",
+      "Edward H.F. de Haan"
+    ],
+    "citation_count": 191,
+    "pdf_url": "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1111/jnp.12009",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Psychology",
+      "Normative",
+      "Perception",
+      "Task (project management)",
+      "Emotion recognition",
+      "Cognitive psychology",
+      "Facial expression",
+      "Emotion perception",
+      "Social psychology"
+    ],
+    "openalex_id": "https://openalex.org/W2101075036",
+    "id": "Pc9b2bb02f0"
+  },
+  {
+    "doi": "https://doi.org/10.1371/journal.pone.0223905",
+    "title": "Assessing the convergent validity between the automated emotion recognition software Noldus FaceReader 7 and Facial Action Coding System Scoring",
+    "year": 2019,
+    "venue": "PLoS ONE",
+    "authors": [
+      "Tanja Skiendziel",
+      "Andreas R\u00f6sch",
+      "Oliver C. Schultheiss"
+    ],
+    "citation_count": 186,
+    "pdf_url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0223905&type=printable",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Facial Action Coding System",
+      "Facial expression",
+      "Coding (social sciences)",
+      "Face validity",
+      "Convergent validity",
+      "Computer science",
+      "Psychology",
+      "Artificial intelligence",
+      "Cognitive psychology"
+    ],
+    "openalex_id": "https://openalex.org/W2980594093",
+    "id": "Pc3e6043815"
+  },
+  {
+    "doi": "https://doi.org/10.1186/s40064-015-1427-3",
+    "title": "Facial expression recognition and histograms of oriented gradients: a comprehensive study",
+    "year": 2015,
+    "venue": "SpringerPlus",
+    "authors": [
+      "Pierluigi Carcagn\u00ec",
+      "Marco Del Coco",
+      "Marco Leo",
+      "Cosimo Distante"
+    ],
+    "citation_count": 182,
+    "pdf_url": "https://doi.org/10.1186/s40064-015-1427-3",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Computer science",
+      "Pipeline (software)",
+      "Histogram of oriented gradients",
+      "Histogram",
+      "Facial expression",
+      "Artificial intelligence",
+      "Expression (computer science)",
+      "Pattern recognition (psychology)",
+      "Computer vision",
+      "Set (abstract data type)",
+      "Identification (biology)",
+      "Session (web analytics)",
+      "Task (project management)"
+    ],
+    "openalex_id": "https://openalex.org/W1959806570",
+    "id": "P1e095e1f3d"
+  },
+  {
+    "doi": "https://doi.org/10.1609/aaai.v32i1.12277",
+    "title": "ExprGAN: Facial Expression Editing With Controllable Expression Intensity",
+    "year": 2018,
+    "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+    "authors": [
+      "Hui Ding",
+      "Kumar Sricharan",
+      "Rama Chellappa"
+    ],
+    "citation_count": 181,
+    "pdf_url": "https://ojs.aaai.org/index.php/AAAI/article/download/12277/12136",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Expression (computer science)",
+      "Computer science",
+      "Facial expression",
+      "Face (sociological concept)",
+      "Artificial intelligence",
+      "Encoder",
+      "Image editing",
+      "Encoding (memory)",
+      "Scheme (mathematics)",
+      "Image (mathematics)",
+      "Computer vision",
+      "Pattern recognition (psychology)",
+      "Speech recognition"
+    ],
+    "openalex_id": "https://openalex.org/W2754447548",
+    "id": "P4f178ecf82"
+  },
+  {
+    "doi": "https://doi.org/10.1371/journal.pone.0231968",
+    "title": "A performance comparison of eight commercially available automatic classifiers for facial affect recognition",
+    "year": 2020,
+    "venue": "PLoS ONE",
+    "authors": [
+      "Damien Dupr\u00e9",
+      "Eva G. Krumhuber",
+      "Dennis K\u00fcster",
+      "Gary McKeown"
+    ],
+    "citation_count": 179,
+    "pdf_url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0231968&type=printable",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Facial expression",
+      "Sadness",
+      "Disgust",
+      "Affect (linguistics)",
+      "Anger",
+      "Artificial intelligence",
+      "Computer science",
+      "Emotion classification",
+      "Surprise",
+      "Happiness",
+      "Pattern recognition (psychology)",
+      "Speech recognition",
+      "Machine learning"
+    ],
+    "openalex_id": "https://openalex.org/W3020447069",
+    "id": "Pe66b04a168"
+  },
+  {
+    "doi": "https://doi.org/10.1007/978-3-319-57021-1_6",
+    "title": "A Model of the Perception of Facial Expressions of Emotion by Humans: Research Overview and Perspectives",
+    "year": 2017,
+    "venue": "\u0098The \u009cSpringer series on challenges in machine learning",
+    "authors": [
+      "Aleix M. Mart\u0131\u0301nez",
+      "Shichuan Du"
+    ],
+    "citation_count": 176,
+    "pdf_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/3742375",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Surprise",
+      "Facial expression",
+      "Categorical variable",
+      "Psychology",
+      "Cognitive psychology",
+      "Perception",
+      "Feature (linguistics)",
+      "Face (sociological concept)",
+      "Emotion classification",
+      "Cognition",
+      "Face perception",
+      "Artificial intelligence",
+      "Computer science"
+    ],
+    "openalex_id": "https://openalex.org/W2122361883",
+    "id": "P3f9978d713"
+  },
+  {
+    "doi": "https://doi.org/10.1109/sisy52375.2021.9582508",
+    "title": "Facial expression and attributes recognition based on multi-task learning of lightweight neural networks",
+    "year": 2021,
+    "venue": null,
+    "authors": [
+      "A. Savchenko"
+    ],
+    "citation_count": 167,
+    "pdf_url": "https://arxiv.org/pdf/2103.17107",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Convolutional neural network",
+      "Computer science",
+      "Task (project management)",
+      "Face (sociological concept)",
+      "Feature (linguistics)",
+      "Facial expression",
+      "Facial recognition system",
+      "Artificial intelligence",
+      "Feature extraction",
+      "Pattern recognition (psychology)",
+      "Artificial neural network",
+      "Machine learning",
+      "Identification (biology)",
+      "Speech recognition",
+      "Task analysis",
+      "Deep learning"
+    ],
+    "openalex_id": "https://openalex.org/W3145166545",
+    "id": "Pbfb904f7de"
+  },
+  {
+    "doi": "https://doi.org/10.1109/access.2020.3010018",
+    "title": "Pyramid With Super Resolution for In-the-Wild Facial Expression Recognition",
+    "year": 2020,
+    "venue": "IEEE Access",
+    "authors": [
+      "Hung Vo",
+      "Guee-Sang Lee",
+      "Hyung-Jeong Yang",
+      "Soo-Hyung Kim"
+    ],
+    "citation_count": 166,
+    "pdf_url": "https://ieeexplore.ieee.org/ielx7/6287639/8948470/09143068.pdf",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Pyramid (geometry)",
+      "Computer science",
+      "Artificial intelligence",
+      "Smoothing",
+      "Expression (computer science)",
+      "Task (project management)",
+      "Confusion",
+      "Computer vision",
+      "Pattern recognition (psychology)",
+      "Resolution (logic)"
+    ],
+    "openalex_id": "https://openalex.org/W3043496927",
+    "id": "P062013fcd1"
+  },
+  {
+    "id": "Pac05213467",
+    "openalex_id": "https://openalex.org/W2280620570",
+    "title": "Deep learning the dynamic appearance and shape of facial action units",
+    "doi": "https://doi.org/10.1109/wacv.2016.7477625",
+    "year": 2016,
+    "venue": null,
+    "authors": [],
+    "citation_count": 162,
+    "pdf_url": "http://eprints.nottingham.ac.uk/31301/",
+    "has_oa_pdf": true
+  },
+  {
+    "doi": "https://doi.org/10.1609/aaai.v33i01.33018594",
+    "title": "Semantic Relationships Guided Representation Learning for Facial Action Unit Recognition",
+    "year": 2019,
+    "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+    "authors": [
+      "Guanbin Li",
+      "Xin Zhu",
+      "Yirui Zeng",
+      "Qing Wang",
+      "Liang Lin"
+    ],
+    "citation_count": 158,
+    "pdf_url": "https://ojs.aaai.org/index.php/AAAI/article/download/4879/4752",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Computer science",
+      "Artificial intelligence",
+      "Feature learning",
+      "Graph",
+      "Feature (linguistics)",
+      "Representation (politics)",
+      "Pattern recognition (psychology)",
+      "Machine learning",
+      "Natural language processing"
+    ],
+    "openalex_id": "https://openalex.org/W2903991757",
+    "id": "P21f674b8a5"
+  },
+  {
+    "doi": "https://doi.org/10.1016/j.biopsych.2010.02.019",
+    "title": "Facial Expression Recognition, Fear Conditioning, and Startle Modulation in Female Subjects with Conduct Disorder",
+    "year": 2010,
+    "venue": "Biological Psychiatry",
+    "authors": [
+      "Graeme Fairchild",
+      "Yvette Stobbe",
+      "Stephanie H.M. van Goozen",
+      "Andrew J. Calder",
+      "Ian Goodyer"
+    ],
+    "citation_count": 154,
+    "pdf_url": "http://www.biologicalpsychiatryjournal.com/article/S0006322310001642/pdf",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Psychology",
+      "Moro reflex",
+      "Sadness",
+      "Disgust",
+      "Anger",
+      "Facial expression",
+      "Developmental psychology",
+      "Emotional expression",
+      "Audiology",
+      "Aversive Stimulus",
+      "Fear-potentiated startle",
+      "Stimulus (psychology)",
+      "Valence (chemistry)",
+      "Fear conditioning",
+      "Amygdala"
+    ],
+    "openalex_id": "https://openalex.org/W2146618120",
+    "id": "Pf024445471"
+  },
+  {
+    "doi": "https://doi.org/10.1007/978-3-030-01261-8_43",
+    "title": "Deep Adaptive Attention for Joint Facial Action Unit Detection and Face Alignment",
+    "year": 2018,
+    "venue": "Lecture notes in computer science",
+    "authors": [
+      "Zhiwen Shao",
+      "Zhilei Liu",
+      "Jianfei Cai",
+      "Lizhuang Ma"
+    ],
+    "citation_count": 154,
+    "pdf_url": "https://arxiv.org/pdf/1803.05588",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Computer science",
+      "Artificial intelligence",
+      "Preprocessor",
+      "Face (sociological concept)",
+      "Face detection",
+      "Computer vision",
+      "Joint (building)",
+      "Pattern recognition (psychology)",
+      "Feature extraction",
+      "Facial recognition system",
+      "Action (physics)",
+      "Deep learning",
+      "Saliency map",
+      "Object-class detection"
+    ],
+    "openalex_id": "https://openalex.org/W2789992948",
+    "id": "P0ad013edcc"
+  },
+  {
+    "doi": "https://doi.org/10.1007/978-3-030-65414-6_35",
+    "title": "Investigating Bias and Fairness in Facial Expression Recognition",
+    "year": 2020,
+    "venue": "Lecture notes in computer science",
+    "authors": [
+      "Xu Tian",
+      "Jennifer C. White",
+      "Sinan Kalkan",
+      "Hatice G\u00fcne\u015f"
+    ],
+    "citation_count": 153,
+    "pdf_url": "https://zenodo.org/record/6530195",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Baseline (sea)",
+      "Computer science",
+      "Facial expression",
+      "Facial expression recognition",
+      "Artificial intelligence",
+      "Expression (computer science)",
+      "Affect (linguistics)",
+      "Population",
+      "Emotion recognition",
+      "Facial recognition system",
+      "Machine learning",
+      "Pattern recognition (psychology)"
+    ],
+    "openalex_id": "https://openalex.org/W3127463063",
+    "id": "Pd1705f703d"
+  },
+  {
+    "doi": "https://doi.org/10.1109/icpr.2010.1002",
+    "title": "A Set of Selected SIFT Features for 3D Facial Expression Recognition",
+    "year": 2010,
+    "venue": null,
+    "authors": [
+      "Stefano Berretti",
+      "Alberto Del Bimbo",
+      "Pietro Pala",
+      "Boulbaba Ben Amor",
+      "Mohamed Daoudi"
+    ],
+    "citation_count": 152,
+    "pdf_url": "https://hal.science/hal-00829354",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Scale-invariant feature transform",
+      "Artificial intelligence",
+      "Computer science",
+      "Pattern recognition (psychology)",
+      "Support vector machine",
+      "Set (abstract data type)",
+      "Facial expression",
+      "Facial expression recognition",
+      "Feature extraction",
+      "Expression (computer science)",
+      "Computer vision",
+      "Facial recognition system"
+    ],
+    "openalex_id": "https://openalex.org/W2051688810",
+    "id": "P63a0f3eb22"
+  },
+  {
+    "doi": "https://doi.org/10.1109/access.2019.2901521",
+    "title": "Learning Affective Video Features for Facial Expression Recognition via Hybrid Deep Learning",
+    "year": 2019,
+    "venue": "IEEE Access",
+    "authors": [
+      "Shiqing Zhang",
+      "Xianzhang Pan",
+      "Yueli Cui",
+      "Xiaoming Zhao",
+      "Limei Liu"
+    ],
+    "citation_count": 151,
+    "pdf_url": "https://ieeexplore.ieee.org/ielx7/6287639/8600701/08658192.pdf",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Artificial intelligence",
+      "Computer science",
+      "Discriminative model",
+      "Pattern recognition (psychology)",
+      "Convolutional neural network",
+      "Deep learning",
+      "Pooling",
+      "Feature (linguistics)",
+      "Deep belief network",
+      "Facial expression",
+      "Support vector machine",
+      "Feature learning",
+      "Feature extraction",
+      "Computer vision"
+    ],
+    "openalex_id": "https://openalex.org/W2919859337",
+    "id": "P57c4a78265"
+  },
+  {
+    "doi": "https://doi.org/10.1371/journal.pone.0084053",
+    "title": "Facial EMG Responses to Emotional Expressions Are Related to Emotion Perception Ability",
+    "year": 2014,
+    "venue": "PLoS ONE",
+    "authors": [
+      "Janina K\u00fcnecke",
+      "Andrea Hildebrandt",
+      "Guillermo Recio",
+      "Werner Sommer",
+      "Oliver Wilhelm"
+    ],
+    "citation_count": 147,
+    "pdf_url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0084053&type=printable",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Facial expression",
+      "Facial electromyography",
+      "Emotion perception",
+      "Psychology",
+      "Perception",
+      "Emotion classification",
+      "Embodied cognition",
+      "Facial muscles",
+      "Emotional expression",
+      "Cognitive psychology",
+      "Face perception",
+      "Mimicry",
+      "Social perception",
+      "Emotion recognition",
+      "Two-factor theory of emotion"
+    ],
+    "openalex_id": "https://openalex.org/W1972458871",
+    "id": "P43f272defc"
+  },
+  {
+    "doi": "https://doi.org/10.1007/s11263-020-01378-z",
+    "title": "J\u00c2A-Net: Joint Facial Action Unit Detection and Face Alignment Via Adaptive Attention",
+    "year": 2020,
+    "venue": "International Journal of Computer Vision",
+    "authors": [
+      "Zhiwen Shao",
+      "Zhilei Liu",
+      "Jianfei Cai",
+      "Lizhuang Ma"
+    ],
+    "citation_count": 145,
+    "pdf_url": "https://arxiv.org/pdf/2003.08834",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Computer science",
+      "Artificial intelligence",
+      "Preprocessor",
+      "Face detection",
+      "Face (sociological concept)",
+      "Feature (linguistics)",
+      "Pattern recognition (psychology)",
+      "Feature extraction",
+      "Computer vision",
+      "Code (set theory)",
+      "Joint (building)",
+      "Facial recognition system"
+    ],
+    "openalex_id": "https://openalex.org/W3011227460",
+    "id": "P566885e737"
+  },
+  {
+    "doi": "https://doi.org/10.1109/access.2022.3156598",
+    "title": "Ad-Corre: Adaptive Correlation-Based Loss for Facial Expression Recognition in the Wild",
+    "year": 2022,
+    "venue": "IEEE Access",
+    "authors": [
+      "Ali Pourramezan Fard",
+      "Mohammad H. Mahoor"
+    ],
+    "citation_count": 144,
+    "pdf_url": "https://ieeexplore.ieee.org/ielx7/6287639/9668973/09727163.pdf",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Discriminator",
+      "Pattern recognition (psychology)",
+      "Discriminative model",
+      "Feature (linguistics)",
+      "Feature vector",
+      "Artificial intelligence",
+      "Computer science",
+      "Embedding",
+      "Correlation",
+      "Feature learning",
+      "Cross entropy"
+    ],
+    "openalex_id": "https://openalex.org/W4214934944",
+    "id": "P986efb0456"
+  },
+  {
+    "doi": "https://doi.org/10.1109/cvprw56347.2022.00259",
+    "title": "ABAW: Valence-Arousal Estimation, Expression Recognition, Action Unit Detection &amp; Multi-Task Learning Challenges",
+    "year": 2022,
+    "venue": "2022 IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)",
+    "authors": [
+      "Dimitrios Kollias"
+    ],
+    "citation_count": 139,
+    "pdf_url": "https://qmro.qmul.ac.uk/xmlui/bitstream/123456789/80422/2/Kollias%20ABAW%3a%20Valence-Arousal%20Estimation%202022%20Accepted.pdf",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Valence (chemistry)",
+      "Computer science",
+      "Arousal",
+      "Artificial intelligence",
+      "Task (project management)",
+      "Baseline (sea)",
+      "Benchmark (surveying)",
+      "Competition (biology)",
+      "Machine learning",
+      "Action (physics)"
+    ],
+    "openalex_id": "https://openalex.org/W4292794012",
+    "id": "P4353ebaeb2"
+  },
+  {
+    "doi": "https://doi.org/10.1016/j.eswa.2013.11.041",
+    "title": "A neural-AdaBoost based facial expression recognition system",
+    "year": 2013,
+    "venue": "Expert Systems with Applications",
+    "authors": [
+      "Ebenezer Owusu",
+      "Yongzhao Zhan",
+      "Qi Mao"
+    ],
+    "citation_count": 138,
+    "pdf_url": "https://doi.org/10.1016/j.eswa.2013.11.041",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Computer science",
+      "Artificial intelligence",
+      "Pattern recognition (psychology)",
+      "AdaBoost",
+      "Feature extraction",
+      "Facial recognition system",
+      "Classifier (UML)",
+      "Facial expression",
+      "Artificial neural network",
+      "Face detection",
+      "Facial expression recognition",
+      "Face (sociological concept)",
+      "Speech recognition",
+      "Computer vision"
+    ],
+    "openalex_id": "https://openalex.org/W2033655022",
+    "id": "P00fd11840c"
+  },
+  {
+    "doi": "https://doi.org/10.1109/access.2017.2712788",
+    "title": "A Facial-Expression Monitoring System for Improved Healthcare in Smart Cities",
+    "year": 2017,
+    "venue": "IEEE Access",
+    "authors": [
+      "Ghulam Muhammad",
+      "Mansour Alsulaiman",
+      "Syed Umar Amin",
+      "Ahmed Ghoneim",
+      "Mohammed F. Alhamid"
+    ],
+    "citation_count": 136,
+    "pdf_url": "https://doi.org/10.1109/access.2017.2712788",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Local binary patterns",
+      "Computer science",
+      "Artificial intelligence",
+      "Pattern recognition (psychology)",
+      "Facial expression",
+      "Support vector machine",
+      "Histogram",
+      "Histogram of oriented gradients",
+      "Block (permutation group theory)",
+      "Feature (linguistics)",
+      "Facial recognition system",
+      "Face (sociological concept)",
+      "Feature selection",
+      "Feature extraction",
+      "Computer vision",
+      "Expression (computer science)",
+      "Set (abstract data type)"
+    ],
+    "openalex_id": "https://openalex.org/W2622525607",
+    "id": "Pb648c51c9e"
+  },
+  {
+    "doi": "https://doi.org/10.1109/taffc.2020.2973158",
+    "title": "A Deeper Look at Facial Expression Dataset Bias",
+    "year": 2020,
+    "venue": "IEEE Transactions on Affective Computing",
+    "authors": [
+      "Shan Li",
+      "Weihong Deng"
+    ],
+    "citation_count": 134,
+    "pdf_url": "https://arxiv.org/pdf/1904.11150",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Discriminative model",
+      "Artificial intelligence",
+      "Computer science",
+      "Generalization",
+      "Facial expression",
+      "Pattern recognition (psychology)",
+      "Machine learning",
+      "Expression (computer science)",
+      "Conditional probability distribution",
+      "Feature (linguistics)",
+      "Marginal distribution",
+      "Class (philosophy)"
+    ],
+    "openalex_id": "https://openalex.org/W2940983946",
+    "id": "P667d84aab3"
+  },
+  {
+    "doi": "https://doi.org/10.1371/journal.pone.0190634",
+    "title": "Sex differences in facial emotion recognition across varying expression intensity levels from videos",
+    "year": 2018,
+    "venue": "PLoS ONE",
+    "authors": [
+      "Tanja S. H. Wingenbach",
+      "Chris Ashwin",
+      "Mark Brosnan"
+    ],
+    "citation_count": 133,
+    "pdf_url": "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0190634&type=printable",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Sadness",
+      "Disgust",
+      "Facial expression",
+      "Contempt",
+      "Anger",
+      "Happiness",
+      "Psychology",
+      "Surprise",
+      "Emotional expression",
+      "Affect (linguistics)",
+      "Embarrassment",
+      "Emotion classification",
+      "Developmental psychology",
+      "Cognitive psychology",
+      "Audiology"
+    ],
+    "openalex_id": "https://openalex.org/W2782053762",
+    "id": "P294bfce06e"
+  },
+  {
+    "doi": "https://doi.org/10.24963/ijcai.2022/173",
+    "title": "Learning Multi-dimensional Edge Feature-based AU Relation Graph for Facial Action Unit Recognition",
+    "year": 2022,
+    "venue": "Proceedings of the Thirty-First International Joint Conference on Artificial Intelligence",
+    "authors": [
+      "Cheng Luo",
+      "Siyang Song",
+      "Weicheng Xie",
+      "Linlin Shen",
+      "Hatice G\u00fcne\u015f"
+    ],
+    "citation_count": 131,
+    "pdf_url": "https://www.ijcai.org/proceedings/2022/0173.pdf",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Computer science",
+      "Artificial intelligence",
+      "Feature learning",
+      "Graph",
+      "Pattern recognition (psychology)",
+      "Feature (linguistics)",
+      "Node (physics)",
+      "Code (set theory)",
+      "Facial recognition system",
+      "Enhanced Data Rates for GSM Evolution"
+    ],
+    "openalex_id": "https://openalex.org/W4285601347",
+    "id": "P682aa12a26"
+  },
+  {
+    "doi": "https://doi.org/10.1109/ccwc47524.2020.9031283",
+    "title": "Facial Expression Recognition with Convolutional Neural Networks",
+    "year": 2020,
+    "venue": "2020 10th Annual Computing and Communication Workshop and Conference (CCWC)",
+    "authors": [
+      "Shekhar Singh",
+      "Fatma Nasoz"
+    ],
+    "citation_count": 130,
+    "pdf_url": "https://hdl.handle.net/11059/13864",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Computer science",
+      "Convolutional neural network",
+      "Facial expression",
+      "Artificial intelligence",
+      "Pooling",
+      "Feature extraction",
+      "Pattern recognition (psychology)",
+      "Three-dimensional face recognition",
+      "Feature (linguistics)",
+      "Face (sociological concept)",
+      "Facial recognition system",
+      "Face detection",
+      "Field (mathematics)",
+      "Task (project management)",
+      "Speech recognition",
+      "Expression (computer science)"
+    ],
+    "openalex_id": "https://openalex.org/W3012325339",
+    "id": "P1fb8a426a7"
+  },
+  {
+    "doi": "https://doi.org/10.3389/fpsyg.2021.627561",
+    "title": "Automatic Facial Expression Recognition in Standardized and Non-standardized Emotional Expressions",
+    "year": 2021,
+    "venue": "Frontiers in Psychology",
+    "authors": [
+      "Theresa K\u00fcntzler",
+      "T. Tim A. H\u00f6fling",
+      "Georg W. Alpers"
+    ],
+    "citation_count": 129,
+    "pdf_url": "https://doi.org/10.3389/fpsyg.2021.627561",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Facial expression",
+      "Standardized test",
+      "Expression (computer science)",
+      "Psychology",
+      "Emotional expression",
+      "Facial recognition system",
+      "Emotion recognition",
+      "Face (sociological concept)",
+      "Artificial intelligence",
+      "Computer science",
+      "Facial Action Coding System",
+      "Facial expression recognition",
+      "Cognitive psychology",
+      "Pattern recognition (psychology)"
+    ],
+    "openalex_id": "https://openalex.org/W3158068891",
+    "id": "Pf01595b4c5"
+  },
+  {
+    "doi": "https://doi.org/10.1109/access.2017.2676238",
+    "title": "Facial Expression Recognition Utilizing Local Direction-Based Robust Features and Deep Belief Network",
+    "year": 2017,
+    "venue": "IEEE Access",
+    "authors": [
+      "Md. Zia Uddin",
+      "Mohammad Mehedi Hassan",
+      "Ahmad Almogren",
+      "Atif Alamri",
+      "Majed Alrubaian",
+      "Giancarlo Fortino"
+    ],
+    "citation_count": 129,
+    "pdf_url": "https://doi.org/10.1109/access.2017.2676238",
+    "has_oa_pdf": true,
+    "concepts": [
+      "Computer science",
+      "Local binary patterns",
+      "Artificial intelligence",
+      "Facial expression",
+      "Pixel",
+      "Feature extraction",
+      "Pattern recognition (psychology)",
+      "Computer vision",
+      "Feature (linguistics)",
+      "Expression (computer science)",
+      "Face (sociological concept)",
+      "Process (computing)",
+      "Facial recognition system",
+      "Enhanced Data Rates for GSM Evolution"
+    ],
+    "openalex_id": "https://openalex.org/W2591940486",
+    "id": "P351667019f"
+  }
+]

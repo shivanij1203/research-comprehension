@@ -1,0 +1,38 @@
+# Secrets
+.env
+.env.local
+*.key
+
+# Cache of API responses (graders use their own key + cache)
+cache/
+*.cache
+
+# Development logs
+data/*_log.txt
+data/eval_run_*.txt
+data/smoke*.txt
+data/test_*.txt
+
+# Regenerated debug artifacts (from corpus assembly scripts)
+data/invalid_pdfs.json
+data/download_failures.json
+data/still_failed.json
+data/missing_papers.json
+data/missing_papers_checklist.md
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Editors
+.vscode/
+.idea/
+*.swp
+.DS_Store
+.Rhistory

@@ -1,0 +1,1802 @@
+[
+  {
+    "section_db_id": 826,
+    "paper_id": "Pde0c797106",
+    "section_name": "early",
+    "text_preview": "IEEE TRANSACTIONS ON AFFECTIVE COMPUTING 1 AffectNet: A Database for Facial Expression, Valence, and Arousal Computing in the Wild Ali Mollahosseini, Student Member, IEEE, Behzad Hasani, Student Membe"
+  },
+  {
+    "section_db_id": 827,
+    "paper_id": "Pde0c797106",
+    "section_name": "middle",
+    "text_preview": "e 2 shows a list of the state-of-the-art algorithms and their performance on the databases listed in Table 1.\n\nIEEE TRANSACTIONS ON AFFECTIVE COMPUTING 6 Fig. 2. A screen-shot of the software applicat"
+  },
+  {
+    "section_db_id": 828,
+    "paper_id": "Pde0c797106",
+    "section_name": "late",
+    "text_preview": " baselines on AffectNet indicates that Affect- Net is a challenging database and a great resource to further improve the performance of facial expression recognition systems. Figure 5 shows nine sampl"
+  },
+  {
+    "section_db_id": 829,
+    "paper_id": "P96b0f6a53d",
+    "section_name": "early",
+    "text_preview": "1 Deep Facial Expression Recognition: A Survey Shan Li and Weihong Deng\u2217, Member, IEEE Abstract\u2014With the transition of facial expression recognition (FER) from laboratory-controlled to challenging in-"
+  },
+  {
+    "section_db_id": 830,
+    "paper_id": "P96b0f6a53d",
+    "section_name": "middle",
+    "text_preview": "ER. Inspired by the center loss [168], which penalizes the distance between deep features and their corresponding class centers, two variations were proposed to assist the supervision of the softmax l"
+  },
+  {
+    "section_db_id": 831,
+    "paper_id": "P96b0f6a53d",
+    "section_name": "late",
+    "text_preview": "on and further enhance the robustness. For example, participants in the EmotiW challenges and Audio Video Emotion Challenges (AVEC) [252], [253] considered the audio model to be the second most import"
+  },
+  {
+    "section_db_id": 832,
+    "paper_id": "P9e002d58b2",
+    "section_name": "early",
+    "text_preview": "PS 351 \u00a9 2010 The Psychonomic Society, Inc. PS Faces with neutral or emotional expressions are frequently used as experimental stimuli in a wide array of research areas, including perception, attentio"
+  },
+  {
+    "section_db_id": 833,
+    "paper_id": "P9e002d58b2",
+    "section_name": "middle",
+    "text_preview": "25, JM2-8, PF1-24; surprise,1 WF2-16, JB1-12, JM1-16, SW1-16; fear, WF3-16, JJ5-13, NR1-19, PE3-21; anger, WF3-4, A1-14, NR2-7, MF2-5) displaying the facial expressions in prototypical ways. The manua"
+  },
+  {
+    "section_db_id": 834,
+    "paper_id": "P9e002d58b2",
+    "section_name": "late",
+    "text_preview": " Another reason was that our aim was to ensure sufficiently large numbers of faces per category while reducing design complexity. As a consequence, to minimize potential effects of differences in rati"
+  },
+  {
+    "section_db_id": 835,
+    "paper_id": "Pe532367c67",
+    "section_name": "early",
+    "text_preview": "1 Facial Expression Analysis under Partial Occlusion: A Survey*1 Ligang Zhang1, Brijesh Verma1, Dian Tjondronegoro2 and Vinod Chandran3 1Central Queensland University 2Southern Cross University 3Queen"
+  },
+  {
+    "section_db_id": 836,
+    "paper_id": "Pe532367c67",
+    "section_name": "middle",
+    "text_preview": " using Local Binary Pattern (LBP) maps that generally have good robustness against illumination variations. Fusion of LBP maps and SRC was found to outperform SRC under non-occlusion, occluded eyes, a"
+  },
+  {
+    "section_db_id": 837,
+    "paper_id": "Pe532367c67",
+    "section_name": "late",
+    "text_preview": "s because subjects may need a certain amount of time to get used to the presence of occlusion, to accurately express facial movements, and to fully engage themselves to the emotional stimuli and the c"
+  },
+  {
+    "section_db_id": 838,
+    "paper_id": "P1d5a9167d8",
+    "section_name": "early",
+    "text_preview": "FaceWarehouse: A 3D Facial Expression Database for Visual Computing Chen Cao, Yanlin Weng, Shun Zhou, Yiying Tong, and Kun Zhou Abstract\u2014We present FaceWarehouse, a database of 3D facial expressions f"
+  },
+  {
+    "section_db_id": 839,
+    "paper_id": "P1d5a9167d8",
+    "section_name": "middle",
+    "text_preview": " shape changes (e.g., mouth-open and smile). In the worst case, there are about 20 feature points that do not match the facial features in images. We thus require a small amount of user interaction to"
+  },
+  {
+    "section_db_id": 840,
+    "paper_id": "P1d5a9167d8",
+    "section_name": "late",
+    "text_preview": "put: one is the target photo that contains an undesirable expression and the other one is the reference image that contains the desired expression, such as smiling. As modifying expression causes glob"
+  },
+  {
+    "section_db_id": 841,
+    "paper_id": "P2bbf566293",
+    "section_name": "early",
+    "text_preview": "Going Deeper in Facial Expression Recognition using Deep Neural Networks Ali Mollahosseini1, David Chan2, and Mohammad H. Mahoor1,2 1 Department of Electrical and Computer Engineering 2 Department of "
+  },
+  {
+    "section_db_id": 842,
+    "paper_id": "P2bbf566293",
+    "section_name": "middle",
+    "text_preview": "ds on Riemannian manifold. A 3D CNN with deformable action parts constraints is introduced in [25] which can detect speci\ufb01c facial action parts under the structured spatial constraints, and obtain the"
+  },
+  {
+    "section_db_id": 843,
+    "paper_id": "P2bbf566293",
+    "section_name": "late",
+    "text_preview": "ich attempts to match the distribution of the training data in a class-to-class manner. Extensive experiments were performed using four classi\ufb01ers (SVM, Nearest Mean Classi\ufb01er, Weighted Template Match"
+  },
+  {
+    "section_db_id": 844,
+    "paper_id": "Pf2aa1907d7",
+    "section_name": "early",
+    "text_preview": "JOURNAL OF LATEX CLASS FILES, VOL. 14, NO. 8, AUGUST 2015 1 Region Attention Networks for Pose and Occlusion Robust Facial Expression Recognition Kai Wang, Xiaojiang Peng, Jianfei Yang, Debin Meng, an"
+  },
+  {
+    "section_db_id": 845,
+    "paper_id": "Pf2aa1907d7",
+    "section_name": "middle",
+    "text_preview": "Loss can be also added to the relation-attention module. However, since the features of the relation-attention module already include holistic information, we experimentally \ufb01nd there is no gain by ad"
+  },
+  {
+    "section_db_id": 846,
+    "paper_id": "Pf2aa1907d7",
+    "section_name": "late",
+    "text_preview": "ndmark-based cropping, we set the radius as 0.4 of the side of image which ensures a similar size as \ufb01xed cropping. The \ufb01xed cropping strategy consistently outperforms the random cropping even dozens "
+  },
+  {
+    "section_db_id": 847,
+    "paper_id": "Pb57c5cd639",
+    "section_name": "early",
+    "text_preview": "IEEE TRANSACTIONS ON IMAGE PROCESSING, VOL. 28, NO. 5, MAY 2019 2439 Occlusion Aware Facial Expression Recognition Using CNN With Attention Mechanism Yong Li , Student Member, IEEE, Jiabei Zeng , Memb"
+  },
+  {
+    "section_db_id": 848,
+    "paper_id": "Pb57c5cd639",
+    "section_name": "middle",
+    "text_preview": "gion centers, we get a total of 24 local regions, each with a size of 512 \u00d7 6 \u00d7 6. 2) Occlusion Perception With Gate Unit: We embed the Patch-Gated Unit in the pACNN to automatically perceives the blo"
+  },
+  {
+    "section_db_id": 849,
+    "paper_id": "Pb57c5cd639",
+    "section_name": "late",
+    "text_preview": "onfused expression categories are fear and surprise, disgust and sad, fear and sad. We carefully browsed all predictions on FED-RO and displayed some representative failed examples in Fig. 9. Although"
+  },
+  {
+    "section_db_id": 850,
+    "paper_id": "P29a8d4a2c1",
+    "section_name": "early",
+    "text_preview": "Training Deep Networks for Facial Expression Recognition with Crowd-Sourced Label Distribution Emad Barsoum, Cha Zhang, Cristian Canton Ferrer and Zhengyou Zhang Microsoft Research One Microsoft Way, "
+  },
+  {
+    "section_db_id": 851,
+    "paper_id": "P29a8d4a2c1",
+    "section_name": "middle",
+    "text_preview": "tagging quality versus the number of taggers. We randomly chose 10k images in the data set and assume that the majority of the 10 labels are a good approximation to the\u201cground truth\u201dlabel. Then, when "
+  },
+  {
+    "section_db_id": 852,
+    "paper_id": "P29a8d4a2c1",
+    "section_name": "late",
+    "text_preview": "best performing network. We perform well on most of the emotions except disgust and contempt. This is because we have very few examples in the FER+ training set that are labeled with these two emotion"
+  },
+  {
+    "section_db_id": 853,
+    "paper_id": "P09a571a332",
+    "section_name": "early",
+    "text_preview": "1 Testing the \u2018Efficient Network TRaining (ENTR)\u2019 Hypothesis: initially reducing training image size makes Convolutional Neural Network training for image recognition tasks more efficient Thomas Cheri"
+  },
+  {
+    "section_db_id": 854,
+    "paper_id": "P09a571a332",
+    "section_name": "middle",
+    "text_preview": ", etching method, and quality (Fig. 2 A-D). In total, the dataset contains 1460 images in 7 classes. The second is the UC Merced dataset (hereafter \u2018UCM dataset\u2019)17 that is widely used in remote sensi"
+  },
+  {
+    "section_db_id": 855,
+    "paper_id": "P09a571a332",
+    "section_name": "late",
+    "text_preview": "et18 architecture was most efficient. The \n\n9 Figure 5. Experimental results for the network training across datasets and ResNet models measured as classification accuracy. The first and second graph "
+  },
+  {
+    "section_db_id": 856,
+    "paper_id": "P5447665cfe",
+    "section_name": "early",
+    "text_preview": "Facial expression recognition from near-infrared videos\u2606 Guoying Zhao a,\u204e, Xiaohua Huang a,c, Matti Taini a, Stan Z. Li b, Matti Pietik\u00e4inen a a Machine Vision Group, Infotech Oulu and Department of C"
+  },
+  {
+    "section_db_id": 857,
+    "paper_id": "P5447665cfe",
+    "section_name": "middle",
+    "text_preview": ";b = 2 C C\u22121 \u00f0 \u00de \u2211 C\u22121 i=1 \u2211 C j=i + 1 1 NiNj \u2211 Ni k=1 \u2211 Nj l=1 \u03c72 S i;k \u00f0 \u00de b ; M j;l \u00f0 \u00de b \u0001 \u0003 ; s2 E;b = \u2211 C\u22121 i=1 \u2211 C j=i + 1 \u2211 Ni k=1 \u2211 Nj l=1 \u03c72 S i;k \u00f0 \u00de b ; M j;l \u00f0 \u00de b \u0001 \u0003 \u2212mE;b \u0001 \u00032: The Chi"
+  },
+  {
+    "section_db_id": 858,
+    "paper_id": "P5447665cfe",
+    "section_name": "late",
+    "text_preview": " system recognition. As shown in Table 4, when we use data from normal illumination in NIR (VIS) environment for training, and the three illumination conditions from different imaging systems, i.e. VI"
+  },
+  {
+    "section_db_id": 859,
+    "paper_id": "Pe91a7c2d18",
+    "section_name": "early",
+    "text_preview": "Joint Fine-Tuning in Deep Neural Networks for Facial Expression Recognition Heechul Jung Sihaeng Lee Junho Yim Sunjeong Park Junmo Kim School of Electrical Engineering Korea Advanced Institute of Scie"
+  },
+  {
+    "section_db_id": 860,
+    "paper_id": "Pe91a7c2d18",
+    "section_name": "middle",
+    "text_preview": " Similar to the augmentation of image sequences, the normalized facial landmark points are also horizontally \ufb02ipped. Then, Gaussian noise is added to the raw landmark points. \u02dcx(t) i = \u00afx(t) i + z(t) "
+  },
+  {
+    "section_db_id": 861,
+    "paper_id": "Pe91a7c2d18",
+    "section_name": "late",
+    "text_preview": "s record had not been broken for three years. However, we have signif- 2988 Authorized licensed use limited to: University of South Florida. Downloaded on May 03,2026 at 00:29:42 UTC from IEEE Xplore."
+  },
+  {
+    "section_db_id": 862,
+    "paper_id": "Pdccbf395b3",
+    "section_name": "early",
+    "text_preview": "sensors Article A Brief Review of Facial Emotion Recognition Based on Visual Information Byoung Chul Ko ID Department of Computer Engineering, Keimyung University, Daegu 42601, Korea; niceko@kmu.ac.kr"
+  },
+  {
+    "section_db_id": 863,
+    "paper_id": "Pdccbf395b3",
+    "section_name": "middle",
+    "text_preview": " their low computational complexity and high degree of accuracy [22]. However, feature extraction and the classi\ufb01ers should be designed by the programmer and they cannot be jointly optimized to improv"
+  },
+  {
+    "section_db_id": 864,
+    "paper_id": "Pdccbf395b3",
+    "section_name": "late",
+    "text_preview": "nversational expressions under the assumption that people understand emotions by analyzing both the conversational expressions as well as the emotional expressions. This database consists of more than"
+  },
+  {
+    "section_db_id": 865,
+    "paper_id": "P36fd9fd9e8",
+    "section_name": "early",
+    "text_preview": "Automatic Analysis of Facial Affect: A Survey of Registration, Representation, and Recognition Evangelos Sariyanidi, Hatice Gunes, and Andrea Cavallaro Abstract\u2014Automatic affect analysis has attracted"
+  },
+  {
+    "section_db_id": 866,
+    "paper_id": "P36fd9fd9e8",
+    "section_name": "middle",
+    "text_preview": " counterparts, however, they are more sensitive to registration errors. They assume that texture variations are caused only by facial motion, and therefore they may interpret temporal registration err"
+  },
+  {
+    "section_db_id": 867,
+    "paper_id": "P36fd9fd9e8",
+    "section_name": "late",
+    "text_preview": "mporal representations. Such representations can convey semantic information and have low dimensionality. One additional advantage is that head-pose variations in a small temporal window can be assume"
+  },
+  {
+    "section_db_id": 868,
+    "paper_id": "P1b329ea2a3",
+    "section_name": "early",
+    "text_preview": "Suppressing Uncertainties for Large-Scale Facial Expression Recognition Kai Wang\u22171,2, Xiaojiang Peng*1, Jianfei Yang3, Shijian Lu3, and Yu Qiao\u20201 1ShenZhen Key Lab of Computer Vision and Pattern Recog"
+  },
+  {
+    "section_db_id": 869,
+    "paper_id": "P1b329ea2a3",
+    "section_name": "middle",
+    "text_preview": "ation to suppress these uncertainties and only modi\ufb01es some of the uncertain samples. Table 1: The statistics of our WebEmotion. Category Happy Sad Surprise Fear Angry Disgust Contempt Neutral Total #"
+  },
+  {
+    "section_db_id": 870,
+    "paper_id": "P1b329ea2a3",
+    "section_name": "late",
+    "text_preview": "setting equal weight for each loss achieves the best results. Increasing the weight of RR-Loss from 0.5 to 0.8 dramatically degrades performance which suggests that WCE-Loss is more important. Evaluat"
+  },
+  {
+    "section_db_id": 871,
+    "paper_id": "Pf5be759574",
+    "section_name": "early",
+    "text_preview": "Facial Expression Recognition via a Boosted Deep Belief Network Ping Liu\u2217 Shizhong Han\u2217 Zibo Meng Yan Tong Department of Computer Science and Engineering University of South Carolina, Columbia, SC 292"
+  },
+  {
+    "section_db_id": 872,
+    "paper_id": "Pf5be759574",
+    "section_name": "middle",
+    "text_preview": "t chooses the patches containing the most critical information of a target expression. DBN is a hierarchical graphical model composed of layers of nodes. The nodes in the higher layer learn the statis"
+  },
+  {
+    "section_db_id": 873,
+    "paper_id": "Pf5be759574",
+    "section_name": "late",
+    "text_preview": "assi\ufb01ers through BDBN learning are marked by boxes in Fig. 4. In addition, we only show those patches that were selected more frequently in the 8-fold experiments. Speci\ufb01cally, patches enclosed in red"
+  },
+  {
+    "section_db_id": 874,
+    "paper_id": "Pcbfd0c6549",
+    "section_name": "early",
+    "text_preview": "356 IEEE TRANSACTIONS ON IMAGE PROCESSING, VOL. 28, NO. 1, JANUARY 2019 Reliable Crowdsourcing and Deep Locality- Preserving Learning for Unconstrained Facial Expression Recognition Shan Li and Weihon"
+  },
+  {
+    "section_db_id": 875,
+    "paper_id": "Pcbfd0c6549",
+    "section_name": "middle",
+    "text_preview": "on p(ti j = y j|\u03b1i, \u03b2 j) = (1 + exp(\u2212\u03b1i\u03b2 j))\u22121, where 1/\u03b2 j is the dif\ufb01culty of the jth image and \u03b1i is the reliability of the ith annotator. Our goal is to optimize the log-likelihood of the given la"
+  },
+  {
+    "section_db_id": 876,
+    "paper_id": "Pcbfd0c6549",
+    "section_name": "late",
+    "text_preview": " used in the baseline system by a signi\ufb01cant margin, which indicates that the deep learning architecture is more robust and applicable for both basic and compound expression classi\ufb01cation. Finally, ou"
+  },
+  {
+    "section_db_id": 877,
+    "paper_id": "P0ba49b4074",
+    "section_name": "early",
+    "text_preview": "1 Automatic Facial Expression Recognition Using Features of Salient Facial Patches S L Happy and Aurobinda Routray Abstract\u2014 Extraction of discriminative features from salient facial patches plays a v"
+  },
+  {
+    "section_db_id": 878,
+    "paper_id": "P0ba49b4074",
+    "section_name": "middle",
+    "text_preview": "s produces a distinct edge which can be detected using a horizontal edge detector. Sobel edge detector [51] was used for this purpose. In images with different expressions, a lot of edges were obtaine"
+  },
+  {
+    "section_db_id": 879,
+    "paper_id": "P0ba49b4074",
+    "section_name": "late",
+    "text_preview": "ssion of each database. The rest data were used as testing set. The models were trained, and their performances were evaluated on samples of individual databases in testing set. This experiment was re"
+  },
+  {
+    "section_db_id": 880,
+    "paper_id": "P1570433ef6",
+    "section_name": "early",
+    "text_preview": "Deep-Emotion: Facial Expression Recognition Using Attentional Convolutional Network Shervin Minaee1, Amirali Abdolrashidi2 1Expedia Group 2University of California, Riverside Abstract\u2014Facial expressio"
+  },
+  {
+    "section_db_id": 881,
+    "paper_id": "P1570433ef6",
+    "section_name": "middle",
+    "text_preview": "t, \u03bb, is tuned on the validation set. Adding both dropout and \u21132 regularization enables us to train our models from scratch even on very small datasets, such as JAFFE and CK+. It is worth mentioning t"
+  },
+  {
+    "section_db_id": 882,
+    "paper_id": "P1570433ef6",
+    "section_name": "late",
+    "text_preview": "for providing us with access to the FERG database. We would also like to thank our colleagues and partners for reviewing our work, and providing very useful comments and suggestions. REFERENCES [1] Co"
+  },
+  {
+    "section_db_id": 883,
+    "paper_id": "P733249e62e",
+    "section_name": "early",
+    "text_preview": "Image based Static Facial Expression Recognition with Multiple Deep Network Learning Zhiding Yu Carnegie Mellon University 5000 Forbes Ave Pittsburgh, PA 15213 yzhiding@andrew.cmu.edu Cha Zhang Micros"
+  },
+  {
+    "section_db_id": 884,
+    "paper_id": "P733249e62e",
+    "section_name": "middle",
+    "text_preview": " and unit variance vector. 5. THE PROPOSED CNN MODEL We train the deep network models based on our own C++ and Cuda implementation of a 7 hidden layer CNN. The architecture and parameters of our CNN m"
+  },
+  {
+    "section_db_id": 885,
+    "paper_id": "P733249e62e",
+    "section_name": "late",
+    "text_preview": "one could see that voting based method constantly outperforms non-voting based method. Finally, We test the proposed multiple network learning on SFEW dataset. Fig. 9 shows both the validation and the"
+  },
+  {
+    "section_db_id": 886,
+    "paper_id": "P48099dfbd1",
+    "section_name": "early",
+    "text_preview": "Moving Faces, Looking Places: Validation of the Amsterdam Dynamic Facial Expression Set (ADFES) Job van der Schalk, Skyler T. Hawk, Agneta H. Fischer, and Bertjan Doosje University of Amsterdam We rep"
+  },
+  {
+    "section_db_id": 887,
+    "paper_id": "P48099dfbd1",
+    "section_name": "middle",
+    "text_preview": "we calculated \u201cunbiased hit rates\u201d (Hu; Wagner, 1993). We calculated this score for each emotion category as the proportion of correctly chosen labels, adjusted for the number of times participants er"
+  },
+  {
+    "section_db_id": 888,
+    "paper_id": "P48099dfbd1",
+    "section_name": "late",
+    "text_preview": " two-way interaction between ethnicity and head-turning, F(1, 104) \u0003 2.02, p \u0005 .16, \u00062 \u0003 .02. Simple effects analysis, however, revealed that, while there was no effect of head-turning in the Mediterr"
+  },
+  {
+    "section_db_id": 889,
+    "paper_id": "Pa6eed926f8",
+    "section_name": "early",
+    "text_preview": "Static Facial Expression Analysis in Tough Conditions: Data, Evaluation Protocol and Benchmark Abhinav Dhall1 Roland Goecke2,1 Simon Lucey3 Tom Gedeon1 1Research School of Computer Science, Australian"
+  },
+  {
+    "section_db_id": 890,
+    "paper_id": "Pa6eed926f8",
+    "section_name": "middle",
+    "text_preview": " is also stored for the scope of multimodal experiments. The database also contains video sequences, which have multiple actors (see, for example, Figure 3). In these situations, all actors have been "
+  },
+  {
+    "section_db_id": 891,
+    "paper_id": "Pa6eed926f8",
+    "section_name": "late",
+    "text_preview": "fp (4) Class Wise Recall = tp tp + fn (5) Class Wise Speci\ufb01city = tn tn + fp (6) Here, tp = true positive, fp = false positive, fn = false negative, and tn = true negative. Researchers should report t"
+  },
+  {
+    "section_db_id": 892,
+    "paper_id": "Pcc369b9c5c",
+    "section_name": "early",
+    "text_preview": "1 Survey on RGB, 3D, Thermal, and Multimodal Approaches for Facial Expression Recognition: History, Trends, and Affect-related Applications Ciprian A. Corneanu, Marc Oliu, Jeffrey F. Cohn, and Sergio "
+  },
+  {
+    "section_db_id": 893,
+    "paper_id": "Pcc369b9c5c",
+    "section_name": "middle",
+    "text_preview": " One such technique is Sequential Backward Selection (SBS), where the least signi\ufb01cant feature is iteratively removed until some criterion is met. In [162] SBS is used to merge RGB video and speech. A"
+  },
+  {
+    "section_db_id": 894,
+    "paper_id": "Pcc369b9c5c",
+    "section_name": "late",
+    "text_preview": "d, The face of emotion, 1971. [7] P. Ekman, \u201cUniversal and cultural differences in facial expression of emotion,\u201d Nebr. Sym. Motiv., vol. 19, pp. 207\u2013283, 1971. [8] P. Ekman and H. Oster, \u201cFacial expr"
+  },
+  {
+    "section_db_id": 895,
+    "paper_id": "P0c42805b91",
+    "section_name": "early",
+    "text_preview": "Learn to Accumulate Evidence from All Training Samples: Theory and Practice Deep Pandey 1 Qi Yu 1 Abstract Evidential deep learning, built upon belief theory and subjective logic, offers a principled "
+  },
+  {
+    "section_db_id": 896,
+    "paper_id": "P0c42805b91",
+    "section_name": "middle",
+    "text_preview": "ngs\u201d and stopping to learn from them. Consequently, the model fails to acquire new knowledge (i.e., update itself), even after being exposed to correct supervision (the label information). In these ca"
+  },
+  {
+    "section_db_id": 897,
+    "paper_id": "P0c42805b91",
+    "section_name": "late",
+    "text_preview": " regularization terms have been introduced that aim to penalize the incorrect evidence/incorrect belief of the model, leading to the model with accurate uncertainty estimates. Here, we briefly summari"
+  },
+  {
+    "section_db_id": 898,
+    "paper_id": "P815ce7b18c",
+    "section_name": "early",
+    "text_preview": "IEEE TRANSACTIONS ON IMAGE PROCESSING, VOL. 26, NO. 9, SEPTEMBER 2017 4193 Facial Expression Recognition Based on Deep Evolutional Spatial-Temporal Networks Kaihao Zhang, Yongzhen Huang, Member, IEEE,"
+  },
+  {
+    "section_db_id": 899,
+    "paper_id": "P815ce7b18c",
+    "section_name": "middle",
+    "text_preview": "each subnet has 30 neurons. The distortions of input data and weight are 0.1 and 0.05, respectively. The momentum is set as 0.9 and we update all the weights after learning each sequence. We adopt the"
+  },
+  {
+    "section_db_id": 900,
+    "paper_id": "P815ce7b18c",
+    "section_name": "late",
+    "text_preview": "the identical expression under weak illumination condition. This means that the focus on the facial expression recognition. While the features extracted from identical expression under different illum"
+  },
+  {
+    "section_db_id": 901,
+    "paper_id": "P3c1dace827",
+    "section_name": "early",
+    "text_preview": "Happy Mouth and Sad Eyes: Scanning Emotional Facial Expressions Hedwig Eisenbarth University of Regensburg Georg W. Alpers University of Mannheim and University of Wu\u00a8rzburg There is evidence that spe"
+  },
+  {
+    "section_db_id": 902,
+    "paper_id": "P3c1dace827",
+    "section_name": "middle",
+    "text_preview": "r longer fixations on the mouth. Bonferroni-corrected follow-up tests were conducted for significant main effects and interactions. Results Mean Fixation Duration Mean fixation duration differed betwe"
+  },
+  {
+    "section_db_id": 903,
+    "paper_id": "P3c1dace827",
+    "section_name": "late",
+    "text_preview": "e located above chance at the nose region, whereas the third fixation was directed toward the eye region. The authors conclude that these findings point to a holistic perception of facial expressions."
+  },
+  {
+    "section_db_id": 904,
+    "paper_id": "P01326f52b9",
+    "section_name": "early",
+    "text_preview": "Facial Expression Recognition by De-expression Residue Learning Huiyuan Yang, Umur Ciftci and Lijun Yin Department of Computer Science State University of New York at Binghamton, USA {hyang51, uciftci"
+  },
+  {
+    "section_db_id": 905,
+    "paper_id": "P01326f52b9",
+    "section_name": "middle",
+    "text_preview": "e second row. objective for the generator is described below: LcGAN(G) = \u22121 N N \u0002 i=1 \u0003 log \u0006 D \u0004 Iinput, G(Iinput) \u0005\u0007 + \u03b81 \u00b7 ||Itarget \u2212G(Iinput)||1 \b (2) Here, we use L1 loss for the image similarit"
+  },
+  {
+    "section_db_id": 906,
+    "paper_id": "P01326f52b9",
+    "section_name": "late",
+    "text_preview": " six expressions classi\ufb01cation. Method Setting Accuracy Wang et al.[26] 3D 61.79 Berretti et al.[3] 3D 77.54 Yang et al.[27] 3D 84.80 Lo et al.[16] 2D image + 3D 86.32 Lopes [19] image-based 72.89 CNN"
+  },
+  {
+    "section_db_id": 907,
+    "paper_id": "P8cf22e7b0d",
+    "section_name": "early",
+    "text_preview": "arXiv:2002.03238v1 [cs.CV] 8 Feb 2020 Multi-Label Class Balancing Algorithm for Action Unit Detection Jaspar Pahl\u2217,1, Ines Rieger\u2217,1, Dominik Seuss1 1 Fraunhofer Institute for Integrated Circuits IIS,"
+  },
+  {
+    "section_db_id": 908,
+    "paper_id": "P8cf22e7b0d",
+    "section_name": "middle",
+    "text_preview": "otionet dataset was cropped using OpenFace [1]. All images were converted to gray scale and pixel values were normalized in a range of [0, 1]. Combining all datasets from Section II yields a highly im"
+  },
+  {
+    "section_db_id": 909,
+    "paper_id": "P8cf22e7b0d",
+    "section_name": "late",
+    "text_preview": "d Joseph C Hager. Facial action coding system: The manual on cd rom. A Human Face, Salt Lake City, pages 77\u2013254, 2002. [4] C Fabian Benitez-Quiroz, Ramprakash Srinivasan, and Aleix M Martinez. Emotion"
+  },
+  {
+    "section_db_id": 910,
+    "paper_id": "Pe4bd37588d",
+    "section_name": "early",
+    "text_preview": "Vol.:(0123456789) SN Applied Sciences (2020) 2:446 | https://doi.org/10.1007/s42452-020-2234-1 Research Article Facial emotion recognition using convolutional neural networks (FERC) Ninad\u00a0Mehendale1,2"
+  },
+  {
+    "section_db_id": 911,
+    "paper_id": "Pe4bd37588d",
+    "section_name": "middle",
+    "text_preview": "detected. b Facial vectors marked on the background-removed face. Here, nose (N), lip (P), forehead (F), eyes (Y) are marked using edge detection and nearest cluster mapping. The position left, right,"
+  },
+  {
+    "section_db_id": 912,
+    "paper_id": "Pe4bd37588d",
+    "section_name": "late",
+    "text_preview": "most preferred method for mood detection in the upcoming years. Table\u202f2\u2002 \u2009Comparison table with similar methods reported in the literature No. of mood Key frame N/W size Accuracy No. fold FERC 5 Edge "
+  },
+  {
+    "section_db_id": 913,
+    "paper_id": "P75d22df76a",
+    "section_name": "early",
+    "text_preview": "682 IEEE TRANSACTIONS ON MULTIMEDIA, VOL. 12, NO. 7, NOVEMBER 2010 A Natural Visible and Infrared Facial Expression Database for Expression Recognition and Emotion Inference Shangfei Wang, Member, IEE"
+  },
+  {
+    "section_db_id": 914,
+    "paper_id": "P75d22df76a",
+    "section_name": "middle",
+    "text_preview": "the visible apex facial images in the spontaneous database according to the intensity of the six categories (happiness, sadness, surprise, fear, anger, and disgust), arousal, and valence on a three-po"
+  },
+  {
+    "section_db_id": 915,
+    "paper_id": "P75d22df76a",
+    "section_name": "late",
+    "text_preview": "rs in this analysis are the facial sub-regions (forehead, nose, mouth, and cheeks), while the dependent variable is VAR. The impact is measured as the mean VAR values for different facial sub-regions,"
+  },
+  {
+    "section_db_id": 916,
+    "paper_id": "P4e9ec01c27",
+    "section_name": "early",
+    "text_preview": "1 Learning Expressionlets via Universal Manifold Model for Dynamic Facial Expression Recognition Mengyi Liu, Student Member, IEEE, Shiguang Shan, Senior Member, IEEE, Ruiping Wang, Member, IEEE, Xilin"
+  },
+  {
+    "section_db_id": 917,
+    "paper_id": "P4e9ec01c27",
+    "section_name": "middle",
+    "text_preview": "mporal locality, an effective way of enhancing its discriminative power is to consider the \u201cmargin\u201d among corresponding expressionlets from different STM samples. Thus we can formulate our learning sc"
+  },
+  {
+    "section_db_id": 918,
+    "paper_id": "P4e9ec01c27",
+    "section_name": "late",
+    "text_preview": " learning with expressionlets. The original dimension of expressionlets is 64 \u221764 = 4096d as the low-level features are 64d. For dimension reduction, we can simply apply unsupervised PCA or employ the"
+  },
+  {
+    "section_db_id": 919,
+    "paper_id": "Pd2968be19e",
+    "section_name": "early",
+    "text_preview": "Emotion Recognition in the Wild using Deep Neural Networks and Bayesian Classifiers Luca Surace University of Calabria - DeMACS Via Pietro Bucci Rende (CS), Italy lucasurace11@gmail.com Massimiliano P"
+  },
+  {
+    "section_db_id": 920,
+    "paper_id": "Pd2968be19e",
+    "section_name": "middle",
+    "text_preview": "good predictor of the overall emotion, which is not always the case. To compensate this source of error we used a top-down module which helps to describe the scene. 2.2 Top-down module Previous litera"
+  },
+  {
+    "section_db_id": 921,
+    "paper_id": "Pd2968be19e",
+    "section_name": "late",
+    "text_preview": "ngle emotion. Such an approach showed major improvements in diferent tasks [4, 6, 27, 31]. Another critical point is the integration of the estimates made by the two modules. In this work we empirical"
+  },
+  {
+    "section_db_id": 922,
+    "paper_id": "Pb719236061",
+    "section_name": "early",
+    "text_preview": "Emotion in Cognitive Architecture: Emergent Properties from Interactions with Human Emotion Junya Morita j-morita@inf.shizuoka.ac.jp Shizuoka University Hamamatsu, Shizuoka, Japan ABSTRACT This docume"
+  },
+  {
+    "section_db_id": 923,
+    "paper_id": "Pb719236061",
+    "section_name": "middle",
+    "text_preview": "e components. The following studies represent these components with primitive cognitive functions, such as activation noise and pattern matching, implemented in ACT-R. 3.1 Representation of Emotional "
+  },
+  {
+    "section_db_id": 924,
+    "paper_id": "Pb719236061",
+    "section_name": "late",
+    "text_preview": "al emotional systems. 5 CONCLUSION This document presents the author\u2019s attempts to answer the ultimate question about the computational conditions that enable emotion. Future work must represent the i"
+  },
+  {
+    "section_db_id": 925,
+    "paper_id": "P0549fe7718",
+    "section_name": "early",
+    "text_preview": "Archive ouverte UNIGE https://archive-ouverte.unige.ch Chapitre d'actes 2011 Published version Open Access This is the published version of the publication, made available in accordance with the publi"
+  },
+  {
+    "section_db_id": 926,
+    "paper_id": "P0549fe7718",
+    "section_name": "middle",
+    "text_preview": "s, the account of that particular participant was activated. The participant could then download two zip \ufb01les: one containing all training data for the AU detection sub-challenge and the other contain"
+  },
+  {
+    "section_db_id": 927,
+    "paper_id": "P0549fe7718",
+    "section_name": "late",
+    "text_preview": "atures were then normalised to lie in the range [\u22121, 1]. We employed an RBF kernel, which means we need to set two parameters: the RBF scale parameter \u03c3, and the SVM slack variable \u03b6. Parameter optimi"
+  },
+  {
+    "section_db_id": 928,
+    "paper_id": "P423b844e0b",
+    "section_name": "early",
+    "text_preview": "Learning Active Facial Patches for Expression Analysis Lin Zhong\u2020, Qingshan Liu\u2020\u2021, Peng Yang\u2020, Bo Liu\u2020, Junzhou Huang\u00a7, Dimitris N. Metaxas\u2020 \u2020Department of Computer Science, Rutgers University, Piscat"
+  },
+  {
+    "section_db_id": 929,
+    "paper_id": "P423b844e0b",
+    "section_name": "middle",
+    "text_preview": "lti-task sparse learning (MTSL) can learn common representations among multiple related tasks [3], our problem can be transfered into a MTSL problem. T related tasks are de\ufb01ned as T discriminative pat"
+  },
+  {
+    "section_db_id": 930,
+    "paper_id": "P423b844e0b",
+    "section_name": "late",
+    "text_preview": "ution of selected common patches on faces. The darker the red color is, the more times (shown as numbers) the patch has been selected as common patches in 10-fold experiments. Table 2 reports the deta"
+  },
+  {
+    "section_db_id": 931,
+    "paper_id": "P00beaac734",
+    "section_name": "early",
+    "text_preview": "Static and dynamic 3D facial expression recognition: A comprehensive survey\u2606 Georgia Sandbach a,\u204e, Stefanos Zafeiriou a, Maja Pantic a,b, Lijun Yin c a Imperial College, Department of Computing, Londo"
+  },
+  {
+    "section_db_id": 932,
+    "paper_id": "P00beaac734",
+    "section_name": "middle",
+    "text_preview": "solution recorded under varying illumination conditions, in order to test the performance of automatic 2D facial expression recognition systems. The database contains 3D models for 23 subjects (17 mal"
+  },
+  {
+    "section_db_id": 933,
+    "paper_id": "P00beaac734",
+    "section_name": "late",
+    "text_preview": " the 3D feature classi\ufb01cation problem [100]. 4.3. Temporal modelling So far, the majority of works regarding in 3D facial expression analysis have not used temporal modelling as a \ufb01nal stage in the cl"
+  },
+  {
+    "section_db_id": 934,
+    "paper_id": "P8c53a2c314",
+    "section_name": "early",
+    "text_preview": "784 Taskeed Jabid et al. \u00a9 2010 ETRI Journal, Volume 32, Number 5, October 2010 Automatic facial expression recognition has many potential applications in different areas of human computer interaction"
+  },
+  {
+    "section_db_id": 935,
+    "paper_id": "P8c53a2c314",
+    "section_name": "middle",
+    "text_preview": "rojected onto the new subspace defined by the top eigenvectors, found from PCA that few dimensions defined by eigenvalues contain significant amount of discriminative information. Thus, the principal "
+  },
+  {
+    "section_db_id": 936,
+    "paper_id": "P8c53a2c314",
+    "section_name": "late",
+    "text_preview": "ith template matching using the CK database are given in Tables 7 and 8, respectively. As we include the neutral Fig. 10. Example images of disagreement. In the JAFFE database, the expressions are lab"
+  },
+  {
+    "section_db_id": 937,
+    "paper_id": "Pb60f775253",
+    "section_name": "early",
+    "text_preview": "Review Fashioning the Face: Sensorimotor Simulation Contributes to Facial Expression Recognition Adrienne Wood,1,* Magdalena Rychlowska,2 Sebastian Korb,3 and Paula Niedenthal1 When we observe a facia"
+  },
+  {
+    "section_db_id": 938,
+    "paper_id": "Pb60f775253",
+    "section_name": "middle",
+    "text_preview": "Targeted disruption of particular facial muscle contractions most affects recognition of expressions that involve those muscles [53,54]. In the cortical blindness study mentioned above [5], the guesse"
+  },
+  {
+    "section_db_id": 939,
+    "paper_id": "Pb60f775253",
+    "section_name": "late",
+    "text_preview": "erceiving emotion expressions relies in part on automatic simulation of emotion expression production. Connecting these two lines of evidence, we argued that the often-observed sensorimotor simulation"
+  },
+  {
+    "section_db_id": 940,
+    "paper_id": "P5dd8327476",
+    "section_name": "early",
+    "text_preview": "PSO Fuzzy XGBoost Classifier Boosted with Neural Gas Features on EEG Signals in Emotion Recognition Seyed Muhammad Hossein Mousavi Developer at Pars AI Company Tehran, Iran hossein-mousavi@ieee.org an"
+  },
+  {
+    "section_db_id": 941,
+    "paper_id": "P5dd8327476",
+    "section_name": "middle",
+    "text_preview": "tistical approach for feature extraction and classification of emotion from multichannel EEG signal 2020 [23] Molcho, Lior, et al Chi-Test Feature Selection \u2013 EEG Emotion Single-channel EEG features r"
+  },
+  {
+    "section_db_id": 942,
+    "paper_id": "P5dd8327476",
+    "section_name": "late",
+    "text_preview": "e. Least Absolute Shrinkage and Selection Operator (LASSO) [32] is a regression analysis method that performs both variable selection and regularization in order to enhance the prediction accuracy and"
+  },
+  {
+    "section_db_id": 943,
+    "paper_id": "P96fd2e88a5",
+    "section_name": "early",
+    "text_preview": "Local binary patterns for multi-view facial expression recognition S. Moore \u21d1, R. Bowden Centre for Vision Speech and Signal Processing University of Surrey, Guildford GU2 7JW, UK a r t i c l e i n f "
+  },
+  {
+    "section_db_id": 944,
+    "paper_id": "P96fd2e88a5",
+    "section_name": "middle",
+    "text_preview": "l\u0003lp 8 \u00f014\u00de where l and m de\ufb01ne the orientation and scale of the gabor \ufb01lters, z = (x,y) and k\u0005k denotes the norm operator. Five scales are used Fig. 4. (A) Original image, (B) horizontal gradient ima"
+  },
+  {
+    "section_db_id": 945,
+    "paper_id": "P96fd2e88a5",
+    "section_name": "late",
+    "text_preview": "formance of features for four different intensities. Features Intensity 1 2 3 4 LBPriu2 38.33 46.67 48.50 51.79 LBPri 38.96 46.54 48.71 52.04 LBPgm 44.58 53.21 56.75 58.63 LBPu2 46.08 57.46 58.75 62.6"
+  },
+  {
+    "section_db_id": 946,
+    "paper_id": "Pb28f1825e3",
+    "section_name": "early",
+    "text_preview": "Deep Region and Multi-label Learning for Facial Action Unit Detection Kaili Zhao1 Wen-Sheng Chu2 Honggang Zhang1 1School of Comm. and Info. Engineering, Beijing University of Posts and Telecom., Beiji"
+  },
+  {
+    "section_db_id": 947,
+    "paper_id": "Pb28f1825e3",
+    "section_name": "middle",
+    "text_preview": "the predictions \u0002Y \u2208RN\u00d7C. The output layer was designed as a multi-label sigmoid cross-entropy loss: L(Y, \u0002Y) = \u22121 N N \u0003 n=1 C \u0003 c=1 {[Ync > 0] log \u0002Ync + [Ync < 0] log(1 \u2212\u0002Ync)}, where [x] is an indi"
+  },
+  {
+    "section_db_id": 948,
+    "paper_id": "Pb28f1825e3",
+    "section_name": "late",
+    "text_preview": " \u0002 \u0002 \u0002\u0007 \u0002 \u0002\u0004 \u0002 \u0005\u0006 \u0002 \u0002\b \u001f\u0002 \u0002\u0006 \u0002 \u0005\u0007 \u0002 \u0006\u000b 1.00 \u001f\u0002 \u0005 \u001f\u0002 \b\u0007 \u001f\u0002 \u0002\u0003 0.01 \u001f\u0002 \u0002\u0002 \u0002 \u0005\u0006 \u0002 \u0002\u000b \u0002 \u0002\u0003 \u0002 \u0002\u000b \u0002 \u0005\u0003 \u0002 \u0006\u0006 \u0002 \u0006\u0007 1.00 \u001f\u0002 \u0007\u0005 \u001f\u0002 \u0002\u0003 \u001f\u0002 \u0002\u0003 \u0002 \u0002\b \u0002 \u0002\u0006 \u0002 \u0002 \u001f\u0002 \u0002\u000b \u001f\u0002 \u0002\u0004 \u0002 \u0006 \u0002 \u0005\u0003 \u0002 \u0003\u0002 \u0002 \u0006\u0004 1.00 1 \u0006 \u0003 \u0007\n\n10 \u0005\u0006 \u0005\u0003 \u0005 "
+  },
+  {
+    "section_db_id": 949,
+    "paper_id": "P3a1d483919",
+    "section_name": "early",
+    "text_preview": "6544 IEEE TRANSACTIONS ON IMAGE PROCESSING, VOL. 30, 2021 Learning Deep Global Multi-Scale and Local Attention Features for Facial Expression Recognition in the Wild Zengqun Zhao , Graduate Student Me"
+  },
+  {
+    "section_db_id": 950,
+    "paper_id": "P3a1d483919",
+    "section_name": "middle",
+    "text_preview": "tion conditions of FER in the wild, it is crucial to pay attention to local features. To acquire effective local features, previous methods mainly divide the face into several patches by facial landma"
+  },
+  {
+    "section_db_id": 951,
+    "paper_id": "P3a1d483919",
+    "section_name": "late",
+    "text_preview": "ffectiveness of MA-Net by recognizing basic emotion categories. The results presented in Tab. VII demonstrate that our MA-Net obtains the highest accuracy of 88.40% on RAF-DB. Even though without pre-"
+  },
+  {
+    "section_db_id": 952,
+    "paper_id": "P09ce9b8baa",
+    "section_name": "early",
+    "text_preview": "Attention mechanism-based CNN for facial expression recognition Jing Li a, Kan Jin a, Dalin Zhou b, Naoyuki Kubota c, Zhaojie Ju b,\u21d1 a School of Information Engineering, Nanchang University, Nanchang "
+  },
+  {
+    "section_db_id": 953,
+    "paper_id": "P09ce9b8baa",
+    "section_name": "middle",
+    "text_preview": "em to classify, our feature extraction module is to obtain initial features for future processing in the Fig. 4. The architecture of our network. J. Li et al. / Neurocomputing 411 (2020) 340\u2013350 343\n\n"
+  },
+  {
+    "section_db_id": 954,
+    "paper_id": "P09ce9b8baa",
+    "section_name": "late",
+    "text_preview": "ithout LBP) 97.53 Ours (Without the attention module) 97.10 Table 6 Comparison of different methods on the Oulu-CASIA dataset. Method Recognition Rates (%) Zhong et al. [28] 93.06 Yang et al. [26] 88."
+  },
+  {
+    "section_db_id": 955,
+    "paper_id": "P2efc385f20",
+    "section_name": "early",
+    "text_preview": "Identity-Aware Convolutional Neural Network for Facial Expression Recognition Zibo Meng*1 Ping Liu*2 Jie Cai1 Shizhong Han1 Yan Tong1 1 Department of Computer Science and Engineering, South Carolina U"
+  },
+  {
+    "section_db_id": 956,
+    "paper_id": "P2efc385f20",
+    "section_name": "middle",
+    "text_preview": "pace Surprise (I1) Sadness (I2) CNN CNN Shared Weights f(I1) f(I2) Ln D(f(I1),f(I2)<\u03b1 (b) Fig. 4: During the training process, the contrastive loss (a) pulls the samples with the same expression towar"
+  },
+  {
+    "section_db_id": 957,
+    "paper_id": "P2efc385f20",
+    "section_name": "late",
+    "text_preview": "ate that the IACNN can achieve better performance given more training data, we employed additional data of the six basic expressions from the CK+ dataset. Speci\ufb01cally, for each run, the 8 subsets of t"
+  },
+  {
+    "section_db_id": 958,
+    "paper_id": "Pe44a16ac96",
+    "section_name": "early",
+    "text_preview": "Received April 12, 2019, accepted May 12, 2019, date of publication May 16, 2019, date of current version May 31, 2019. Digital Object Identifier 10.1109/ACCESS.2019.2917266 Local Learning With Deep a"
+  },
+  {
+    "section_db_id": 959,
+    "paper_id": "Pe44a16ac96",
+    "section_name": "middle",
+    "text_preview": "om pruning the weights of the \ufb01rst two conv layers during the sparse phases, since pruning these layers has a higher negative impact on the validation accuracy of the network, as illustrated in Figure"
+  },
+  {
+    "section_db_id": 960,
+    "paper_id": "Pe44a16ac96",
+    "section_name": "late",
+    "text_preview": "SVM, when data augmentation is included. Our best result on the AffectNet 7-way classi\ufb01cation task (63.31%) is obtained by the local SVM that includes data augmentation. Our accuracy is 1.20% higher t"
+  },
+  {
+    "section_db_id": 961,
+    "paper_id": "P321328fb88",
+    "section_name": "early",
+    "text_preview": "International Journal of Medical Informatics 187 (2024) 105469 Available online 3 May 2024 1386-5056/\u00a9 2024 The Author(s). Published by Elsevier B.V. This is an open access article under the CC BY lic"
+  },
+  {
+    "section_db_id": 962,
+    "paper_id": "P321328fb88",
+    "section_name": "middle",
+    "text_preview": " validity of the reported results. Cross-validation and accuracy metrics are most widely used for evaluating the emotion recognition models performance [86]. A minority of the studies characterize the"
+  },
+  {
+    "section_db_id": 963,
+    "paper_id": "P321328fb88",
+    "section_name": "late",
+    "text_preview": "al. (2018) [20] Anger, sadness, happiness, disgust, surprise, fear Anger, sadness, happiness, disgust, surprise, fear Spicker et al. (2016) [79] Anger, sadness, happiness, disgust, surprise, fear Ange"
+  },
+  {
+    "section_db_id": 964,
+    "paper_id": "P966893251a",
+    "section_name": "early",
+    "text_preview": "A survey on facial emotion recognition techniques: A state-of-the-art literature review Felipe Zago Canal a, Tobias Rossi M\u00fcller a, Jhennifer Cristine Matias a, Gustavo Gino Scotton a, Antonio Reis de"
+  },
+  {
+    "section_db_id": 965,
+    "paper_id": "P966893251a",
+    "section_name": "middle",
+    "text_preview": "literature since it\u2019s \ufb01rst version [112,94,10,57,41]. This dataset was originally created with the name CMU-Pittsburgh AU-Coded Facial Expression Image Database, and is being managed ever since, by th"
+  },
+  {
+    "section_db_id": 966,
+    "paper_id": "P966893251a",
+    "section_name": "late",
+    "text_preview": "100 svm jaffe jaffe [3] C radon transform pca;lda 94.09 svm ck+ ck+ [34] C viola-jones lowpass \ufb01lter haar-cascade;lbp pca;lda;resize 92.00 svm jaffe jaffe [34] C viola-jones lowpass \ufb01lter haar-cascade"
+  },
+  {
+    "section_db_id": 967,
+    "paper_id": "P569c8cce5f",
+    "section_name": "early",
+    "text_preview": "Island Loss for Learning Discriminative Features in Facial Expression Recognition Jie Cai*, Zibo Meng*, Ahmed Shehab Khan, Zhiyuan Li, James O\u2019Reilly and Yan Tong Department of Computer Science and En"
+  },
+  {
+    "section_db_id": 968,
+    "paper_id": "P569c8cce5f",
+    "section_name": "middle",
+    "text_preview": "e [16], [26], the MMI database [33], and the Oulu-CASIA database [56], and more 1In our experiments, we set \u03b1 = 1, \u03bb = 0.01, \u03bb1 = 10, T = 10, 000 empirically. 304 Authorized licensed use limited to: U"
+  },
+  {
+    "section_db_id": 969,
+    "paper_id": "P569c8cce5f",
+    "section_name": "late",
+    "text_preview": "ly, the features learned by the two baseline CNNs and the IL-CNN are visualized using t-SNE [46], which is widely employed to visualize high dimensional data. As illustrated in Fig. 3, the learned fea"
+  },
+  {
+    "section_db_id": 970,
+    "paper_id": "P530ed10a67",
+    "section_name": "early",
+    "text_preview": "JOURNAL OF LATEX CLASS FILES, VOL. 14, NO. 8, AUGUST 2015 1 Decoupled Doubly Contrastive Learning for Cross Domain Facial Action Unit Detection Yong Li, Menglin Liu, Zhen Cui, Yi Ding, Yuan Zong, Wenm"
+  },
+  {
+    "section_db_id": 971,
+    "paper_id": "P530ed10a67",
+    "section_name": "middle",
+    "text_preview": "0.3 4.6 62.5 52.9 62.5 8.2 24.8 39.2 44.0 33.4 TCAE [25] 17.4 19.4 9.5 62.0 54.6 59.3 7.1 10.4 37.3 36.7 31.4 DGNet++ [12] 6.3 16.8 7.7 65.3 55.3 60.5 5.2 12.9 34.7 37.0 30.2 DRANet [14] 13.0 18.4 8.4"
+  },
+  {
+    "section_db_id": 972,
+    "paper_id": "P530ed10a67",
+    "section_name": "late",
+    "text_preview": "nt and AU-irrelevant factors are intertwined. Consequently, the adaptation of AU-relevant features is unavoidably encumbered by the presence of AU-unrelated features. A conspicuous observation is the "
+  },
+  {
+    "section_db_id": 973,
+    "paper_id": "Pa0aa13dcc6",
+    "section_name": "early",
+    "text_preview": "applied sciences Article The In\ufb02uence of the Activation Function in a Convolution Neural Network Model of Facial Expression Recognition Yingying Wang 1 , Yibin Li 1, Yong Song 2,* and Xuewen Rong 1 1 "
+  },
+  {
+    "section_db_id": 974,
+    "paper_id": "Pa0aa13dcc6",
+    "section_name": "middle",
+    "text_preview": "riant functions based on the ReLu function. The equations of these above activation functions are respectively de\ufb01ned as: f (x) = ( x (x > 0) a \u00b7 x (otherwise) (9) f (x) = ( x (x \u2a7e0) a \u00b7 (ex \u22121) (othe"
+  },
+  {
+    "section_db_id": 975,
+    "paper_id": "Pa0aa13dcc6",
+    "section_name": "late",
+    "text_preview": "ndr\u00e9 TeixeiraLopes [38] CNN+preprocessing 82.10 Ping Liu [39] BDBN 68.00 CaifengShan [40] LBP+SVM 41.30 Shan [41] deep learning 99.3 Yee [42] LapCLTP 98.78 Nandi [43] Circumcenter-Incenter-Centroid Tr"
+  },
+  {
+    "section_db_id": 976,
+    "paper_id": "P6a12e96d75",
+    "section_name": "early",
+    "text_preview": "2528 IEEE TRANSACTIONS ON MULTIMEDIA, VOL. 18, NO. 12, DECEMBER 2016 A Deep Neural Network-Driven Feature Learning Method for Multi-view Facial Expression Recognition Tong Zhang, Wenming Zheng, Member"
+  },
+  {
+    "section_db_id": 977,
+    "paper_id": "P6a12e96d75",
+    "section_name": "middle",
+    "text_preview": "projection layer applies right multiplication, i.e., Ot = Cr \u0002 j=1 IjH(r) t,j , (t = 1, 2, . . . , Nr) (2) then it projects each row of the input matrix from one feature space to another, which also r"
+  },
+  {
+    "section_db_id": 978,
+    "paper_id": "P6a12e96d75",
+    "section_name": "late",
+    "text_preview": "r these two kinds of expressions, all the accuracies of the seven yaw head poses are higher than 90%. Followed are the recognition results of disgust, neutral and smile, which are more than 80%. The l"
+  },
+  {
+    "section_db_id": 979,
+    "paper_id": "Pfed0502e8d",
+    "section_name": "early",
+    "text_preview": "1 EMERSK -Explainable Multimodal Emotion Recognition with Situational Knowledge Mijanur Palash and Bharat Bhargava, Fellow, IEEE Abstract\u2014Automatic emotion recognition has recently gained significant "
+  },
+  {
+    "section_db_id": 980,
+    "paper_id": "Pfed0502e8d",
+    "section_name": "middle",
+    "text_preview": "roper model of the human body to identify posture correctly. In this work, we use the kinematic approach to human body representation. Our model is 2D with 20 different body points as shown in figure "
+  },
+  {
+    "section_db_id": 981,
+    "paper_id": "Pfed0502e8d",
+    "section_name": "late",
+    "text_preview": "model cannot memorize specific instances or characteristics of individual subjects. Instead, it must depend on learning patterns and features that can be generalized across different subjects. Moreove"
+  },
+  {
+    "section_db_id": 982,
+    "paper_id": "P3117dd8a33",
+    "section_name": "early",
+    "text_preview": "Facial Expression Recognition in the Wild via Deep Attentive Center Loss Amir Hossein Farzaneh and Xiaojun Qi Department of Computer Science Utah State University Logan, UT 84322, USA farzaneh@aggiema"
+  },
+  {
+    "section_db_id": 983,
+    "paper_id": "P3117dd8a33",
+    "section_name": "middle",
+    "text_preview": "ass weights and bias parameters for the fully-connected layer, respectively. A probability distribution p(y = j|xi) is then calculated over all classes using the softmax function. Finally, the cross-e"
+  },
+  {
+    "section_db_id": 984,
+    "paper_id": "P3117dd8a33",
+    "section_name": "late",
+    "text_preview": "0.44% on RAF-DB. Similarly, DACL outperforms the baseline methods and other-state-of-the-art methods on AffectNet with an accuracy of 65.20%. We also notice that DACL improves both baseline methods by"
+  },
+  {
+    "section_db_id": 985,
+    "paper_id": "Pb5f3afa1a7",
+    "section_name": "early",
+    "text_preview": "Facial expression recognition using radial encoding of local Gabor features and classi\ufb01er synthesis Wenfei Gu, Cheng Xiang \u0002, Y.V. Venkatesh, Dong Huang, Hai Lin Department of Electrical and Computer "
+  },
+  {
+    "section_db_id": 986,
+    "paper_id": "Pb5f3afa1a7",
+    "section_name": "middle",
+    "text_preview": "function: Pi \u00bc \u00f01\u00fedi\u00de\u00031 PC k \u00bc 1\u00f01\u00fedk\u00de\u00031 , i \u00bc 1,2, . . . ,C \u00f04\u00de and form the output vector using P1,P2,y,PC. Note that the choice of the indication function affects the \ufb01nal result as discussed in [3"
+  },
+  {
+    "section_db_id": 987,
+    "paper_id": "Pb5f3afa1a7",
+    "section_name": "late",
+    "text_preview": "not be directly comparable because of differences in experimental setups, the number of subjects and of expressions used, and so on, but they can still indicate the discriminative performance of every"
+  },
+  {
+    "section_db_id": 988,
+    "paper_id": "P3816fc55a6",
+    "section_name": "early",
+    "text_preview": "Classifying Emotions and Engagement in Online Learning Based on a Single Facial Expression Recognition Neural Network Andrey V. Savchenko , Lyudmila V. Savchenko, and Ilya Makarov Abstract\u2014In this art"
+  },
+  {
+    "section_db_id": 989,
+    "paper_id": "P3816fc55a6",
+    "section_name": "middle",
+    "text_preview": " us describe the procedure to train the FER network that extracts robust emotional features from either static photos or video frames. At \ufb01rst, a lightweight CNN is trained for face identi\ufb01cation on a"
+  },
+  {
+    "section_db_id": 990,
+    "paper_id": "P3816fc55a6",
+    "section_name": "late",
+    "text_preview": "ith the AFEW dataset: the empty videos were removed from the training set, but associated with zero descriptors to compare the validation accuracy with existing models [28]. The video descriptors obta"
+  },
+  {
+    "section_db_id": 991,
+    "paper_id": "P38514cf598",
+    "section_name": "early",
+    "text_preview": "Int J Comput Vis (2018) 126:550\u2013569 https://doi.org/10.1007/s11263-017-1055-1 From Facial Expression Recognition to Interpersonal Relation Prediction Zhanpeng Zhang1 \u00b7 Ping Luo2 \u00b7 Chen Change Loy2 \u00b7 X"
+  },
+  {
+    "section_db_id": 992,
+    "paper_id": "P38514cf598",
+    "section_name": "middle",
+    "text_preview": ", given the training faces from multiple heterogeneous sources, we aim to train a deep convolutional network (DCN) that can predict the union set of attributes of these datasets (i.e. all attributes i"
+  },
+  {
+    "section_db_id": 993,
+    "paper_id": "P38514cf598",
+    "section_name": "late",
+    "text_preview": "ld. Table 9 presents the comparative results of our method and other state-of-the-arts. To be consistent with other methods, the averaged accuracy of the six basic expressions are reported. Similar to"
+  },
+  {
+    "section_db_id": 994,
+    "paper_id": "P15c41f3904",
+    "section_name": "early",
+    "text_preview": "ScienceDirect Available online at www.sciencedirect.com Procedia Computer Science 108C (2017) 1175\u20131184 1877-0509 \u00a9 2017 The Authors. Published by Elsevier B.V. Peer-review under responsibility of the"
+  },
+  {
+    "section_db_id": 995,
+    "paper_id": "P15c41f3904",
+    "section_name": "middle",
+    "text_preview": "nect unit. A participant task was to play mimic effects according to instructions on a computer screen. The instructions contain name of the emotional state and a picture of an actor performing the co"
+  },
+  {
+    "section_db_id": 996,
+    "paper_id": "P15c41f3904",
+    "section_name": "late",
+    "text_preview": "anger sadness fear disgust neutral 881 125 2 155 340 48 101 joy 106 922 7 238 115 1 154 surprise 13 1 1135 8 8 390 13 anger 130 151 6 862 81 2 120 sadness 229 130 33 101 823 104 88 fear 41 0 220 5 88 "
+  },
+  {
+    "section_db_id": 997,
+    "paper_id": "P49a14bbbaf",
+    "section_name": "early",
+    "text_preview": "BRIEF REORT Internal Representations Reveal Cultural Diversity in Expectations of Facial Expressions of Emotion Rachael E. Jack, Roberto Caldara, and Philippe G. Schyns University of Glasgow Facial ex"
+  },
+  {
+    "section_db_id": 998,
+    "paper_id": "P49a14bbbaf",
+    "section_name": "middle",
+    "text_preview": "pixels; see Figure 1, Analysis 20 JACK, CALDARA, AND SCHYNS This document is copyrighted by the American Psychological Association or one of its allied publishers. This article is intended solely for "
+  },
+  {
+    "section_db_id": 999,
+    "paper_id": "P49a14bbbaf",
+    "section_name": "late",
+    "text_preview": " responded using a keyboard. Results To identify the internal representations showing changes of gaze, we compared the total number of responses for each gaze direction (i.e., up, down, left, right, o"
+  },
+  {
+    "section_db_id": 1000,
+    "paper_id": "Pd70408f08a",
+    "section_name": "early",
+    "text_preview": "This is the accepted version of the journal article: Rodr\u00edguez L\u00f3pez, Pau [et al.]. \u00abDeep Pain : Exploiting Long Short-Term Memory Networks for Facial Expression Classification\u00bb. IEEE Transactions on "
+  },
+  {
+    "section_db_id": 1001,
+    "paper_id": "Pd70408f08a",
+    "section_name": "middle",
+    "text_preview": "17 5 Crop Mask Frontalize Rand. Deform Standard CNN input size Standard Pipeline Augmentation Figure 3: Pre-processing pipeline. The different stages of data pre-processing that were applied to the im"
+  },
+  {
+    "section_db_id": 1002,
+    "paper_id": "Pd70408f08a",
+    "section_name": "late",
+    "text_preview": "ss-validation to test our method on this dataset. To make sure that the classes are evenly distributed among folds, the subjects are randomly separated into 10 groups. In the same way as in other work"
+  },
+  {
+    "section_db_id": 1003,
+    "paper_id": "P8e58196c4c",
+    "section_name": "early",
+    "text_preview": "Received February 22, 2019, accepted March 20, 2019, date of publication March 25, 2019, date of current version April 11, 2019. Digital Object Identifier 10.1109/ACCESS.2019.2907327 Efficient Facial "
+  },
+  {
+    "section_db_id": 1004,
+    "paper_id": "P8e58196c4c",
+    "section_name": "middle",
+    "text_preview": "in the clockwise direction from the upper left corner, and converted into decimal numbers to be used as feature values of a LBP image. These binary values are referred to as Local Binary Patterns or L"
+  },
+  {
+    "section_db_id": 1005,
+    "paper_id": "P8e58196c4c",
+    "section_name": "late",
+    "text_preview": "used nine sets for training and the other set for testing. The result of the experiment is shown in Figure 11. In this \ufb01gure, The CK+ case is displayed with square points and the JAFFE case is represe"
+  },
+  {
+    "section_db_id": 1006,
+    "paper_id": "P83249eb1b4",
+    "section_name": "early",
+    "text_preview": "Archive ouverte UNIGE https://archive-ouverte.unige.ch Article scientifique Article 2012 Published version Open Access This is the published version of the publication, made available in accordance wi"
+  },
+  {
+    "section_db_id": 1007,
+    "paper_id": "P83249eb1b4",
+    "section_name": "middle",
+    "text_preview": "ant was activated. The participant could then download two zip \ufb01les: one containing the training data for the AU detection subchallenge and the other containing the training data for the emotion detec"
+  },
+  {
+    "section_db_id": 1008,
+    "paper_id": "P83249eb1b4",
+    "section_name": "late",
+    "text_preview": "ffective states from face videos of known users for whom a priori training data is available can be considered to be a solved problem. The secondary on-site emotion recognition test was introduced to "
+  },
+  {
+    "section_db_id": 1009,
+    "paper_id": "P1d42f684dd",
+    "section_name": "early",
+    "text_preview": "Impaired Attribution of Emotion to Facial Expressions in Anxiety and Major Depression Liliana R. Demenescu1,2*, Rudie Kortekaas1, Johan A. den Boer3, Andre\u00b4 Aleman1 1 Department of Neuroscience, Unive"
+  },
+  {
+    "section_db_id": 1010,
+    "paper_id": "P1d42f684dd",
+    "section_name": "middle",
+    "text_preview": "4,25] were excluded as they examined facial emotion recognition in non-clinical participants (high and low anxiety). One study [26] was excluded because it did not include a patient group. One study w"
+  },
+  {
+    "section_db_id": 1011,
+    "paper_id": "P1d42f684dd",
+    "section_name": "late",
+    "text_preview": "n major depressive disorder. (DOC) Author Contributions Conceived and designed the experiments: LRD AA. Performed the experiments: LRD. Analyzed the data: LRD. Contributed reagents/ materials/analysis"
+  },
+  {
+    "section_db_id": 1012,
+    "paper_id": "Pd35599124c",
+    "section_name": "early",
+    "text_preview": "1 Facial Expression Recognition with Visual Transformers and Attentional Selective Fusion Fuyan Ma, Bin Sun, Member, IEEE, and Shutao Li, Fellow, IEEE Abstract\u2014Facial Expression Recognition (FER) in t"
+  },
+  {
+    "section_db_id": 1013,
+    "paper_id": "Pd35599124c",
+    "section_name": "middle",
+    "text_preview": "p \ud835\udc4b\ud835\udc53\ud835\udc62\ud835\udc60\ud835\udc52\ud835\udc51is calculated by as follows: \ud835\udc4b\ud835\udc53\ud835\udc62\ud835\udc60\ud835\udc52\ud835\udc51=\ud835\udc4b\ud835\udc3f\ud835\udc35\ud835\udc43\u2297\ud835\udf0e(\ud835\udc3a\ud835\udc3f(\ud835\udc48))+ \ud835\udc4b\ud835\udc45\ud835\udc3a\ud835\udc35\u2297\ud835\udf0e(1 \u2212\ud835\udc3a\ud835\udc3f(\ud835\udc48)), (6) where \u2297is the element-wise multiplication. 3.3 Multi-Layer Transformer Encoder The fused 2D feature map \ud835\udc4b\ud835\udc53\ud835\udc62\ud835\udc60\ud835\udc52\ud835\udc51need to b"
+  },
+  {
+    "section_db_id": 1014,
+    "paper_id": "Pd35599124c",
+    "section_name": "late",
+    "text_preview": "LE 9 Comparison between ViT and our VTFF. The p-values of these methods for RAF-DB, FERPlus and AffectNet are provided in the last two rows. The method marked with \u2217denotes it inherits the pretrained "
+  },
+  {
+    "section_db_id": 1015,
+    "paper_id": "P2055c094c3",
+    "section_name": "early",
+    "text_preview": "Facial Expression Recognition Using Enhanced Deep 3D Convolutional Neural Networks Behzad Hasani and Mohammad H. Mahoor Department of Electrical and Computer Engineering University of Denver, Denver, "
+  },
+  {
+    "section_db_id": 1016,
+    "paper_id": "P2055c094c3",
+    "section_name": "middle",
+    "text_preview": "cial landmarks, we de\ufb01ne a 7 \u00d7 7 window around each facial landmark and apply the weight function for these 49 pixels for each landmark separately. Figure 3 shows an example of facial image from MMI d"
+  },
+  {
+    "section_db_id": 1017,
+    "paper_id": "P2055c094c3",
+    "section_name": "late",
+    "text_preview": "r databases, we can see a signi\ufb01cant increase in confusion rate in all of the categories. This can be in part due to the fact that emotions in DISFA are \u201cspontaneous\u201d while emotions in the training da"
+  },
+  {
+    "section_db_id": 1018,
+    "paper_id": "P3b27f9c753",
+    "section_name": "early",
+    "text_preview": "Facial expression analysis with AFFDEX and FACET: A validation study Sabrina St\u00f6ckli1 & Michael Schulte-Mecklenbeck1,2 & Stefan Borer1 & Andrea C. Samson3,4 Published online: 7 December 2017 # Psychon"
+  },
+  {
+    "section_db_id": 1019,
+    "paper_id": "P3b27f9c753",
+    "section_name": "middle",
+    "text_preview": "e indices commonly used to assess algorithms in the field of machine learning. Overall, both AFFDEX and FACET relatively infrequently confused happiness, disgust, contempt and surprise. For the other "
+  },
+  {
+    "section_db_id": 1020,
+    "paper_id": "P3b27f9c753",
+    "section_name": "late",
+    "text_preview": "a bias that is introduced by iMotions valence classification: According to this classification, positive valence is recorded for happiness and negative valence for anger, contempt, disgust, fear, and "
+  },
+  {
+    "section_db_id": 1021,
+    "paper_id": "Pe6ba40cf6f",
+    "section_name": "early",
+    "text_preview": "1 Face Expression Recognition and Analysis: The State of the Art Vinay Bettadapura College of Computing, Georgia Institute of Technology vinay@gatech.edu Abstract \u2014 The automatic recognition of facial"
+  },
+  {
+    "section_db_id": 1022,
+    "paper_id": "Pe6ba40cf6f",
+    "section_name": "middle",
+    "text_preview": "tests they conducted with only the mouth being visible gave a recognition accuracy of 78% whereas tests conducted with only the eyebrows visible gave a recognition accuracy of only 50%. Another occlus"
+  },
+  {
+    "section_db_id": 1023,
+    "paper_id": "Pe6ba40cf6f",
+    "section_name": "late",
+    "text_preview": "ave been spread across different graphs and charts. Interested readers can refer [24] to view the same. Proposes a framework for simultaneous face tracking and expression recognition. 2 AR models per "
+  },
+  {
+    "section_db_id": 1024,
+    "paper_id": "P1e8f433242",
+    "section_name": "early",
+    "text_preview": "Robust Lightweight Facial Expression Recognition Network with Label Distribution Training Zengqun Zhao, Qingshan Liu* and Feng Zhou B-DAT Lab, Nanjing University of Information Science & Technology, N"
+  },
+  {
+    "section_db_id": 1025,
+    "paper_id": "P1e8f433242",
+    "section_name": "middle",
+    "text_preview": " 3. Concretely, after the Stage2, the high-level global feature maps Fstage2 \u2208RH\u2032\u00d7W \u2032\u00d7C\u2032 are obtained, \ufb01rstly, the channel heatmaps Mc(Fstage2) \u2208RC\u2032 and the spatial heatmaps Ms(Fstage2) \u2208RH\u2032\u00d7W \u2032 are c"
+  },
+  {
+    "section_db_id": 1026,
+    "paper_id": "P1e8f433242",
+    "section_name": "late",
+    "text_preview": "98 Ef\ufb01cientFace (Ours) 1.28 154.18 68.25 Occlusion-AffectNet ResNet-18 (He et al. 2016) 11.18 1818.56 49.48 RAN (Wang et al. 2020b) 11.19 14548.45 58.50 Ef\ufb01cientFace (Ours) 1.28 154.18 59.88 Occlusion"
+  },
+  {
+    "section_db_id": 1027,
+    "paper_id": "Paf68b90a54",
+    "section_name": "early",
+    "text_preview": "This may be the author\u2019s version of a work that was submitted/accepted for publication in the following source: Zhang, Ligang & Tjondronegoro, Dian (2011) Facial expression recognition using facial mo"
+  },
+  {
+    "section_db_id": 1028,
+    "paper_id": "Paf68b90a54",
+    "section_name": "middle",
+    "text_preview": "istances are normalized by dividing the number of pixels in the patches. The dense distances can be conceived as taking into account all orientations of each pixel in one patch, whereas the sparse dis"
+  },
+  {
+    "section_db_id": 1029,
+    "paper_id": "Paf68b90a54",
+    "section_name": "late",
+    "text_preview": "the simulated errors. As expected, all approaches suffer decreasing performances using a larger percentage of errors. The two proposed approaches achieve higher overall performances than the approach "
+  },
+  {
+    "section_db_id": 1030,
+    "paper_id": "P8a38375a82",
+    "section_name": "early",
+    "text_preview": "DISTRACT YOUR ATTENTION: MULTI-HEAD CROSS ATTENTION NETWORK FOR FACIAL EXPRESSION RECOGNITION \u2217 Zhengyao Wen, Wenzhong Lin, Tao Wang and Ge Xu Fujian Provincial Key Laboratory of Information Processin"
+  },
+  {
+    "section_db_id": 1031,
+    "paper_id": "P8a38375a82",
+    "section_name": "middle",
+    "text_preview": "er-class margin and to reduce the intra-class variance. Next, a Multi-head Attention Network (MAN) is built to attend to multiple facial regions concurrently by a series of Spatial Attention (SA) and "
+  },
+  {
+    "section_db_id": 1032,
+    "paper_id": "P8a38375a82",
+    "section_name": "late",
+    "text_preview": ".40%10.40%57.20%4.61% 12.60%11.80%3.80% 3.40% 0.80% 4.60% 5.40%57.52% 0.1 0.2 0.3 0.4 0.5 0.6 0.7 (a) Confusion matrix on AffectNet-8 Neutral Happy Sad Surprise Fear Disgust Anger Predicted Label Neut"
+  },
+  {
+    "section_db_id": 1033,
+    "paper_id": "P87ed5e6a86",
+    "section_name": "early",
+    "text_preview": "ORIGINAL RESEARCH ARTICLE published: 05 January 2015 doi: 10.3389/fpsyg.2014.01516 Warsaw set of emotional facial expression pictures: a validation study of facial display photographs Michal Olszanows"
+  },
+  {
+    "section_db_id": 1034,
+    "paper_id": "P87ed5e6a86",
+    "section_name": "middle",
+    "text_preview": " Helsinki. The recording methods of the database and the subsequent validation experiment were approved by the local ethics committee of the \ufb01rst author\u2019s institution. APPARATUS A Canon EOS 30D camera"
+  },
+  {
+    "section_db_id": 1035,
+    "paper_id": "P87ed5e6a86",
+    "section_name": "late",
+    "text_preview": "e intensity coef\ufb01cient (0 = very low intensity to 1 = very high intensity) of the displayed emotion, based on distance from the middle circle. In this case, we assigned 1 point if the answer was given"
+  },
+  {
+    "section_db_id": 1036,
+    "paper_id": "P160fbc857d",
+    "section_name": "early",
+    "text_preview": "Facial Expression Recognition using Convolutional Neural Networks: State of the Art Christopher Pramerdorfer, Martin Kampel Computer Vision Lab, TU Wien Vienna, Austria Email: {cpramer,kampel}@caa.tuw"
+  },
+  {
+    "section_db_id": 1037,
+    "paper_id": "P160fbc857d",
+    "section_name": "middle",
+    "text_preview": "he small size of available FER datasets such as FER2013 is not the limiting factor. First, deeper networks do not necessarily have more parameters, as shown in Table II. Second, deeper networks impose"
+  },
+  {
+    "section_db_id": 1038,
+    "paper_id": "P160fbc857d",
+    "section_name": "late",
+    "text_preview": " labels. Lastly, we put forward that the biggest bottleneck that currently hinders FER performance is the fact that there is no publicly available dataset that is large by current deep learning standa"
+  },
+  {
+    "section_db_id": 1039,
+    "paper_id": "P2ffc8f8392",
+    "section_name": "early",
+    "text_preview": "SPECIAL SECTION ON DATA-ENABLED INTELLIGENCE FOR DIGITAL HEALTH Received October 3, 2019, accepted October 16, 2019, date of publication October 28, 2019, date of current version November 13, 2019. Di"
+  },
+  {
+    "section_db_id": 1040,
+    "paper_id": "P2ffc8f8392",
+    "section_name": "middle",
+    "text_preview": " is often re\ufb02ected in the area where the gradient information of the image changes dramatically. The edge of the image gives people a stronger visual sense. Therefore, the edge information of the imag"
+  },
+  {
+    "section_db_id": 1041,
+    "paper_id": "P2ffc8f8392",
+    "section_name": "late",
+    "text_preview": "ch supports seamless switching between theano and tensor\ufb02ow [29]. The hardware platform of the experiment is Intel (R) Core (TM) i5-6500 CPU main frequency 3.2GHz, 16GB memory and 6GB NVIDIA GeForce G"
+  },
+  {
+    "section_db_id": 1042,
+    "paper_id": "P1157d42c3d",
+    "section_name": "early",
+    "text_preview": "JOURNAL OF LATEX CLASS FILES, 2024 1 A Survey on Multimodal Wearable Sensor-based Human Action Recognition Jianyuan Ni, Student Member, IEEE, Hao Tang, Senior Member, IEEE, Syed Tousiful Haque, Studen"
+  },
+  {
+    "section_db_id": 1043,
+    "paper_id": "P1157d42c3d",
+    "section_name": "middle",
+    "text_preview": "a. Currently, there are many studies using VAE [162], GAN [163] and diffusion [20], [164], [165] methods for multimodal data generation purpose. For instance, Aggrawal et al. [165] present both offlin"
+  },
+  {
+    "section_db_id": 1044,
+    "paper_id": "P1157d42c3d",
+    "section_name": "late",
+    "text_preview": " A review,\u201d CSUR, vol. 43, no. 3, pp. 1\u201343, 2011. [21] O. D. Incel, M. Kose, and C. Ersoy, \u201cA review and taxonomy of activity recognition on mobile phones,\u201d BioNanoScience, vol. 3, no. 2, pp. 145\u2013171,"
+  },
+  {
+    "section_db_id": 1045,
+    "paper_id": "Pc9b2bb02f0",
+    "section_name": "early",
+    "text_preview": "Assessment of perception of morphed facial expressions using the Emotion Recognition Task: Normative data from healthy participants aged 8-75 Kessels, R.P.C.; Montagne, B.; Hendriks, A.W.C.J.; Perrett"
+  },
+  {
+    "section_db_id": 1046,
+    "paper_id": "Pc9b2bb02f0",
+    "section_name": "middle",
+    "text_preview": "ted in the language of the participant, always to the left of the emotional expression. Responses could be made by mouse click or touch screen; if participants were unsure how to operate the mouse or "
+  },
+  {
+    "section_db_id": 1047,
+    "paper_id": "Pc9b2bb02f0",
+    "section_name": "late",
+    "text_preview": "ed older people up to the age of 89, participants younger than 20 were also not included. Previous studies demonstrated the validity of this version of the ERT (i.e., using accuracy of the performance"
+  },
+  {
+    "section_db_id": 1048,
+    "paper_id": "Pc3e6043815",
+    "section_name": "early",
+    "text_preview": "RESEARCH ARTICLE Assessing the convergent validity between the automated emotion recognition software Noldus FaceReader 7 and Facial Action Coding System Scoring Tanja Skiendziel, Andreas G. Ro\u00a8sch, O"
+  },
+  {
+    "section_db_id": 1049,
+    "paper_id": "Pc3e6043815",
+    "section_name": "middle",
+    "text_preview": "were created by identifying the frame depicting the maximal emotion expression. The person editing the videos was trained in FACS coding and determined the maximal expression according to expression i"
+  },
+  {
+    "section_db_id": 1050,
+    "paper_id": "Pc3e6043815",
+    "section_name": "late",
+    "text_preview": "ressions in 79% and 80% of the cases without and with calibration, respectively. These and all following classification rates need to be compared to a baseline of 16.7% representing chance performance"
+  },
+  {
+    "section_db_id": 1051,
+    "paper_id": "P1e095e1f3d",
+    "section_name": "early",
+    "text_preview": "Facial expression recognition and\u00a0histograms of\u00a0oriented gradients: a comprehensive study Pierluigi\u00a0Carcagn\u00ec*\u2020, Marco\u00a0Del\u00a0Coco\u2020, Marco\u00a0Leo\u2020 and\u00a0Cosimo\u00a0Distante\u2020 Background Facial expression is one of "
+  },
+  {
+    "section_db_id": 1052,
+    "paper_id": "P1e095e1f3d",
+    "section_name": "middle",
+    "text_preview": "s histogram of orientations. Finally, all cell histograms are concatenated in order to construct the final features vector. The example reports a cell size of 4 pixels and 8 orientation bins for the c"
+  },
+  {
+    "section_db_id": 1053,
+    "paper_id": "P1e095e1f3d",
+    "section_name": "late",
+    "text_preview": "rprised An Di Fe Ha Sa Su An 88.6 4.5 2.4 0 4.5 0 Di 5.6 89.0 1.8 1.8 0 1.8 Fe 0 0 100 0 0 0 Ha 0 0 0 100 0 0 Sa 0 0 0 0 100 0 Su 1.3 0 1.3 0 0 97.4 Table\u202f5\u2002 Performance of\u00a0proposed approach (CK+ 7 ex"
+  },
+  {
+    "section_db_id": 1054,
+    "paper_id": "P4f178ecf82",
+    "section_name": "early",
+    "text_preview": "ExprGAN: Facial Expression Editing with Controllable Expression Intensity Hui Ding,1 Kumar Sricharan,2 Rama Chellappa3 1,3University of Maryland, College Park 2PARC, Palo Alto Abstract Facial expressi"
+  },
+  {
+    "section_db_id": 1055,
+    "paper_id": "P4f178ecf82",
+    "section_name": "middle",
+    "text_preview": "nerative Adversarial Network Given a face image x with expression label y, the objective of our learning problem is to edit the face to display a new type of expression at different intensities. Our a"
+  },
+  {
+    "section_db_id": 1056,
+    "paper_id": "P4f178ecf82",
+    "section_name": "late",
+    "text_preview": "l. In comparison, CAAE failed to transform the input faces to new expressions with \ufb01ne details, and the generated faces are blurry. We now demonstrate that our model can transform a face image to new "
+  },
+  {
+    "section_db_id": 1057,
+    "paper_id": "Pe66b04a168",
+    "section_name": "early",
+    "text_preview": "RESEARCH ARTICLE A performance comparison of eight commercially available automatic classifiers for facial affect recognition Damien Dupre\u00b4 ID1*, Eva G. Krumhuber2, Dennis Ku\u00a8sterID3,4, Gary J. McKeow"
+  },
+  {
+    "section_db_id": 1058,
+    "paper_id": "Pe66b04a168",
+    "section_name": "middle",
+    "text_preview": "orithm uses Histogram of Oriented Gradient (HOG) features and Support Vector Machine classifiers for facial expression recognition [54]. FaceVideo (API v1.0) was developed by the company CrowdEmotion "
+  },
+  {
+    "section_db_id": 1059,
+    "paper_id": "Pe66b04a168",
+    "section_name": "late",
+    "text_preview": "ded bootstrap comparision of the Receiver Operating Characteristic (ROC)\u2019s Area Under the Curve (AUC) between the classifiers for spontaneous expressions. (PDF) S5 Table. Performance indices for human"
+  },
+  {
+    "section_db_id": 1060,
+    "paper_id": "P3f9978d713",
+    "section_name": "early",
+    "text_preview": "Draft version September 11, 2023 Typeset using LATEX preprint style in AASTeX631 Multi-Point Detection of the Powerful Gamma Ray Burst GRB221009A Propagation through the Heliosphere on October 9, 2022"
+  },
+  {
+    "section_db_id": 1061,
+    "paper_id": "P3f9978d713",
+    "section_name": "middle",
+    "text_preview": "he energy and solid-angle measurements can su\ufb03ciently improve time resolution (up to a sub-second cadence (Agapitov et al. 2023)). 2.5. POES and MetOp Data POES (Polar Orbiting Environmental Satellite"
+  },
+  {
+    "section_db_id": 1062,
+    "paper_id": "P3f9978d713",
+    "section_name": "late",
+    "text_preview": "aft, T is a time of observation, v is the speed of the front, and \u03b1 = is the spacecraft: STEREO, SolO, and MAVEN. Positions of the spacecraft in the HCI coordinate system are listed in the legend of F"
+  },
+  {
+    "section_db_id": 1063,
+    "paper_id": "Pbfb904f7de",
+    "section_name": "early",
+    "text_preview": "Facial expression and attributes recognition based on multi-task learning of lightweight neural networks Andrey V. Savchenko HSE University, Laboratory of Algorithms and Technologies for Network Analy"
+  },
+  {
+    "section_db_id": 1064,
+    "paper_id": "Pbfb904f7de",
+    "section_name": "middle",
+    "text_preview": "rovided by the authors of this dataset contains 287,651 and 283,901 images for Ce = 8 classes (Neutral, Happy, Sad, Surprise, Fear, Anger, Disgust, Contempt) and 7 primary expressions (the same withou"
+  },
+  {
+    "section_db_id": 1065,
+    "paper_id": "Pbfb904f7de",
+    "section_name": "late",
+    "text_preview": "er when compared to all participants except the winner of this challenge [6] who created an ensemble of Hybrid Networks for audio and video modalities and reached excellent 74.28% validation accuracy."
+  },
+  {
+    "section_db_id": 1066,
+    "paper_id": "P062013fcd1",
+    "section_name": "early",
+    "text_preview": "Received July 1, 2020, accepted July 9, 2020, date of publication July 17, 2020, date of current version July 29, 2020. Digital Object Identifier 10.1109/ACCESS.2020.3010018 Pyramid With Super Resolut"
+  },
+  {
+    "section_db_id": 1067,
+    "paper_id": "P062013fcd1",
+    "section_name": "middle",
+    "text_preview": "e output feature from the high-level block then passes through this block to get the vector to represent the score for each label. Depending on the experiment, we use either seven or eight emotions, a"
+  },
+  {
+    "section_db_id": 1068,
+    "paper_id": "P062013fcd1",
+    "section_name": "late",
+    "text_preview": "e only the pyramid structure on top of the baseline network with three branches (kstep = 2). It is clear that on both WA and UA metrics, this network architecture gets better results than the VGG16. T"
+  },
+  {
+    "section_db_id": 1069,
+    "paper_id": "Pac05213467",
+    "section_name": "early",
+    "text_preview": "Multi-label Learning with Missing Values using Combined Facial Action Unit Datasets Jaspar Pahl * 1 2 Ines Rieger * 1 2 Dominik Seuss 1 2 Abstract Facial action units allow an objective, standardized "
+  },
+  {
+    "section_db_id": 1070,
+    "paper_id": "Pac05213467",
+    "section_name": "middle",
+    "text_preview": "action unit coding should contain onset, peak, and offset of each action unit, but in reality this information is to varying degrees left out. 2.2. Meta-Database Due to vastly different coding schemes"
+  },
+  {
+    "section_db_id": 1071,
+    "paper_id": "Pac05213467",
+    "section_name": "late",
+    "text_preview": "rah Stenz for proof reading. Parts of this work have been funded by the Federal Ministry of Education and Research, grant no. 01IS18056A (TraMeExCo), other parts by German Research Foundation, grant n"
+  },
+  {
+    "section_db_id": 1072,
+    "paper_id": "P21f674b8a5",
+    "section_name": "early",
+    "text_preview": "The Thirty-Third AAAI Conference on Arti\ufb01cial Intelligence (AAAI-19) Semantic Relationships Guided Representation Learning for Facial Action Unit Recognition Guanbin Li,1 Xin Zhu,1 Yirui Zeng,1 Qing W"
+  },
+  {
+    "section_db_id": 1073,
+    "paper_id": "P21f674b8a5",
+    "section_name": "middle",
+    "text_preview": "GNN is to generate an output for each graph node or a global output, by learning a propagation model similar to LSTM. Speci\ufb01cally, denote the node set as V and its corresponding adjacency matrix A. Fo"
+  },
+  {
+    "section_db_id": 1074,
+    "paper_id": "P21f674b8a5",
+    "section_name": "late",
+    "text_preview": "46.6 [46.9] 61.4 63.1 [67.5] 66.9 67.6 2 32.7 41.4 42.9 [44.3] 45.3 59.8 65.4 67.9 [68.6] 70.0 4 52.3 44.1 51.5 [53.1] 55.6 70.6 65.5 70.8 [72.1] 73.4 6 76.2 76.4 76.7 77.3 [77.1] 78.5 78.2 78.2 [78.4"
+  },
+  {
+    "section_db_id": 1075,
+    "paper_id": "Pf024445471",
+    "section_name": "early",
+    "text_preview": "Spatio-Temporal Facial Expression Recognition Using Convolutional Neural Networks and Conditional Random Fields Behzad Hasani, and Mohammad H. Mahoor Department of Electrical and Computer Engineering,"
+  },
+  {
+    "section_db_id": 1076,
+    "paper_id": "Pf024445471",
+    "section_name": "middle",
+    "text_preview": "osed module. First, the input images with the size 299 \u00d7 299 \u00d7 3 are fed to the \u201cstem\u201d module. This module is followed by Inception- ResNet-A, Reduction-A (reduces the grid from 35 \u00d7 35 to 17\u00d717), Inc"
+  },
+  {
+    "section_db_id": 1077,
+    "paper_id": "Pf024445471",
+    "section_name": "late",
+    "text_preview": "abase task which several databases have been combined together, it can be seen that better results have been achieved by the network compared to the state-of-theart methods. Table II shows that in cro"
+  },
+  {
+    "section_db_id": 1078,
+    "paper_id": "P0ad013edcc",
+    "section_name": "early",
+    "text_preview": "Deep Adaptive Attention for Joint Facial Action Unit Detection and Face Alignment Zhiwen Shao1, Zhilei Liu2(B), Jianfei Cai3, and Lizhuang Ma4,1(B) 1 Department of Computer Science and Engineering, Sh"
+  },
+  {
+    "section_db_id": 1079,
+    "paper_id": "P0ad013edcc",
+    "section_name": "middle",
+    "text_preview": " of the \ufb01lter for each max-pooling layer is 2 \u00d7 2/2/0, and each convolutional layer is operated with Batch Normalization (BN) [7] and Recti\ufb01ed Linear Unit (ReLU) [16]. 3.2 Face Alignment The face alig"
+  },
+  {
+    "section_db_id": 1080,
+    "paper_id": "P0ad013edcc",
+    "section_name": "late",
+    "text_preview": " state-of-the-art works with even more signi\ufb01cant improvements. Speci\ufb01cally, JAA-Net increases the average F1-frame and accuracy relatively by 15.46% and 15.01% over EAC-Net, respectively. Due to the "
+  },
+  {
+    "section_db_id": 1081,
+    "paper_id": "Pd1705f703d",
+    "section_name": "early",
+    "text_preview": "Investigating Bias and Fairness in Facial Expression Recognition Tian Xu1, Jennifer White1, Sinan Kalkan2, and Hatice Gunes1 1 Department of Computer Science and Technology, University of Cambridge, C"
+  },
+  {
+    "section_db_id": 1082,
+    "paper_id": "Pd1705f703d",
+    "section_name": "middle",
+    "text_preview": "ts, we chose a subset of the dataset with basic emotion labels - 14,388 images, with 11,512 samples used for training and 2,876 samples used for testing. The task we focus on using this dataset is to "
+  },
+  {
+    "section_db_id": 1083,
+    "paper_id": "Pd1705f703d",
+    "section_name": "late",
+    "text_preview": "n (Smiling) Recognition The task on this dataset is to train a binary classi\ufb01er to distinguish the expression \u201cSmiling from \u201cNon-Smiling. The Baseline Approach, the Attribute-aware Approach, and the D"
+  },
+  {
+    "section_db_id": 1084,
+    "paper_id": "P63a0f3eb22",
+    "section_name": "early",
+    "text_preview": "The final publication is available at Springer via http://dx.doi.org/10.1007/s11042-016-3428-9 Recognition of Facial Expressions Based on Salient Geometric Features and Support Vector Machines Deepak "
+  },
+  {
+    "section_db_id": 1085,
+    "paper_id": "P63a0f3eb22",
+    "section_name": "middle",
+    "text_preview": "xtracted from the image sequence is defined as follows: , 1 1 , 2 2 , , ( , ) ,( , ) ,...,( , ) k k k k i j i j i j N N i j L d d d \u03b8 \u03b8 \u03b8 \uf8ee \uf8f9 \u2206 = \u2206 \u2206 \u2206 \u2206 \u2206 \u2206 \uf8f0 \uf8fb (11) 3.4. Triangle Based Geometric Fea"
+  },
+  {
+    "section_db_id": 1086,
+    "paper_id": "P63a0f3eb22",
+    "section_name": "late",
+    "text_preview": "ular feature based FER system 91 91.5 92 92.5 93 93.5 94 94.5 95 95.5 96 0 20 40 60 80 100 120 140 160 180 200 Recognition accuracy (%) Total number of triangles Recognition Accuracy-MUG Dataset \n\nThe"
+  },
+  {
+    "section_db_id": 1087,
+    "paper_id": "P57c4a78265",
+    "section_name": "early",
+    "text_preview": "Received January 16, 2019, accepted February 18, 2019, date of publication March 5, 2019, date of current version March 26, 2019. Digital Object Identifier 10.1109/ACCESS.2019.2901521 Learning Affecti"
+  },
+  {
+    "section_db_id": 1088,
+    "paper_id": "P57c4a78265",
+    "section_name": "middle",
+    "text_preview": "of these two CNNs, a fusion network built with a deep DBN model is designed. In detail, our method contains four key steps: (1) generation of CNN inputs (2) spatio-temporal feature learning with CNNs "
+  },
+  {
+    "section_db_id": 1089,
+    "paper_id": "P57c4a78265",
+    "section_name": "late",
+    "text_preview": "inguished with an accuracy of 100%, whereas the others are identi\ufb01ed with an accuracy of less than 75%. FIGURE 5. Confusion matrix of recognition results with DBNs on the BAUM-1s dataset. FIGURE 6. Co"
+  },
+  {
+    "section_db_id": 1090,
+    "paper_id": "P43f272defc",
+    "section_name": "early",
+    "text_preview": "Facial EMG Responses to Emotional Expressions Are Related to Emotion Perception Ability Janina Ku\u00a8 necke1*, Andrea Hildebrandt1, Guillermo Recio1,2, Werner Sommer1, Oliver Wilhelm2 1 Department of Psy"
+  },
+  {
+    "section_db_id": 1091,
+    "paper_id": "P43f272defc",
+    "section_name": "middle",
+    "text_preview": "background of the same light gray color as the oval frame. In each trial participants categorized the expression of the face stimulus by mouse-clicking one of seven boxes labeled with the German words"
+  },
+  {
+    "section_db_id": 1092,
+    "paper_id": "P43f272defc",
+    "section_name": "late",
+    "text_preview": " error, and relationships among construct variances were assessed with structural equation models. In addition, in our structural models we took into account the emotion-unrelated factors of face perc"
+  },
+  {
+    "section_db_id": 1093,
+    "paper_id": "P566885e737",
+    "section_name": "early",
+    "text_preview": "International Journal of Computer Vision manuscript No. (will be inserted by the editor) J \u02c6AA-Net: Joint Facial Action Unit Detection and Face Alignment via Adaptive Attention Zhiwen Shao1,2,3 \u00b7 Zhil"
+  },
+  {
+    "section_db_id": 1094,
+    "paper_id": "P566885e737",
+    "section_name": "middle",
+    "text_preview": "ining set.\n\nJ \u02c6AA-Net: Joint Facial Action Unit Detection and Face Alignment via Adaptive Attention 7 In many cases, some AUs appear rarely in training samples, for which the cross entropy loss in Eq."
+  },
+  {
+    "section_db_id": 1095,
+    "paper_id": "P566885e737",
+    "section_name": "late",
+    "text_preview": "f \u03bbe value is important. In addition, the information of irrelevant AUs from Eall au may disturb the attention re\ufb01nement of current AU. Instead, we introduce the local AU detection loss Elocal au with"
+  },
+  {
+    "section_db_id": 1096,
+    "paper_id": "P986efb0456",
+    "section_name": "early",
+    "text_preview": "Received February 8, 2022, accepted February 27, 2022, date of publication March 3, 2022, date of current version March 14, 2022. Digital Object Identifier 10.1109/ACCESS.2022.3156598 Ad-Corre: Adapti"
+  },
+  {
+    "section_db_id": 1097,
+    "paper_id": "P986efb0456",
+    "section_name": "middle",
+    "text_preview": "of two d-dimensional random variables (de\ufb01ned in [\u22121, +1] range) is a measure that indicates the joint variability between them. Speci\ufb01cally, positive covariance tends to show similar behavior between"
+  },
+  {
+    "section_db_id": 1098,
+    "paper_id": "P986efb0456",
+    "section_name": "late",
+    "text_preview": "iminative power of our de\ufb01ned embedded feature vectors which results in better classi\ufb01cation of facial expressions. To investigate the effect of the number of the embedded feature vectors in the embed"
+  },
+  {
+    "section_db_id": 1099,
+    "paper_id": "P4353ebaeb2",
+    "section_name": "early",
+    "text_preview": "arXiv:2202.10659v2 [cs.CV] 28 Feb 2022 ABAW: Valence-Arousal Estimation, Expression Recognition, Action Unit Detection & Multi-Task Learning Challenges Dimitrios Kollias Queen Mary University of Londo"
+  },
+  {
+    "section_db_id": 1100,
+    "paper_id": "P4353ebaeb2",
+    "section_name": "middle",
+    "text_preview": "ersion of the Aff-Wild2 database, named s-Aff-Wild2. s- Aff-Wild2 contains selected-speci\ufb01c frames/images from Aff-Wild2. In total, 172,360 images are used that contain annotations in terms of valence"
+  },
+  {
+    "section_db_id": 1101,
+    "paper_id": "P4353ebaeb2",
+    "section_name": "late",
+    "text_preview": "In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pages 5203\u20135212, 2020. [11] Nhu-Tai Do, Tram-Tran Nguyen-Quynh, and Soo-Hyung Kim. Affective expression analysis i"
+  },
+  {
+    "section_db_id": 1102,
+    "paper_id": "P00fd11840c",
+    "section_name": "early",
+    "text_preview": "Sensors 2013, 13, 7714-7734; doi:10.3390/s130607714 sensors ISSN 1424-8220 www.mdpi.com/journal/sensors Article Geometric Feature-Based Facial Expression Recognition in Image Sequences Using Multi-Cla"
+  },
+  {
+    "section_db_id": 1103,
+    "paper_id": "P00fd11840c",
+    "section_name": "middle",
+    "text_preview": "landmark for all the expression sequence now starts from the same coordinates position, i.e., i y x ) , ( 0 0 \uf06d \uf06d and evolves according to the displacement in the succeeding frames. Figure 3 shows the"
+  },
+  {
+    "section_db_id": 1104,
+    "paper_id": "P00fd11840c",
+    "section_name": "late",
+    "text_preview": "ness Sadness Surprise Anger 90 5 0 0 5 0 Disgust 0 95 0 5 0 0 Fear 0 0 84 12 0 4 Happiness 0 0 3.08 96.92 0 0 Sadness 6.67 0 3.33 0 90 0 Surprise 0 0 0 1.25 0 98.75 With 52 landmark tracking results t"
+  },
+  {
+    "section_db_id": 1105,
+    "paper_id": "Pb648c51c9e",
+    "section_name": "early",
+    "text_preview": "Springer Studies in Computational Intelligence Chapter 10 Towards Smart Healthcare: Challenges and Opportunities in IoT and ML Munshi Saifuzzaman 1, Tajkia Nuri Ananna 2 1 Dynamic Solution innovators,"
+  },
+  {
+    "section_db_id": 1106,
+    "paper_id": "Pb648c51c9e",
+    "section_name": "middle",
+    "text_preview": "levant information. For instance, identifying breathing abnormalities or monitoring respiratory rates poses a challenge due to the multitude of sounds generated by the upper body. Any misplacement of "
+  },
+  {
+    "section_db_id": 1107,
+    "paper_id": "Pb648c51c9e",
+    "section_name": "late",
+    "text_preview": "ta aggregation algorithms that are also secure. It is necessary for the solutions to be able to preserve confidentiality and defend against breaches of privacy using a variety of data privacy protecti"
+  },
+  {
+    "section_db_id": 1108,
+    "paper_id": "P667d84aab3",
+    "section_name": "early",
+    "text_preview": "1 A Deeper Look at Facial Expression Dataset Bias Shan Li, and Weihong Deng\u2217, Member, IEEE Abstract\u2014Datasets play an important role in the progress of facial expression recognition algorithms, but the"
+  },
+  {
+    "section_db_id": 1109,
+    "paper_id": "P667d84aab3",
+    "section_name": "middle",
+    "text_preview": "et 48.83 58.58 28.29 42.19 32.50 33.33 27.74 CK+ 34.09 93.92 31.07 56.68 58.85 34.96 25.59 FER2013 30.14 44.58 52.28 45.60 41.30 46.44 33.98 MMI 31.83 74.11 32.73 65.11 53.85 36.34 26.71 Oulu-CASIA 24"
+  },
+  {
+    "section_db_id": 1110,
+    "paper_id": "P667d84aab3",
+    "section_name": "late",
+    "text_preview": "e also augment the data by \ufb02ipping it horizontally with 50% probability. For hype-parameters settings, no labeled target samples are referred in our unsupervised domain adaptation experiments. And we "
+  },
+  {
+    "section_db_id": 1111,
+    "paper_id": "P294bfce06e",
+    "section_name": "early",
+    "text_preview": "RESEARCH ARTICLE Sex differences in facial emotion recognition across varying expression intensity levels from videos Tanja S. H. Wingenbach\u00a4*, Chris Ashwin\u262f, Mark Brosnan\u262f Department of Psychology, U"
+  },
+  {
+    "section_db_id": 1112,
+    "paper_id": "P294bfce06e",
+    "section_name": "middle",
+    "text_preview": "d biases. The formula takes into consideration both patterns of errors that can be seen in confusion matrices. That is, the misattribution of any emotion category to the target emotion, and the misatt"
+  },
+  {
+    "section_db_id": 1113,
+    "paper_id": "P294bfce06e",
+    "section_name": "late",
+    "text_preview": "f basic as well as complex emotions, emotions that are easier and more difficult to recognise, as evidenced by the varying recognition rates for the individual emotion categories. The female advantage"
+  },
+  {
+    "section_db_id": 1114,
+    "paper_id": "P682aa12a26",
+    "section_name": "early",
+    "text_preview": "Learning Multi-dimensional Edge Feature-based AU Relation Graph for Facial Action Unit Recognition Cheng Luo1,2,3\u2217, Siyang Song4\u2217, Weicheng Xie1,2,3\u2020 , Linlin Shen1,2,3 and Hatice Gunes4 1Computer Vis"
+  },
+  {
+    "section_db_id": 1115,
+    "paper_id": "P682aa12a26",
+    "section_name": "middle",
+    "text_preview": " of nodes have low similarity, their relationship may still contain crucial cues for AU recognition, which are ignored during the node feature learning. Since an AU\u2019s activation may also in\ufb02uence othe"
+  },
+  {
+    "section_db_id": 1116,
+    "paper_id": "P682aa12a26",
+    "section_name": "late",
+    "text_preview": "ces for 9 out of 12 AUs\u2019 recognition (e.g., AU 4, AU 6, AU 7, AU 10, AU 12, AU 14, AU 15, AU 17, and AU 23) among all listed approaches. Similar results were also achieved on DISFA. According to Table"
+  },
+  {
+    "section_db_id": 1117,
+    "paper_id": "P1fb8a426a7",
+    "section_name": "early",
+    "text_preview": "Towards Dropout Training for Convolutional Neural Networks Haibing Wu Department of Electronic Engineering Fudan University Shanghai 200433, China haibingwu13@fudan.edu.cn Xiaodong Gu Department of El"
+  },
+  {
+    "section_db_id": 1118,
+    "paper_id": "P1fb8a426a7",
+    "section_name": "middle",
+    "text_preview": "lect an index i, then the pooled activation is simply ) (l ia\uf0a2 : ). ,..., , , ( ~ where , 2 1 0 ) ( )1 ( n l i l j p p p p l Multinomia i a a \uf0a2 \uf03d \uf02b (5) Let s be the size of a feature map at layer l (w"
+  },
+  {
+    "section_db_id": 1119,
+    "paper_id": "P1fb8a426a7",
+    "section_name": "late",
+    "text_preview": "ormance of these pooling methods. Again, for small retaining probability p = 0.3, scaled max-pooling and probabilistic weighted pooling perform poorly. Probabilistic weighted pooling is the best perfo"
+  },
+  {
+    "section_db_id": 1120,
+    "paper_id": "Pf01595b4c5",
+    "section_name": "early",
+    "text_preview": "ORIGINAL RESEARCH published: 05 May 2021 doi: 10.3389/fpsyg.2021.627561 Frontiers in Psychology | www.frontiersin.org 1 May 2021 | Volume 12 | Article 627561 Edited by: Yizhang Jiang, Jiangnan Univers"
+  },
+  {
+    "section_db_id": 1121,
+    "paper_id": "Pf01595b4c5",
+    "section_name": "middle",
+    "text_preview": " is compared to the original coding of the intended emotional facial expression category (i.e., ground truth). The di\ufb00erent tools return values for each emotion category. We de\ufb01ne the category with th"
+  },
+  {
+    "section_db_id": 1122,
+    "paper_id": "Pf01595b4c5",
+    "section_name": "late",
+    "text_preview": "specially the misclassi\ufb01cation toward surprise in the non-standardized data might be explained by an open mouth due to speaking in movies, for which the applications do not account. In addition, Face+"
+  },
+  {
+    "section_db_id": 1123,
+    "paper_id": "P351667019f",
+    "section_name": "early",
+    "text_preview": "The final publication is available at Springer via http://dx.doi.org/10.1007/s11042-016-3418-y Facial Expression Recognition based on Local Region Specific Features and Support Vector Machines Deepak "
+  },
+  {
+    "section_db_id": 1124,
+    "paper_id": "P351667019f",
+    "section_name": "middle",
+    "text_preview": "selected which helps in removing redundant information. More details of local region selection and their effect in FER will be discussed in experimental result section. C. Feature Extraction The main "
+  },
+  {
+    "section_db_id": 1125,
+    "paper_id": "P351667019f",
+    "section_name": "late",
+    "text_preview": " the proposed local region selection based FER is the reduction in computational complexity of the algorithm. The region selection is an offline process. In our experimental setup among 29 local regio"
+  }
+]
