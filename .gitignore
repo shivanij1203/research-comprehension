@@ -20,6 +20,9 @@ data/still_failed.json
 data/missing_papers.json
 data/missing_papers_checklist.md
 
+# Induced domain profile — regenerated on demand from the corpus
+data/domain_profile.json
+
 # Python
 __pycache__/
 *.pyc

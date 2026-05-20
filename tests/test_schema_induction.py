@@ -164,10 +164,13 @@ def test_merge_confirms_majority_types_and_lists_singletons():
 
 
 def test_merge_matches_by_embedding_when_names_differ():
-    # Three differently-named types that all describe a metric.
-    r1 = _run([_et("metric", "a reported metric value")])
-    r2 = _run([_et("evaluation_score", "a reported metric number")])
-    r3 = _run([_et("perf_indicator", "a metric of performance")])
+    # Three differently-named types that all describe a metric AND share an
+    # attribute name. Embedding similarity plus attribute overlap is required
+    # for an embedding-only merge.
+    a = (Attribute("metric_name", "text", ""),)
+    r1 = _run([_et("metric", "a reported metric value", a)])
+    r2 = _run([_et("evaluation_score", "a reported metric number", a)])
+    r3 = _run([_et("perf_indicator", "a metric of performance", a)])
     result = merge_inductions([r1, r2, r3], fake_embed)
     assert len(result.profile.entity_types) == 1
     assert result.candidates == ()
@@ -175,12 +178,101 @@ def test_merge_matches_by_embedding_when_names_differ():
 
 def test_merge_counts_each_run_once():
     # Run 0 proposes two near-duplicates; they must not double-count run 0.
-    r1 = _run([_et("metric_a", "a metric"), _et("metric_b", "a metric")])
-    r2 = _run([_et("metric_c", "a metric")])
-    r3 = _run([_et("metric_d", "a metric")])
+    a = (Attribute("metric_name", "text", ""),)
+    r1 = _run([_et("metric_a", "a metric", a), _et("metric_b", "a metric", a)])
+    r2 = _run([_et("metric_c", "a metric", a)])
+    r3 = _run([_et("metric_d", "a metric", a)])
     result = merge_inductions([r1, r2, r3], fake_embed)
     assert len(result.profile.entity_types) == 1  # confirmed across runs 0,1,2
     assert len(result.candidates) == 1  # run 0's leftover near-duplicate
+
+
+def test_merge_uses_best_match_not_first_match():
+    # Three items whose embeddings make item 3 a much closer fit for the
+    # second cluster than the first. Greedy iteration would put item 3 in
+    # cluster 0 (first one above threshold). Best-match must put it in
+    # cluster 1 (higher score).
+    def custom_embed(texts):
+        # alpha and beta are orthogonal (won't merge with each other).
+        # gamma is far closer to beta than to alpha.
+        table = {
+            "alpha: a": [1.0, 0.0],
+            "beta: b":  [0.0, 1.0],
+            "gamma: g": [0.3, 0.95],  # cos(alpha)=0.30; cos(beta)=0.95
+        }
+        return [table[t] for t in texts]
+
+    attrs = (Attribute("field", "text", ""),)
+    alpha = _et("alpha", "a", attrs)
+    beta = _et("beta", "b", attrs)
+    gamma = _et("gamma", "g", attrs)
+    result = merge_inductions(
+        [_run([alpha]), _run([beta]), _run([gamma])],
+        custom_embed, threshold=0.25,
+    )
+    # Best-match: beta + gamma confirmed (2 runs), alpha demoted to candidate.
+    # Greedy first-match would have produced alpha + gamma confirmed instead.
+    assert [et.name for et in result.profile.entity_types] == ["beta"]
+    assert [et.name for et in result.candidates] == ["alpha"]
+
+
+def test_attribute_overlap_blocks_embedding_only_merge():
+    # Two types with identical description embeddings but completely disjoint
+    # attribute names. They should NOT merge despite the embedding match.
+    p = _et("type_p", "a metric value",
+            (Attribute("p1", "text", ""), Attribute("p2", "text", "")))
+    q = _et("type_q", "a metric value",
+            (Attribute("q1", "text", ""), Attribute("q2", "text", "")))
+    result = merge_inductions(
+        [_run([p]), _run([q])], fake_embed, threshold=0.7, min_runs=1,
+    )
+    # Both survive as separate confirmed types under min_runs=1.
+    assert {et.name for et in result.profile.entity_types} == {"type_p", "type_q"}
+
+
+def test_attribute_overlap_does_not_block_name_match():
+    # Same normalized name across runs with disjoint attributes. Name match
+    # is high-confidence and must merge them; attributes get unioned.
+    r1 = _run([_et("metric", "a metric",
+                   (Attribute("accuracy", "number", ""),))])
+    r2 = _run([_et("metric", "a metric",
+                   (Attribute("f1_score", "number", ""),))])
+    r3 = _run([_et("metric", "a metric",
+                   (Attribute("recall", "number", ""),))])
+    result = merge_inductions([r1, r2, r3], fake_embed)
+    assert len(result.profile.entity_types) == 1
+    merged = result.profile.entity_types[0]
+    assert {a.name for a in merged.attributes} == {"accuracy", "f1_score", "recall"}
+
+
+def test_duplicate_final_names_surface_in_groups():
+    # Two clusters that do not merge during clustering (disjoint attribute
+    # sets keep them apart) but each end up with the same most-common final
+    # name. The collision is surfaced for review, not silently demoted.
+    def desc_tag_embed(texts):
+        out = []
+        for t in texts:
+            if t.endswith(": A"):
+                out.append([1.0, 0.0])
+            elif t.endswith(": B"):
+                out.append([0.0, 1.0])
+            else:
+                out.append([0.0, 0.0])
+        return out
+
+    attrs_a = (Attribute("a1", "text", ""),)
+    attrs_b = (Attribute("b1", "text", ""),)
+    runs = [
+        _run([_et("metric", "A", attrs_a), _et("metric", "B", attrs_b)]),
+        _run([_et("score",  "A", attrs_a), _et("other",  "B", attrs_b)]),
+        _run([_et("metric", "A", attrs_a), _et("metric", "B", attrs_b)]),
+    ]
+    result = merge_inductions(runs, desc_tag_embed, threshold=0.7)
+    assert result.profile.entity_types == ()  # both excluded from the profile
+    assert len(result.duplicate_name_groups) == 1
+    group = result.duplicate_name_groups[0]
+    assert len(group) == 2
+    assert all(et.name == "metric" for et in group)
 
 
 def test_merge_detects_dtype_conflict():

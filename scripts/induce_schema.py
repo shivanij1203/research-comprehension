@@ -89,6 +89,20 @@ def _print_result(result: InductionResult) -> None:
         for c in result.dtype_conflicts:
             print(f"  ! {c}")
 
+    if result.duplicate_name_groups:
+        print()
+        print("DUPLICATE-NAME COLLISIONS (must be resolved during review):")
+        print("Two or more confirmed clusters merged to the same final name.")
+        print("They are excluded from the profile. Inspect descriptions and")
+        print("attributes below, then rename, merge, or drop in the JSON.")
+        for group in result.duplicate_name_groups:
+            print()
+            print(f"  shared name: {group[0].name}")
+            for i, et in enumerate(group, 1):
+                print(f"    [{i}] {et.description}")
+                for a in et.attributes:
+                    print(f"        . {a.name} ({a.dtype})")
+
     if result.flagged_large:
         print()
         print("FLAG: more than 10 confirmed entity types - types may not be "
@@ -110,6 +124,32 @@ def _print_result(result: InductionResult) -> None:
         print("VALIDATION ISSUES (must be fixed during review):")
         for issue in issues:
             print(f"  - {issue}")
+
+
+FER_NARROW_THRESHOLD = 0.75  # match cosine below this is honest-but-loose
+
+
+def _count_fer_recovered(result: InductionResult) -> tuple[int, list[float]]:
+    """Return (count_recovered, list_of_best_cosines_per_known_type)."""
+    induced = list(result.profile.entity_types) + list(result.candidates)
+    if not induced:
+        return 0, [0.0] * len(KNOWN_FER_SCHEMA)
+    induced_texts = [f"{et.name}: {et.description}" for et in induced]
+    known_texts = [f"{k}: {v}" for k, v in KNOWN_FER_SCHEMA.items()]
+    induced_vecs = embed_texts(induced_texts)
+    known_vecs = embed_texts(known_texts)
+    bests: list[float] = []
+    count = 0
+    for ki in range(len(KNOWN_FER_SCHEMA)):
+        scores = [
+            float((known_vecs[ki] * induced_vecs[ii]).sum())
+            for ii in range(len(induced))
+        ]
+        best = max(scores)
+        bests.append(best)
+        if best >= FER_MATCH_THRESHOLD:
+            count += 1
+    return count, bests
 
 
 def _compare_to_fer(result: InductionResult) -> None:
@@ -139,8 +179,12 @@ def _compare_to_fer(result: InductionResult) -> None:
         hit = score >= FER_MATCH_THRESHOLD
         matched += int(hit)
         mark = "MATCH  " if hit else "MISSING"
+        # Honest caveat for matches whose cosine is below the internal merge
+        # threshold: the comparison is being more generous than the merge
+        # itself, so verify the semantic fit before claiming equivalence.
+        narrow = "  (narrow - verify semantic fit)" if hit and score < FER_NARROW_THRESHOLD else ""
         print(f"  {mark} {known_name:<14} -> {induced[best].name} "
-              f"(cosine {score:.2f})")
+              f"(cosine {score:.2f}){narrow}")
     print()
     print(f"recovered {matched}/{len(KNOWN_FER_SCHEMA)} known FER entity types")
     if matched == len(KNOWN_FER_SCHEMA):
@@ -150,17 +194,83 @@ def _compare_to_fer(result: InductionResult) -> None:
               "induced types above before trusting induction on a new topic.")
 
 
+def _run_stability(args: argparse.Namespace) -> int:
+    """Run induction N times with different seeds and summarize stability.
+
+    One run is a point estimate. Several runs is a confidence claim. This is
+    the structural check the RFC's P1 plan requires before closing P1.
+    """
+    db_path = Path(args.db)
+    papers = load_induction_papers(db_path)
+    print(f"loaded {len(papers)} papers from {db_path}")
+    print(f"stability check: {args.stability} runs with different seeds")
+    print()
+
+    client = LLMClient(APICache(ROOT / "cache"))
+    base_seed = args.seed if args.seed is not None else 42
+    summaries: list[dict] = []
+    for i in range(args.stability):
+        seed = base_seed + i
+        print(f"--- run {i+1}/{args.stability}: seed={seed} ---")
+        result = induce_schema(
+            client=client, papers=papers, embed_fn=embed_texts,
+            k=args.k, sample_size=args.sample_size, seed=seed,
+            model=args.model, threshold=args.threshold,
+        )
+        validation_issues = validate_profile(result.profile)
+        fer_count: int | None = None
+        if args.compare_fer:
+            fer_count, _ = _count_fer_recovered(result)
+        summaries.append({
+            "seed": seed,
+            "n_confirmed": len(result.profile.entity_types),
+            "n_candidates": len(result.candidates),
+            "n_duplicates": len(result.duplicate_name_groups),
+            "n_validation": len(validation_issues),
+            "cost": result.total_cost_usd,
+            "fer": fer_count,
+        })
+        line = (f"  confirmed={len(result.profile.entity_types)}  "
+                f"candidates={len(result.candidates)}  "
+                f"duplicates={len(result.duplicate_name_groups)}  "
+                f"validation_issues={len(validation_issues)}  "
+                f"cost=${result.total_cost_usd:.4f}")
+        if fer_count is not None:
+            line += f"  FER {fer_count}/4"
+        print(line)
+
+    n = len(summaries)
+    clean = sum(1 for s in summaries
+                if s["n_validation"] == 0 and s["n_duplicates"] == 0)
+    avg_conf = sum(s["n_confirmed"] for s in summaries) / n
+    total_cost = sum(s["cost"] for s in summaries)
+
+    print()
+    print("=" * 70)
+    print("STABILITY SUMMARY")
+    print("=" * 70)
+    print(f"runs: {n}")
+    print(f"avg confirmed entity types: {avg_conf:.1f}")
+    print(f"runs with no validation issues and no duplicate names: {clean}/{n}")
+    if args.compare_fer:
+        full = sum(1 for s in summaries if s["fer"] == len(KNOWN_FER_SCHEMA))
+        print(f"runs that recovered {len(KNOWN_FER_SCHEMA)}/"
+              f"{len(KNOWN_FER_SCHEMA)} known FER types: {full}/{n}")
+    print(f"total cost: ${total_cost:.4f}")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Induce a domain profile.")
     parser.add_argument("--db", default=str(DATA / "facts.db"),
                         help="SQLite database with papers + sections tables.")
     parser.add_argument("--k", type=int, default=3,
-                        help="Number of induction runs.")
+                        help="Number of induction runs per induction pass.")
     parser.add_argument("--sample-size", type=int, default=12,
                         help="Papers per induction run.")
     parser.add_argument("--seed", type=int, default=None,
                         help="Random seed for sample selection.")
-    parser.add_argument("--threshold", type=float, default=0.80,
+    parser.add_argument("--threshold", type=float, default=0.82,
                         help="Cosine threshold for matching types across runs.")
     parser.add_argument("--model", default="claude-haiku-4-5",
                         help="Model used for induction.")
@@ -168,12 +278,18 @@ def main() -> int:
                         help="Where to write the induced profile.")
     parser.add_argument("--compare-fer", action="store_true",
                         help="Compare the induced ontology to the known FER schema.")
+    parser.add_argument("--stability", type=int, default=0, metavar="N",
+                        help="Run N induction passes with different seeds and "
+                             "report stability. 0 (default) means a single run.")
     args = parser.parse_args()
 
     db_path = Path(args.db)
     if not db_path.exists():
         print(f"error: database not found: {db_path}", file=sys.stderr)
         return 1
+
+    if args.stability > 0:
+        return _run_stability(args)
 
     papers = load_induction_papers(db_path)
     print(f"loaded {len(papers)} papers from {db_path}")
