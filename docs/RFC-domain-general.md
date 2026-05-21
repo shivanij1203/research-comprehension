@@ -184,10 +184,32 @@ A type that appears in only one run is **not** dropped. It goes to a separate
 `candidates` list in the induction output, shown to the reviewer as
 "proposed by one run only", so a genuine but rare entity type is not lost.
 
-The 0.80 cosine threshold is a tunable parameter, not a derived constant. It
-was chosen by inspection on the FER reference domain and is expected to need
-adjustment per corpus. It is exposed as a parameter rather than hardcoded, and
-the FER induction run (section 12) doubles as the calibration check for it.
+The cosine threshold is a tunable parameter, not a derived constant. It is
+expected to need adjustment per corpus and is exposed as a CLI parameter
+rather than hardcoded. The default is set to 0.82, tuned empirically on the
+FER reference domain (section 12) under the stability check.
+
+A second signal protects against the failure mode where two semantically
+distinct types share enough description vocabulary to embed close (for
+example, "neural_architecture" and "dataset" both mentioning "modality"):
+when matching by embedding alone (no normalized-name equality), the candidate
+and the cluster must also share enough attribute names. Concretely, the
+Jaccard similarity of their normalized attribute-name sets must be at least
+0.20. Name-match is exempt from this check, since the names already carry
+strong evidence of the same concept; attribute disagreements there are
+unioned and any dtype conflict is reported.
+
+Cluster representatives are running-mean centroids of all current member
+vectors, not the first member's vector. This makes cluster identity
+independent of iteration order, and is paired with best-match placement: a
+new candidate goes to the highest-scoring eligible cluster rather than the
+first cluster it qualifies for.
+
+When two confirmed clusters happen to settle on the same final name (the
+merge-by-majority can produce this when distinct concepts pick the same
+label), both are excluded from the profile and surfaced in a
+`duplicate_name_groups` field. Silent demotion would discard a real entity
+type; raising it to the reviewer preserves the signal.
 
 ### 5.4 Stopping condition
 
@@ -390,6 +412,17 @@ because it shows the system reasoning rather than retrieving.
 
 - **P1.** Domain profile module, schema induction (the prompt, K = 3 consensus,
   merge logic, and review gate of section 5), induction CLI, tests.
+  - **P1 acceptance gate (stability check).** Run induction on the FER
+    reference corpus 5 times with different seeds. Required: 5/5 runs
+    recover the 4 hand-curated FER entity types under the section 10.1
+    comparison, AND 5/5 runs produce no structural validation issues and
+    no duplicate-name collisions. One run is a point estimate; five is the
+    confidence claim. P1 closes only when this gate passes. Note that the
+    confirmed-type count can vary substantially across seeds (observed
+    range on FER: 2 to 5) while recovery stays stable at 4/4: the
+    candidate list catches concepts that did not reach 2-of-3 consensus,
+    and the human review step settles the final ontology. The system is
+    behaving correctly when confirmed counts move and recovery does not.
 - **P2.** EAV schema, migration script from the FER tables, tests.
 - **Checkpoint (between P2 and P3).** Re-run the full FER eval on the migrated
   EAV system. See section 11-bis below; this is a hard gate.
