@@ -1,25 +1,36 @@
-"""Per-paper structured fact extraction.
+"""Per-paper structured fact extraction (FER-specific).
 
 Self-consistency strategy:
   - Run two extraction prompts per paper with different framings
   - Keep facts that BOTH runs agree on at confidence 1.0
   - Flag disagreements at confidence 0.5
 
-Output: list of typed records ready to insert into facts.db.
+Output: list of typed records ready to insert into the four FER-era tables
+(datasets, metrics, architectures, methodology).
+
+The schema-agnostic helpers (JSON parsing, name normalization, paper-text
+rendering, the generic self-consistency merge) live in extraction_common.
+This module keeps only the FER-specific parts: the two hardcoded system
+prompts and the per-field identity keys used by the merge.
 """
 
 from __future__ import annotations
 
-import json
-import re
 from dataclasses import dataclass
 from typing import Any
 
-from .llm_client import LLMClient, LLMResponse
+from .extraction_common import (
+    build_user_prompt,
+    merge_with_self_consistency,
+    normalize_name,
+    normalize_value,
+    safe_json_parse,
+    try_float,
+)
+from .llm_client import LLMClient
 from .pdf_parser import ParsedPaper
 
 EXTRACTION_MODEL = "claude-haiku-4-5"
-MAX_INPUT_TOKENS = 8000  # truncate long papers — focus on abstract + early sections + tables
 
 
 # Two different prompt framings — agreement between them = high confidence.
@@ -55,128 +66,34 @@ Use lowercase snake_case for choice_name keys. Be liberal — include preprocess
 Return only valid JSON. No explanation. No markdown."""
 
 
-def _build_user_prompt(paper: ParsedPaper) -> str:
-    """Construct the per-paper extraction prompt within token budget.
-
-    Includes: title, abstract, methodology/results sections, table text. Skips
-    related work and references to save tokens.
-    """
-    parts: list[str] = []
-    if paper.title:
-        parts.append(f"TITLE: {paper.title}\n")
-    if paper.abstract:
-        parts.append(f"ABSTRACT:\n{paper.abstract[:2500]}\n")
-
-    # Prefer methodology / experiments / results sections
-    priority = {"method", "methods", "methodology", "approach", "experiments",
-                "evaluation", "results", "discussion"}
-    other_sections: list[dict[str, Any]] = []
-    priority_sections: list[dict[str, Any]] = []
-    for s in paper.sections:
-        if s["name"] in priority:
-            priority_sections.append(s)
-        elif s["name"] not in {"references", "bibliography", "abstract", "acknowledgements"}:
-            other_sections.append(s)
-
-    budget_chars = 18000  # ~4500 tokens for sections
-    used = 0
-    for s in priority_sections + other_sections:
-        text = s["text"][:4000]
-        if used + len(text) > budget_chars:
-            text = text[: budget_chars - used]
-        parts.append(f"\n## {s['name'].upper()}\n{text}\n")
-        used += len(text)
-        if used >= budget_chars:
-            break
-
-    if paper.tables_text:
-        tables_blob = "\n\n".join(paper.tables_text[:5])[:6000]
-        parts.append(f"\n## TABLES (raw)\n{tables_blob}\n")
-
-    return "".join(parts)
-
-
-def _strip_code_fences(text: str) -> str:
-    """Some models wrap JSON in ```json fences despite instructions."""
-    text = text.strip()
-    if text.startswith("```"):
-        text = re.sub(r"^```(?:json)?\s*", "", text)
-        text = re.sub(r"\s*```$", "", text)
-    return text
-
-
-def _safe_json_parse(text: str) -> dict[str, Any] | None:
-    """Best-effort JSON parsing with cleanup."""
-    text = _strip_code_fences(text)
-    try:
-        return json.loads(text)
-    except json.JSONDecodeError:
-        # Try to find the JSON blob in the response
-        m = re.search(r"\{.*\}", text, re.DOTALL)
-        if m:
-            try:
-                return json.loads(m.group(0))
-            except json.JSONDecodeError:
-                pass
-    return None
-
-
-def _normalize_name(s: str) -> str:
-    """Loose canonical form: lowercase, strip non-alphanumeric, collapse spaces."""
-    if not s:
-        return ""
-    s = s.lower()
-    s = re.sub(r"[^a-z0-9]+", "", s)
-    return s
-
-
-def _normalize_value(s: str) -> str:
-    """Normalize choice values: lowercase, strip, common true/false synonyms."""
-    if not s:
-        return ""
-    s = str(s).lower().strip()
-    if s in ("yes", "y", "true", "1"):
-        return "yes"
-    if s in ("no", "n", "false", "0"):
-        return "no"
-    return s
-
-
-def _try_float(v: Any) -> float | None:
-    if v is None:
-        return None
-    try:
-        return float(v)
-    except (TypeError, ValueError):
-        # Strip percent sign or units
-        if isinstance(v, str):
-            cleaned = re.sub(r"[^0-9.\-]", "", v)
-            try:
-                return float(cleaned) if cleaned else None
-            except ValueError:
-                return None
-        return None
+_FIELD_NAMES = ("datasets", "metrics", "architectures", "methodology")
 
 
 def _make_key(field_type: str, item: dict[str, Any]) -> str:
-    """Canonical key for matching items between two extraction runs.
+    """Canonical FER identity key for matching items between two runs.
 
     Uses loose normalization so 'AffectNet' matches 'affectnet' or 'Affect-Net',
-    and accuracy=0.72 matches 0.7203 (rounded to 1 decimal).
+    and accuracy=0.72 matches 0.7203 (rounded to 1 decimal). FER-specific
+    knowledge: which fields name an entity in each of the 4 hardcoded types.
     """
     if field_type == "datasets":
-        return f"ds:{_normalize_name(item.get('name') or '')}"
+        return f"ds:{normalize_name(item.get('name') or '')}"
     if field_type == "metrics":
-        ds = _normalize_name(item.get("dataset") or "")
-        mn = _normalize_name(item.get("metric_name") or "")
-        v = _try_float(item.get("value"))
-        # Round to 1 decimal — 0.72 vs 0.7223 should match
+        ds = normalize_name(item.get("dataset") or "")
+        mn = normalize_name(item.get("metric_name") or "")
+        v = try_float(item.get("value"))
         v_str = f"{round(v, 1)}" if v is not None else "na"
         return f"m:{ds}:{mn}:{v_str}"
     if field_type == "architectures":
-        return f"a:{_normalize_name(item.get('family') or '')}:{_normalize_name(item.get('backbone') or '')}"
+        return (
+            f"a:{normalize_name(item.get('family') or '')}:"
+            f"{normalize_name(item.get('backbone') or '')}"
+        )
     if field_type == "methodology":
-        return f"x:{_normalize_name(item.get('choice_name') or '')}:{_normalize_value(item.get('choice_value') or '')}"
+        return (
+            f"x:{normalize_name(item.get('choice_name') or '')}:"
+            f"{normalize_value(item.get('choice_value') or '')}"
+        )
     return ""
 
 
@@ -192,62 +109,33 @@ class ExtractionResult:
     parse_errors: int
 
 
-def _merge_with_self_consistency(
+def _merge_fer_runs(
     a: dict[str, Any] | None, b: dict[str, Any] | None
 ) -> dict[str, list[dict[str, Any]]]:
-    """For each list field, mark items with confidence=1.0 if BOTH runs agree,
-    else 0.5. Items present in only one run still get included (we don't want
-    to lose information) but flagged as low confidence.
+    """For each of the 4 FER fields, run the generic self-consistency merge
+    with a field-specific key function.
     """
-    result: dict[str, list[dict[str, Any]]] = {
-        "datasets": [], "metrics": [], "architectures": [], "methodology": []
-    }
-
-    # Coerce non-dict outputs to empty dict — some model responses return a
-    # bare list at the top level instead of an object with named fields.
     a_dict = a if isinstance(a, dict) else {}
     b_dict = b if isinstance(b, dict) else {}
 
-    for field_name in result:
+    result: dict[str, list[dict[str, Any]]] = {}
+    for field_name in _FIELD_NAMES:
         items_a_raw = a_dict.get(field_name) or []
         items_b_raw = b_dict.get(field_name) or []
-        # Defensively skip non-list values
         items_a = items_a_raw if isinstance(items_a_raw, list) else []
         items_b = items_b_raw if isinstance(items_b_raw, list) else []
 
-        keys_b = {_make_key(field_name, item): item for item in items_b if isinstance(item, dict)}
-        seen: set[str] = set()
-
-        for item in items_a:
-            if not isinstance(item, dict):
-                continue
-            key = _make_key(field_name, item)
-            seen.add(key)
-            if key in keys_b:
-                merged = dict(item)
-                merged["confidence"] = 1.0
-                # Prefer the longer evidence text
-                ev_a = item.get("evidence") or ""
-                ev_b = keys_b[key].get("evidence") or ""
-                merged["evidence"] = ev_a if len(ev_a) >= len(ev_b) else ev_b
-                result[field_name].append(merged)
-            else:
-                merged = dict(item)
-                merged["confidence"] = 0.5
-                result[field_name].append(merged)
-
-        for key, item in keys_b.items():
-            if key not in seen:
-                merged = dict(item)
-                merged["confidence"] = 0.5
-                result[field_name].append(merged)
-
+        result[field_name] = merge_with_self_consistency(
+            items_a,
+            items_b,
+            key_fn=lambda item, _ft=field_name: _make_key(_ft, item),
+        )
     return result
 
 
 def extract_paper(client: LLMClient, paper: ParsedPaper) -> ExtractionResult:
-    """Run self-consistent extraction on a single paper."""
-    user_prompt = _build_user_prompt(paper)
+    """Run self-consistent FER extraction on a single paper."""
+    user_prompt = build_user_prompt(paper)
 
     response_a = client.call(
         model=EXTRACTION_MODEL,
@@ -264,11 +152,11 @@ def extract_paper(client: LLMClient, paper: ParsedPaper) -> ExtractionResult:
         temperature=0.0,
     )
 
-    parsed_a = _safe_json_parse(response_a.text)
-    parsed_b = _safe_json_parse(response_b.text)
+    parsed_a = safe_json_parse(response_a.text)
+    parsed_b = safe_json_parse(response_b.text)
     parse_errors = sum(1 for p in (parsed_a, parsed_b) if p is None)
 
-    merged = _merge_with_self_consistency(parsed_a, parsed_b)
+    merged = _merge_fer_runs(parsed_a, parsed_b)
 
     total_cost = response_a.cost_usd + response_b.cost_usd
     both_cached = response_a.cached and response_b.cached
