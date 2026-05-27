@@ -105,6 +105,46 @@ CREATE TABLE IF NOT EXISTS field_canon (
     category TEXT,            -- benchmark / metric / architecture-family
     description TEXT
 );
+
+-- -- EAV fact store (added in P2) ---------------------------------------
+-- One row per extracted entity instance. Replaces the four typed tables
+-- above (datasets, metrics, architectures, methodology) with a single
+-- evidence-carrying table keyed by entity_type from the domain profile.
+-- The old typed tables remain populated alongside facts during the P2/P3
+-- migration window; they will be dropped once solvers fully cut over.
+-- `source` is NOT NULL with no default so every INSERT must pass it
+-- explicitly. This blocks the silent failure mode where a buggy code
+-- path forgets to set the source and rows land under the wrong label,
+-- contaminating the P3 parity comparison.
+CREATE TABLE IF NOT EXISTS facts (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    paper_id TEXT,
+    entity_type TEXT,         -- ontology entity type, e.g. "dataset", "metric"
+    name TEXT,                -- primary identifying name of this instance
+    attributes TEXT,          -- JSON object: attribute name -> value
+    evidence_text TEXT,
+    confidence REAL,          -- 0.0 - 1.0
+    source TEXT NOT NULL,     -- which extractor produced this row
+    FOREIGN KEY (paper_id) REFERENCES papers(id)
+);
+CREATE INDEX IF NOT EXISTS idx_facts_paper ON facts(paper_id);
+CREATE INDEX IF NOT EXISTS idx_facts_type ON facts(entity_type);
+CREATE INDEX IF NOT EXISTS idx_facts_source ON facts(source);
+
+CREATE TABLE IF NOT EXISTS canon (
+    -- Domain-profile-driven replacement for field_canon. Populated from
+    -- the profile's canon items, or migrated from the old field_canon table.
+    name TEXT PRIMARY KEY,
+    category TEXT,
+    description TEXT
+);
+
+CREATE TABLE IF NOT EXISTS domain_meta (
+    -- Per-corpus metadata about which domain this DB is associated with.
+    -- Populated when a DomainProfile is loaded into the DB.
+    key TEXT PRIMARY KEY,
+    value TEXT
+);
 """
 
 
