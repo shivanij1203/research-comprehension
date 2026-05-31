@@ -1,0 +1,162 @@
+{
+  "topic": "Facial Expression Recognition",
+  "description": "This field focuses on automatically recognizing and analyzing facial expressions and action units from images and videos using computer vision and deep learning techniques. Research addresses challenges including emotion classification, action unit detection, cross-domain adaptation, temporal dynamics in video sequences, and applications to human-computer interaction. Methods employ various approaches including deep neural networks, multitask learning, generative models, and graph-based representations to extract facial features and predict emotional or behavioral states.",
+  "entity_types": [
+    {
+      "name": "dataset",
+      "description": "A standardized collection of facial images or videos with ground-truth expression or action unit labels used for training and evaluation.",
+      "is_canonical": true,
+      "attributes": [
+        {
+          "name": "name",
+          "dtype": "text",
+          "description": "The standard name or acronym of the dataset."
+        },
+        {
+          "name": "annotation_type",
+          "dtype": "text",
+          "description": "The type of labels provided (e.g., expression class, valence-arousal, action units)."
+        },
+        {
+          "name": "scale",
+          "dtype": "text",
+          "description": "Whether the dataset is small-scale, medium-scale, or large-scale."
+        },
+        {
+          "name": "condition",
+          "dtype": "text",
+          "description": "Whether the dataset is laboratory-controlled or in-the-wild."
+        },
+        {
+          "name": "modality",
+          "dtype": "text",
+          "description": "The type of data in the dataset (e.g., static images, video sequences, multimodal sensor data)."
+        },
+        {
+          "name": "environment",
+          "dtype": "text",
+          "description": "The recording conditions (e.g., controlled lab, in-the-wild, movies)."
+        }
+      ]
+    },
+    {
+      "name": "neural_network_architecture",
+      "description": "A specific deep learning model design used for facial expression recognition, including its layers, components, and structural organization.",
+      "is_canonical": false,
+      "attributes": [
+        {
+          "name": "architecture_type",
+          "dtype": "text",
+          "description": "The category of architecture (e.g., CNN, GAN, graph neural network, transformer, multitask network)."
+        },
+        {
+          "name": "key_components",
+          "dtype": "text",
+          "description": "Notable architectural elements such as multi-scale modules, attention mechanisms, or feature pre-extractors."
+        },
+        {
+          "name": "depth_or_variant",
+          "dtype": "text",
+          "description": "Specific variant or depth specification (e.g., ResNet18, ResNet50)."
+        },
+        {
+          "name": "name",
+          "dtype": "text",
+          "description": "The name or acronym of the architecture (e.g., ExprGAN, D2CA, multitask network)."
+        },
+        {
+          "name": "key_innovation",
+          "dtype": "text",
+          "description": "The main novel component or technique introduced by this architecture."
+        },
+        {
+          "name": "input_modality",
+          "dtype": "text",
+          "description": "The type of input the architecture processes, such as static images, optical flow, or facial landmarks."
+        }
+      ]
+    },
+    {
+      "name": "evaluation_metric",
+      "description": "A quantitative measure used to assess the performance of facial expression or action unit recognition systems.",
+      "is_canonical": true,
+      "attributes": [
+        {
+          "name": "metric_name",
+          "dtype": "text",
+          "description": "The name of the metric (e.g., accuracy, F1-score, AUC, precision, recall)."
+        },
+        {
+          "name": "metric_type",
+          "dtype": "text",
+          "description": "The category of metric (e.g., classification accuracy, ranking metric, detection metric)."
+        },
+        {
+          "name": "value",
+          "dtype": "number",
+          "description": "The numeric value of the metric as reported in the paper (e.g., 0.72, 95.17). Use the literal number, not a percentage string."
+        },
+        {
+          "name": "dataset",
+          "dtype": "text",
+          "description": "The dataset name this metric value was measured on (e.g., FER2013, AffectNet)."
+        },
+        {
+          "name": "conditions",
+          "dtype": "text",
+          "description": "Any qualifying conditions for the measurement (e.g., 7-class, 10-fold CV, cross-database)."
+        }
+      ]
+    },
+    {
+      "name": "feature_extraction_method",
+      "description": "A technique for computing or learning representations from facial images, either through handcrafted descriptors or deep learning.",
+      "is_canonical": false,
+      "attributes": [
+        {
+          "name": "method_name",
+          "dtype": "text",
+          "description": "The name of the feature extraction technique."
+        },
+        {
+          "name": "method_type",
+          "dtype": "text",
+          "description": "Whether the method is handcrafted or learned through deep networks."
+        },
+        {
+          "name": "name",
+          "dtype": "text",
+          "description": "The specific name of the feature extraction method."
+        },
+        {
+          "name": "feature_category",
+          "dtype": "text",
+          "description": "The category of features extracted, such as appearance-based, geometric, spatial, or temporal."
+        }
+      ]
+    },
+    {
+      "name": "action_unit",
+      "description": "A specific facial muscle movement or action defined in the Facial Action Coding System (FACS) that contributes to facial expressions.",
+      "is_canonical": true,
+      "attributes": [
+        {
+          "name": "au_code",
+          "dtype": "text",
+          "description": "The standardized code or identifier for the action unit (e.g., AU01, AU12)."
+        },
+        {
+          "name": "au_number",
+          "dtype": "number",
+          "description": "The numeric identifier of the action unit in the FACS system."
+        },
+        {
+          "name": "description",
+          "dtype": "text",
+          "description": "A description of the facial muscle movement or anatomical change associated with the action unit."
+        }
+      ]
+    }
+  ],
+  "canon": []
+}
