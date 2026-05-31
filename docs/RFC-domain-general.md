@@ -159,6 +159,46 @@ Requiring a per-type justification against the rubric forces the model to
 reason about each candidate rather than free-associate, and gives the human
 reviewer something concrete to check.
 
+**Measurement-bearing entity rule (added after P3 parity work).** The
+four-part rubric does not directly require that an entity type representing
+a measurement, evaluation, or quantitative result must capture both the
+measured value and the context in which it was measured. The original FER
+induction missed this: it proposed `evaluation_metric` with `metric_name`
+and `metric_type` attributes but neither a `value` nor a `dataset`. A
+reasonable read of the rubric let the model describe what a metric *is*
+called without describing what it *measures*. The result was an entity
+type that satisfied criteria 1-4 in isolation but could not answer Tier 8
+(quantitative) questions because the numbers were not in the fact store.
+
+The rule, to be enforced both in the induction prompt and in the human
+review gate:
+
+> For any proposed entity type that represents a measurement, an
+> evaluation, a result, a score, or any quantitative observation, the
+> attribute set MUST include (a) the measured value as a number-typed
+> attribute, and (b) the context in which the measurement was taken,
+> typically a text attribute storing the normalized name of the entity
+> the measurement applies to (for example, the dataset name for a
+> metric value). The review gate flags any measurement-like entity
+> type that does not satisfy this.
+>
+> Entity types that represent design choices, descriptive categories,
+> identifiers, or qualitative attributes are explicitly EXEMPT. A
+> `methodology_choice` entity capturing data-augmentation decisions
+> does not have a measured value, and forcing one onto it would
+> manufacture nonsense. The rule applies to measurements, not to
+> categorical metadata.
+
+The context attribute is stored as text, not as a foreign-key reference,
+because the EAV design is deliberately non-relational. Query-time joins
+across entities happen at the solver layer by normalized name; the
+extractor's job is to record what the paper says.
+
+The lesson generalizes: induction will produce schemas that capture
+*identity* attributes more reliably than *measurement* attributes, because
+identity is what the rubric's Recurrence and Atomicity criteria most
+naturally reward. Measurement-bearing entities need an explicit rule.
+
 ### 5.3 Consensus across runs (merge logic)
 
 A single run is unstable: the sample it saw biases the result. Induction is run
@@ -539,6 +579,24 @@ is fixed before the code is written:
 This checkpoint exists so that when P6 runs, any failure is unambiguously
 a generalization problem and not a migration or solver-rewrite bug left
 undetected.
+
+**Caveat on what the migration data represents.** The P3 parity work
+turned up that the migrated rows are not a clean ground truth for the
+profile extractor to be measured against. Two examples found by spot
+check on the architecture entity type: the legacy extractor occasionally
+emitted multiple rows for the same architecture under paraphrased names
+in a single paper ("CNN with LSTM" and "CNN and LSTM" both extracted
+from the same paper), and it tended to flatten named systems into their
+constituent techniques (extracting "CNN", "LSTM", "HOG" instead of
+"EMERSK posture module"). Neither is a bug introduced by the migration;
+both are pre-existing extraction-quality issues in the original FER
+build that the migration faithfully copied. Some divergence between
+sources at the P3 parity gate, and at any future regression check that
+compares against the migrated data, reflects the profile extractor
+producing cleaner output rather than producing wrong output. Future
+regression criteria should keep this in mind: a per-paper instance
+count gap is not by itself evidence that the profile side is missing
+something.
 
 ## 13. Risks
 
