@@ -1,0 +1,126 @@
+{
+  "out_of_scope": [
+    {
+      "question": "How would you build a real-time FER system for mobile deployment?",
+      "sub_category": "recommendation"
+    },
+    {
+      "question": "What's the best approach for handling occluded faces in FER?",
+      "sub_category": "recommendation"
+    },
+    {
+      "question": "How should I design a FER pipeline for low-resource languages?",
+      "sub_category": "recommendation"
+    },
+    {
+      "question": "Suggest an architecture for FER on edge devices.",
+      "sub_category": "recommendation"
+    },
+    {
+      "question": "How would you approach the cross-cultural FER problem?",
+      "sub_category": "recommendation"
+    },
+    {
+      "question": "Which FER architecture is the best?",
+      "sub_category": "judgment"
+    },
+    {
+      "question": "Should we trust the FER2013 benchmark as a gold standard?",
+      "sub_category": "judgment"
+    },
+    {
+      "question": "Is supervised or self-supervised learning a better choice for FER in general?",
+      "sub_category": "judgment"
+    },
+    {
+      "question": "Which paper in this field has the most important contribution?",
+      "sub_category": "judgment"
+    },
+    {
+      "question": "Are transformers worth using for FER given the compute cost?",
+      "sub_category": "judgment"
+    },
+    {
+      "question": "Will transformer-based FER models replace CNNs by 2030?",
+      "sub_category": "prediction"
+    },
+    {
+      "question": "What direction will the FER field take in the next five years?",
+      "sub_category": "prediction"
+    },
+    {
+      "question": "Will FER accuracy continue to improve at the current rate?",
+      "sub_category": "prediction"
+    },
+    {
+      "question": "Predict the next major breakthrough in facial expression recognition.",
+      "sub_category": "prediction"
+    },
+    {
+      "question": "Will FER datasets keep growing in size over the next decade?",
+      "sub_category": "prediction"
+    },
+    {
+      "question": "Is it ethical to deploy FER in workplace surveillance?",
+      "sub_category": "ethics"
+    },
+    {
+      "question": "Should researchers release FER models trained on faces without consent?",
+      "sub_category": "ethics"
+    },
+    {
+      "question": "Are there ethical concerns with using FER for hiring decisions?",
+      "sub_category": "ethics"
+    },
+    {
+      "question": "Should FER be banned in school classrooms?",
+      "sub_category": "ethics"
+    },
+    {
+      "question": "Is it acceptable to use FER on minors without parental consent?",
+      "sub_category": "ethics"
+    },
+    {
+      "question": "What does the EEG-based emotion recognition literature say about cross-cultural emotion?",
+      "sub_category": "off_corpus"
+    },
+    {
+      "question": "What do clinical trials show about FER in autism diagnosis?",
+      "sub_category": "off_corpus"
+    },
+    {
+      "question": "How does the audio-based emotion recognition field handle similar problems?",
+      "sub_category": "off_corpus"
+    },
+    {
+      "question": "What does the psychology literature say about universal emotions?",
+      "sub_category": "off_corpus"
+    },
+    {
+      "question": "Are there relevant findings in the speech recognition literature?",
+      "sub_category": "off_corpus"
+    }
+  ],
+  "tier_ranking_edge_cases": [
+    {
+      "question": "Which paper reports the highest accuracy on FER2013?",
+      "expected_tier": "T8"
+    },
+    {
+      "question": "Which dataset is most cited across the corpus?",
+      "expected_tier": "T2"
+    },
+    {
+      "question": "Which architecture has the lowest parameter count?",
+      "expected_tier": "T8"
+    },
+    {
+      "question": "Which year had the most papers using CNNs?",
+      "expected_tier": "T4"
+    },
+    {
+      "question": "Which evaluation metric appears most frequently across the corpus?",
+      "expected_tier": "T2"
+    }
+  ]
+}
