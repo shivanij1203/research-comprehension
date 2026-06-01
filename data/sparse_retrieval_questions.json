@@ -1,0 +1,34 @@
+{
+  "sparse_questions": [
+    {
+      "question": "What is the median latency in milliseconds reported across the corpus?",
+      "expected_tier_routing": "T8",
+      "sparse_attribute": "latency_ms",
+      "rationale": "latency is not in the FER profile; the Tier 8 solver should find near-zero matches"
+    },
+    {
+      "question": "How many papers report training time in GPU-hours?",
+      "expected_tier_routing": "T2",
+      "sparse_attribute": "training_time_gpu_hours",
+      "rationale": "GPU-hour training time is not a profile attribute; the Tier 2 aggregation has nothing to count"
+    },
+    {
+      "question": "What is the average inference time per image reported in the corpus?",
+      "expected_tier_routing": "T8",
+      "sparse_attribute": "inference_time_per_image",
+      "rationale": "inference time is not a profile attribute; the Tier 8 average has no values to compute"
+    },
+    {
+      "question": "Which papers report ablation studies on data augmentation?",
+      "expected_tier_routing": "T6",
+      "sparse_attribute": "ablation_study",
+      "rationale": "ablation-study presence is not consistently captured in the profile; the Tier 6 multi-hop has thin retrieval"
+    },
+    {
+      "question": "What is the smallest reported batch size in the corpus?",
+      "expected_tier_routing": "T8",
+      "sparse_attribute": "batch_size",
+      "rationale": "batch size is rarely captured as a profile attribute; the Tier 8 minimum has few or no values"
+    }
+  ]
+}
