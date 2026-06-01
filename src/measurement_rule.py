@@ -45,39 +45,9 @@ See docs/RFC-domain-general.md section 5.2.
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
-from typing import Literal
+from dataclasses import dataclass
 
-from .domain_profile import EntityType
-
-# --------------------------------------------------------------------------
-# ValidationIssue (shared with src/domain_profile.py via re-export)
-# --------------------------------------------------------------------------
-
-Severity = Literal["error", "flag-strong", "flag-advisory"]
-
-
-@dataclass(frozen=True)
-class ValidationIssue:
-    """One structured finding from validate_profile.
-
-    severity:
-      "error"        structural issue, blocks load (e.g., entity with
-                     no attributes, duplicate entity name)
-      "flag-strong"  measurement-rule violation, no numeric value at all
-      "flag-advisory" measurement-rule violation, value present but no
-                     explicit context anchor
-    """
-
-    severity: Severity
-    entity_type: str
-    code: str
-    message: str
-    suggested_fix: str = ""
-
-    def __str__(self) -> str:
-        scope = self.entity_type or "profile"
-        return f"[{self.severity}] {scope}: {self.message}"
+from .domain_profile import EntityType, ValidationIssue
 
 
 # --------------------------------------------------------------------------
@@ -265,11 +235,20 @@ def check_measurement_rule(
       - one ValidationIssue with severity="flag-advisory" when the
         entity has a numeric value attribute but no explicit context
         attribute
+
+    Matching is against the entity's NAME ONLY, not the description.
+    Description matching produced false positives on entities whose
+    name was qualitative but whose description incidentally mentioned
+    measurement terms (e.g., FER `dataset` description "used for
+    training and evaluation" would have triggered on "evaluation",
+    even though the dataset entity itself is categorical metadata).
+    The tradeoff: a measurement-bearing entity named generically
+    (e.g., "observation", "datum") would not trigger. Extending the
+    vocabulary is the right fix in that case.
     """
-    trigger_text = f"{entity_type.name} {entity_type.description}"
-    matched = _contains_vocab_term(trigger_text, config.measurement_nouns)
+    matched = _contains_vocab_term(entity_type.name, config.measurement_nouns)
     if matched is None:
-        matched = _contains_vocab_term(trigger_text, config.entity_kind_nouns)
+        matched = _contains_vocab_term(entity_type.name, config.entity_kind_nouns)
     if matched is None:
         return []
 

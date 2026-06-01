@@ -14,11 +14,10 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from src.domain_profile import Attribute, EntityType  # noqa: E402
+from src.domain_profile import Attribute, EntityType, ValidationIssue  # noqa: E402
 from src.measurement_rule import (  # noqa: E402
     DEFAULT_CONFIG,
     MeasurementRuleConfig,
-    ValidationIssue,
     check_measurement_rule,
 )
 

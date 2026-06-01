@@ -13,9 +13,37 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 VALID_DTYPES: tuple[str, ...] = ("text", "number", "bool")
+
+Severity = Literal["error", "flag-strong", "flag-advisory"]
+
+
+@dataclass(frozen=True)
+class ValidationIssue:
+    """One structured finding from validate_profile.
+
+    severity:
+      "error"         structural issue, blocks load when load_profile is
+                      called with validate=True (e.g., entity with no
+                      attributes, duplicate entity name, invalid dtype)
+      "flag-strong"   measurement-bearing entity has no numeric value
+                      attribute at all (see src/measurement_rule.py)
+      "flag-advisory" measurement-bearing entity has a value but no
+                      explicit context attribute. A `name` attribute
+                      softens this to advisory but does not silence it.
+    """
+
+    severity: Severity
+    entity_type: str
+    code: str
+    message: str
+    suggested_fix: str = ""
+
+    def __str__(self) -> str:
+        scope = self.entity_type or "profile"
+        return f"[{self.severity}] {scope}: {self.message}"
 
 
 @dataclass(frozen=True)
@@ -144,12 +172,34 @@ class DomainProfile:
         )
 
 
-def load_profile(path: Path | str) -> DomainProfile:
-    """Read and parse a domain profile JSON file."""
+def load_profile(
+    path: Path | str,
+    validate: bool = False,
+) -> DomainProfile:
+    """Read and parse a domain profile JSON file.
+
+    If `validate=True`, run validate_profile on the parsed result and
+    raise ValueError if any severity="error" issues are present. Flag-
+    severity issues (flag-strong, flag-advisory) are non-fatal under this
+    flag and the caller is expected to handle them by calling
+    validate_profile separately if they want to surface flag content.
+
+    The default (validate=False) preserves existing call-site behavior:
+    parse and return, with no validation side effects.
+    """
     p = Path(path)
     if not p.exists():
         raise FileNotFoundError(f"domain profile not found: {p}")
-    return DomainProfile.from_dict(json.loads(p.read_text()))
+    profile = DomainProfile.from_dict(json.loads(p.read_text()))
+    if validate:
+        issues = validate_profile(profile)
+        errors = [i for i in issues if i.severity == "error"]
+        if errors:
+            joined = "\n  ".join(str(e) for e in errors)
+            raise ValueError(
+                f"domain profile failed structural validation:\n  {joined}"
+            )
+    return profile
 
 
 def save_profile(profile: DomainProfile, path: Path | str) -> None:
@@ -159,49 +209,117 @@ def save_profile(profile: DomainProfile, path: Path | str) -> None:
     p.write_text(json.dumps(profile.to_dict(), indent=2) + "\n")
 
 
-def validate_profile(profile: DomainProfile) -> list[str]:
-    """Return a list of human-readable issues. An empty list means valid.
+def validate_profile(profile: DomainProfile) -> list[ValidationIssue]:
+    """Return a list of structured issues. An empty list means valid.
 
-    This is the structural half of the section 5.5 review gate. The human
-    reviewer still checks for semantic problems (missing entity types, etc.).
+    Two categories of issue surface here:
+
+      severity="error"        structural problems that block downstream use
+                              (empty fields, duplicate names, invalid
+                              dtypes). These are the bullets in the
+                              section 5.5 review gate that have always
+                              been checked.
+
+      severity="flag-strong" / "flag-advisory"
+                              measurement-bearing entity rule findings,
+                              run via src/measurement_rule.py. The rule
+                              has fired twice on FER (evaluation_metric
+                              and neural_network_architecture) and is
+                              promoted here from a human-review checklist
+                              item to an enforcing flag so future domains
+                              do not need a third firing.
+
+    The function does not raise; it returns. Callers that want raise-on-
+    error behavior should use load_profile(path, validate=True), which
+    raises ValueError if any severity="error" issues are present and
+    leaves flag handling to the caller.
     """
-    issues: list[str] = []
+    # Lazy import to avoid a circular dependency: measurement_rule imports
+    # EntityType from this module.
+    from .measurement_rule import check_measurement_rule
+
+    issues: list[ValidationIssue] = []
     if not profile.topic:
-        issues.append("topic is empty")
+        issues.append(ValidationIssue(
+            severity="error", entity_type="",
+            code="missing-topic", message="topic is empty",
+        ))
     if not profile.description:
-        issues.append("description is empty")
+        issues.append(ValidationIssue(
+            severity="error", entity_type="",
+            code="missing-description", message="description is empty",
+        ))
     if not profile.entity_types:
-        issues.append("no entity types defined")
+        issues.append(ValidationIssue(
+            severity="error", entity_type="",
+            code="no-entity-types", message="no entity types defined",
+        ))
 
     seen_types: set[str] = set()
     for et in profile.entity_types:
         if not et.name:
-            issues.append("an entity type has an empty name")
+            issues.append(ValidationIssue(
+                severity="error", entity_type="",
+                code="empty-entity-name",
+                message="an entity type has an empty name",
+            ))
             continue
         key = et.name.lower()
         if key in seen_types:
-            issues.append(f"duplicate entity type name: {et.name}")
+            issues.append(ValidationIssue(
+                severity="error", entity_type=et.name,
+                code="duplicate-entity-name",
+                message=f"duplicate entity type name: {et.name}",
+            ))
         seen_types.add(key)
         if not et.description:
-            issues.append(f"entity type '{et.name}' has no description")
+            issues.append(ValidationIssue(
+                severity="error", entity_type=et.name,
+                code="missing-entity-description",
+                message=f"entity type '{et.name}' has no description",
+            ))
         if not et.attributes:
-            issues.append(f"entity type '{et.name}' has no attributes")
+            issues.append(ValidationIssue(
+                severity="error", entity_type=et.name,
+                code="no-attributes",
+                message=f"entity type '{et.name}' has no attributes",
+            ))
 
         seen_attrs: set[str] = set()
         for a in et.attributes:
             if not a.name:
-                issues.append(
-                    f"entity type '{et.name}' has an attribute with no name"
-                )
+                issues.append(ValidationIssue(
+                    severity="error", entity_type=et.name,
+                    code="empty-attribute-name",
+                    message=f"entity type '{et.name}' has an attribute with no name",
+                ))
                 continue
             if a.name.lower() in seen_attrs:
-                issues.append(
-                    f"entity type '{et.name}' has duplicate attribute: {a.name}"
-                )
+                issues.append(ValidationIssue(
+                    severity="error", entity_type=et.name,
+                    code="duplicate-attribute",
+                    message=(
+                        f"entity type '{et.name}' has duplicate "
+                        f"attribute: {a.name}"
+                    ),
+                ))
             seen_attrs.add(a.name.lower())
             if a.dtype not in VALID_DTYPES:
-                issues.append(
-                    f"entity type '{et.name}' attribute '{a.name}' has invalid "
-                    f"dtype '{a.dtype}' (must be one of {', '.join(VALID_DTYPES)})"
-                )
+                issues.append(ValidationIssue(
+                    severity="error", entity_type=et.name,
+                    code="invalid-dtype",
+                    message=(
+                        f"entity type '{et.name}' attribute '{a.name}' "
+                        f"has invalid dtype '{a.dtype}' (must be one of "
+                        f"{', '.join(VALID_DTYPES)})"
+                    ),
+                ))
+
+        # Measurement-bearing entity rule (flag-severity issues, not
+        # errors). Only run on entities that passed the structural
+        # checks above; skipping when entity is unnamed avoids spurious
+        # rule-firings on partial inputs.
+        if et.name and et.attributes:
+            issues.extend(check_measurement_rule(et))
+
     return issues
