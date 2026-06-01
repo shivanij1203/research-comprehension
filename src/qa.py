@@ -16,8 +16,10 @@ from pathlib import Path
 
 from .cache import APICache
 from .composer import FinalAnswer, compose
+from .domain_profile import DomainProfile, load_profile
 from .llm_client import LLMClient
-from .router import RouterDecision, route
+from .refusal_composer import compose_refusal
+from .router import OUT_OF_SCOPE, RouterDecision, route
 from .solvers import SOLVERS, SolverContext, SolverResult
 
 
@@ -28,6 +30,10 @@ class QAResult:
     router: RouterDecision
     solver: SolverResult
     total_cost_usd: float
+    # Out-of-scope refusal metadata. Defaults preserve backward
+    # compatibility for in-scope callers that never read these fields.
+    sub_category: str | None = None
+    is_refusal: bool = False
 
 
 class QAPipeline:
@@ -38,6 +44,7 @@ class QAPipeline:
         faiss_index_dir: Path | str | None = None,
         citation_graph_path: Path | str | None = None,
         budget_tier: str = "default",
+        profile_path: Path | str | None = None,
     ):
         self.db_path = Path(db_path)
         self.cache = APICache(cache_dir)
@@ -45,6 +52,13 @@ class QAPipeline:
         self.budget_tier = budget_tier
         self.faiss_index_dir = Path(faiss_index_dir) if faiss_index_dir else None
         self.citation_graph_path = Path(citation_graph_path) if citation_graph_path else None
+
+        # Domain profile is used by the refusal composer for the
+        # {topic} template substitution on out-of-scope refusals. Lazy
+        # loaded so the in-scope path pays no cost on questions that
+        # never trigger a refusal.
+        self.profile_path = Path(profile_path) if profile_path else None
+        self._profile: DomainProfile | None = None
 
         self.context = SolverContext(
             db_path=self.db_path,
@@ -54,11 +68,54 @@ class QAPipeline:
             budget_tier=budget_tier,
         )
 
+    def _get_profile(self) -> DomainProfile:
+        """Lazy-load the domain profile for refusal text substitution.
+
+        Resolution order:
+          1. The explicit profile_path passed at construction time
+          2. The canonical reviewed profile at data/profiles/fer.json
+             relative to the repo root
+          3. A minimal stub profile (topic="this corpus") so refusals
+             still render even if the profile file is missing
+        """
+        if self._profile is not None:
+            return self._profile
+        if self.profile_path is None:
+            default_path = (
+                Path(__file__).resolve().parent.parent
+                / "data" / "profiles" / "fer.json"
+            )
+            if default_path.exists():
+                self.profile_path = default_path
+        if self.profile_path is not None and self.profile_path.exists():
+            self._profile = load_profile(self.profile_path)
+        else:
+            self._profile = DomainProfile(
+                topic="this corpus", description="", entity_types=(),
+            )
+        return self._profile
+
     def answer(self, question: str) -> QAResult:
         # 1. Route
         router_decision = route(self.client, question)
 
-        # 2. Solve with primary tier; fall back if low confidence
+        # 2. Dispatch by primary classification. Out-of-scope questions
+        # bypass the tier solvers entirely and route to the refusal
+        # composer instead. In-scope questions follow the normal path.
+        if router_decision.primary == OUT_OF_SCOPE:
+            return self._answer_out_of_scope(question, router_decision)
+        return self._answer_in_scope(question, router_decision)
+
+    def _answer_in_scope(
+        self,
+        question: str,
+        router_decision: RouterDecision,
+    ) -> QAResult:
+        """Existing in-scope dispatch path, unchanged in behavior.
+
+        Routes the question to the primary tier solver, falls back to
+        the first fallback tier on low confidence, then composes the
+        final narrative answer."""
         primary_tier = router_decision.primary
         solver_fn = SOLVERS.get(primary_tier)
         result: SolverResult
@@ -86,11 +143,78 @@ class QAPipeline:
             budget_tier=self.budget_tier,
         )
 
-        total_cost = router_decision.cost_usd + result.cost_usd + (final.cost_usd - result.cost_usd)
+        total_cost = (
+            router_decision.cost_usd
+            + result.cost_usd
+            + (final.cost_usd - result.cost_usd)
+        )
         return QAResult(
             question=question,
             final=final,
             router=router_decision,
             solver=result,
             total_cost_usd=total_cost,
+        )
+
+    def _answer_out_of_scope(
+        self,
+        question: str,
+        router_decision: RouterDecision,
+    ) -> QAResult:
+        """Refusal path for out-of-scope questions.
+
+        No tier solver is invoked; no facts.db query for the question
+        content is issued. The refusal composer is called directly with
+        the router's sub_category and a one-sentence reason, then the
+        result is wrapped in a FinalAnswer-shaped object so callers
+        reading result.final.text continue to work unchanged.
+
+        A stub SolverResult is attached to the QAResult so the
+        solver field stays non-optional (preserves the existing
+        QAResult shape contract). Callers checking is_refusal=True
+        should not try to read solver-specific evidence; the stub
+        carries text "(refused; see final.text)" as the only
+        non-default field.
+        """
+        profile = self._get_profile()
+        # If the router somehow produced out_of_scope without a
+        # sub_category (defensive; the router validates this), default
+        # to "judgment" as a generic refusal category.
+        sub_category = router_decision.sub_category or "judgment"
+        refusal = compose_refusal(
+            question=question,
+            sub_category=sub_category,
+            reason=router_decision.reasoning,
+            profile=profile,
+        )
+
+        final = FinalAnswer(
+            text=refusal.text,
+            paper_ids=[],
+            citations=[],
+            tier=OUT_OF_SCOPE,
+            confidence=1.0,
+            cost_usd=0.0,
+        )
+
+        # Stub solver result so QAResult.solver stays non-optional.
+        # Tier reflects the refusal path; text is informational only.
+        stub_solver = SolverResult(
+            text="(refused; see final.text for the user-facing refusal)",
+            paper_ids=[],
+            evidence=[],
+            confidence=1.0,
+            cost_usd=0.0,
+            cached=False,
+            tier=OUT_OF_SCOPE,
+        )
+
+        return QAResult(
+            question=question,
+            final=final,
+            router=router_decision,
+            solver=stub_solver,
+            total_cost_usd=router_decision.cost_usd,
+            sub_category=sub_category,
+            is_refusal=True,
         )
