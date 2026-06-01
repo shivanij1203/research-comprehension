@@ -103,13 +103,28 @@ def _detect_arch_filter(q: str) -> str | None:
 
     The legacy solver filtered on the typed `architectures.family` column.
     In the profile schema the same dimension is `architecture_type`. The
-    pattern format is unchanged; only the column it targets has moved.
+    pattern format is similar; the column it targets has moved.
+
+    CNN uses a prefix match (`cnn%`) rather than a substring match
+    (`%cnn%`) to avoid admitting hybrid architectures like
+    "Transformer with CNN feature fusion", which substring-match would
+    wrongly include in the CNN aggregate. The Tier 8 iteration 3 audit
+    surfaced this false positive on Q37: a VTFF row tagged as a
+    Transformer-with-CNN-features was being counted toward the CNN
+    parameter average. With the prefix pattern, "CNN" and
+    "CNN with Inception" still match (they start with CNN), and the
+    hybrid transformer correctly does not.
+
+    Transformer and RNN keep substring patterns because no false
+    positive has surfaced for them on the current corpus. The same
+    prefix tightening should apply if a future audit identifies an
+    analogous false positive in either filter.
     """
     q_lower = q.lower()
     if "transformer" in q_lower or "vit" in q_lower:
         return "%transformer%"
     if "cnn" in q_lower:
-        return "%cnn%"
+        return "cnn%"
     if "rnn" in q_lower or "lstm" in q_lower:
         return "%rnn%"
     return None

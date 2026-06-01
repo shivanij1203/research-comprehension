@@ -136,10 +136,46 @@ def test_detect_target_routes_params_to_params_millions():
     assert _detect_target("total parameter count") == "params_millions"
 
 
-def test_detect_arch_filter_returns_like_pattern_for_transformer_and_cnn():
+def test_detect_arch_filter_returns_prefix_pattern_for_cnn():
+    """CNN uses a PREFIX pattern (cnn%) so hybrid types like
+    'Transformer with CNN feature fusion' do not get wrongly admitted
+    via substring match. Tier 8 iteration 3 audit, Q37 Bucket A finding."""
+    assert _detect_arch_filter("CNN-based models") == "cnn%"
+
+
+def test_detect_arch_filter_returns_substring_pattern_for_transformer_and_rnn():
+    """Transformer and RNN keep substring matching; no false positive
+    has surfaced for them. The asymmetric tightening is documented in
+    the solver docstring; future audits can tighten these if needed."""
     assert _detect_arch_filter("transformer-based models") == "%transformer%"
-    assert _detect_arch_filter("CNN-based models") == "%cnn%"
     assert _detect_arch_filter("about emotion") is None
+
+
+def test_cnn_filter_excludes_hybrid_transformer_in_real_query():
+    """End-to-end: a fact with architecture_type='Transformer with CNN
+    feature fusion' must NOT contribute to the CNN aggregate."""
+    import sqlite3
+    db = _fresh_db_with_facts()
+    conn = sqlite3.connect(str(db))
+    conn.execute(
+        "INSERT INTO facts (paper_id, entity_type, name, attributes, "
+        "evidence_text, confidence, source) VALUES (?, ?, ?, ?, ?, ?, ?)",
+        ("p1", "neural_network_architecture", "VTFF",
+         '{"architecture_type":"Transformer with CNN feature fusion",'
+         '"params_millions":51.8}', "ev", 1.0, PROFILE_EXTRACTOR_SOURCE),
+    )
+    conn.commit()
+    conn.close()
+
+    r = solve("Total parameter count of CNN-based models?", _ctx(db))
+    # Without the fix: VTFF (51.8M) would be included, n=3 (existing
+    # ResNet-50=25.6, VTFF=51.8, plus the LSTM with no params), sum
+    # different. With the fix: only the two true CNNs contribute
+    # (ResNet-50=25.6 and VTFF excluded), n=1.
+    assert r.evidence[0]["n"] == 1, (
+        f"VTFF leaked into CNN aggregate: got n={r.evidence[0]['n']}"
+    )
+    assert r.evidence[0]["value"] == 25.6
 
 
 # --------------------------------------------------------------------------
