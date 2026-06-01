@@ -118,12 +118,52 @@ def _print_result(result: InductionResult) -> None:
     print(f"total cost: ${result.total_cost_usd:.4f}")
     print("-" * 70)
 
+    _print_validation_report(profile)
+
+
+def _print_validation_report(profile) -> None:
+    """Print validation issues grouped by severity.
+
+    Three sections, each suppressed when empty. The grouping makes it
+    immediately visible to a reviewer whether the schema has hard
+    structural errors that block approval, strong flags that probably
+    require a profile fix before re-running induction, or advisory
+    flags that may warrant attention but can be overridden if the
+    entity's nature justifies it.
+    """
     issues = validate_profile(profile)
-    if issues:
+    if not issues:
+        return
+
+    errors = [i for i in issues if i.severity == "error"]
+    strong = [i for i in issues if i.severity == "flag-strong"]
+    advisories = [i for i in issues if i.severity == "flag-advisory"]
+
+    if errors:
         print()
-        print("VALIDATION ISSUES (must be fixed during review):")
-        for issue in issues:
+        print("Validation errors (must fix before approval):")
+        for issue in errors:
             print(f"  - {issue}")
+            if issue.suggested_fix:
+                print(f"      fix: {issue.suggested_fix}")
+
+    if strong:
+        print()
+        print("Measurement-rule flags, strong "
+              "(likely missing critical attribute):")
+        for issue in strong:
+            print(f"  - {issue}")
+            if issue.suggested_fix:
+                print(f"      fix: {issue.suggested_fix}")
+
+    if advisories:
+        print()
+        print("Measurement-rule flags, advisory "
+              "(consider whether explicit context would help):")
+        for issue in advisories:
+            print(f"  - {issue}")
+            if issue.suggested_fix:
+                print(f"      fix: {issue.suggested_fix}")
 
 
 FER_NARROW_THRESHOLD = 0.75  # match cosine below this is honest-but-loose
@@ -218,6 +258,13 @@ def _run_stability(args: argparse.Namespace) -> int:
             model=args.model, threshold=args.threshold,
         )
         validation_issues = validate_profile(result.profile)
+        n_errors = sum(1 for i in validation_issues if i.severity == "error")
+        n_flag_strong = sum(
+            1 for i in validation_issues if i.severity == "flag-strong"
+        )
+        n_flag_advisory = sum(
+            1 for i in validation_issues if i.severity == "flag-advisory"
+        )
         fer_count: int | None = None
         if args.compare_fer:
             fer_count, _ = _count_fer_recovered(result)
@@ -226,22 +273,30 @@ def _run_stability(args: argparse.Namespace) -> int:
             "n_confirmed": len(result.profile.entity_types),
             "n_candidates": len(result.candidates),
             "n_duplicates": len(result.duplicate_name_groups),
-            "n_validation": len(validation_issues),
+            "n_errors": n_errors,
+            "n_flag_strong": n_flag_strong,
+            "n_flag_advisory": n_flag_advisory,
             "cost": result.total_cost_usd,
             "fer": fer_count,
         })
         line = (f"  confirmed={len(result.profile.entity_types)}  "
                 f"candidates={len(result.candidates)}  "
                 f"duplicates={len(result.duplicate_name_groups)}  "
-                f"validation_issues={len(validation_issues)}  "
+                f"errors={n_errors}  "
+                f"flags={n_flag_strong}/{n_flag_advisory}  "
                 f"cost=${result.total_cost_usd:.4f}")
         if fer_count is not None:
             line += f"  FER {fer_count}/4"
         print(line)
 
     n = len(summaries)
+    # "Clean" still means structurally clean; measurement-rule flags
+    # are surfaced separately so the operator can see them but they
+    # do not disqualify a run from being structurally sound.
     clean = sum(1 for s in summaries
-                if s["n_validation"] == 0 and s["n_duplicates"] == 0)
+                if s["n_errors"] == 0 and s["n_duplicates"] == 0)
+    total_strong = sum(s["n_flag_strong"] for s in summaries)
+    total_advisory = sum(s["n_flag_advisory"] for s in summaries)
     avg_conf = sum(s["n_confirmed"] for s in summaries) / n
     total_cost = sum(s["cost"] for s in summaries)
 
@@ -251,7 +306,11 @@ def _run_stability(args: argparse.Namespace) -> int:
     print("=" * 70)
     print(f"runs: {n}")
     print(f"avg confirmed entity types: {avg_conf:.1f}")
-    print(f"runs with no validation issues and no duplicate names: {clean}/{n}")
+    print(f"runs with no structural errors and no duplicate names: {clean}/{n}")
+    print(
+        f"measurement-rule flags across all runs: "
+        f"{total_strong} strong, {total_advisory} advisory"
+    )
     if args.compare_fer:
         full = sum(1 for s in summaries if s["fer"] == len(KNOWN_FER_SCHEMA))
         print(f"runs that recovered {len(KNOWN_FER_SCHEMA)}/"
