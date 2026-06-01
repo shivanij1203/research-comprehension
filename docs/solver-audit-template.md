@@ -1,16 +1,26 @@
 # Solver audit template
 
-> **Template version: 3.** Adds Section 6 (post-implementation eval
-> verification, with a staleness-bucketing protocol for failing
-> questions). Triggered by the Tier 8 iteration 3 cycle, where the
-> post-implementation eval surfaced score regressions that turned out
-> to be a mix of solver behavior shifts and stale gold answers anchored
-> to legacy extraction artifacts. The protocol distinguishes the two so
-> regressions get attributed to the right layer and stale gold answers
-> get corrected through an immutable-original overlay rather than by
-> editing the submitted artifact.
+> **Template version: 4.** Refines Bucket B in Section 6c into two
+> sub-cases that the Tier 8 iteration 3 audit surfaced as practically
+> distinct: B.1 (stale gold, fix is to record a correction) and B.2
+> (extraction-layer fix, gold was right, fix is at the extraction
+> layer). The original Bucket B description bundled them together,
+> but the recommended action differs and the audit doc that uses the
+> wrong label loses information. The retrospective bucketing of
+> Tier 8 Q36's recovery is the canonical case: gold was right at
+> 137.6M, iter-2 system was wrong at 275.2M because of a merge-key
+> bug, the fix was at the extraction layer (dedup), iter-3 recovered
+> cleanly. That is B.2, not Bucket A. The distinction lets the audit
+> doc record what actually closed the case.
 >
 > Prior versions:
+>
+> - v3 (Piece 1 of the discipline updates): adds Section 6
+>   (post-implementation eval verification with a staleness-
+>   bucketing protocol for failing questions, plus a per-paper
+>   coverage invariant folded in from v2's reframing). See
+>   `docs/audits/tier8-audit-iter3.md` (the first worked example
+>   of Section 6, also the audit that surfaced the v4 refinement).
 >
 > - v2 (after Tier 8 iteration 2): (a) Gate 1 numeric-coverage threshold
 >   now distinguishes sparse-attribute from dense-attribute cases, since
@@ -225,45 +235,82 @@ A score *improvement* is also worth bucketing if it crosses the same
 0.20 threshold, because an unexplained jump often signals stale gold
 answers anchored to a previous extraction bug that the new solver
 happens to dodge. The protocol applies symmetrically: a question that
-went from 0.00 to 1.00 after a dedup fix gets bucketed (almost
-certainly Bucket B, validating that the legacy gold was anchored to
-a duplicate-inflated number). Documenting recovery cases alongside
-still-failing ones makes the audit the canonical record of which
-problems the fix actually closed.
+went from 0.00 to 1.00 after a dedup fix gets bucketed (typically as
+B.2 below, validating that the iter-N regression was an extraction-
+layer issue and the iter-N+1 fix closed it). Documenting recovery
+cases alongside still-failing ones makes the audit the canonical
+record of which problems the fix actually closed.
 
-#### 6c. Three-bucket diagnosis
+#### 6c. Bucket diagnosis (four classes: A, B.1, B.2, C)
 
-Each question scoring outside the noise floor gets exactly one bucket.
-Criteria are evaluated top-to-bottom; first match wins.
+Each question scoring outside the noise floor gets exactly one
+bucket. Criteria are evaluated top-to-bottom; first match wins.
 
-**Bucket A: solver bug (gold right, new output wrong).**
+**Bucket A: solver-layer bug (gold right, dispatch or aggregation
+or filter logic in the solver is wrong).**
 The auditor reads the gold answer, the new system answer with its
 evidence quotes, and the actual papers cited. The gold answer is
-consistent with what the papers say; the new system answer disagrees.
-Recommended action: fix the solver or the extraction layer.
+consistent with what the papers say. The new system answer disagrees,
+and the disagreement traces to solver-layer logic: dispatch routes
+the wrong way, an aggregation operates on the wrong set, a filter
+pattern matches rows it should not. The extraction layer is fine;
+the data is correct; the solver mishandles it. Recommended action:
+fix the solver. Diagnosis and fix stay in separate commits.
 
-  Important separation of concerns: when Bucket A surfaces, the audit
-  records the diagnosis and commits, then the solver fix happens as
-  a separate piece of work with its own commit. Diagnosis and fix
-  stay separate so the audit doc captures the empirical state at one
-  iteration and the fix shows up as a discrete iterate in git
-  history. Do not amend the in-flight audit with the fix in the same
-  iteration.
+  The Q37 CNN filter side issue from Tier 8 iteration 3 is the
+  canonical Bucket A finding: the underlying data is right (16 of 17
+  CNN architectures are correctly extracted with verbatim paper
+  evidence), but the solver's `_detect_arch_filter` returns `%cnn%`
+  as a LIKE pattern that matches "Transformer with CNN feature
+  fusion" by substring, wrongly admitting one hybrid transformer
+  into the CNN aggregate. Pure solver logic; pure separate-commit
+  fix.
 
-**Bucket B: stale gold (gold derived from legacy extraction artifact).**
+**Bucket B.1: stale gold (gold anchored to legacy extraction
+artifact, gold needs correcting).**
 The new system answer is consistent with what the papers say. The
 gold answer is consistent with the legacy extractor's output but
-inconsistent with what the papers say. Common causes: legacy
-extractor over-counted duplicates, under-counted because of name
-variants, captured lower-quality numbers, or extracted from a paper
-whose content does not fit the induced profile (the legacy "be
-liberal" prompts pulled facts the schema-driven extractor correctly
-omits). Recommended action: record the correction in
+inconsistent with what the papers actually report. Common causes:
+legacy extractor missed entries the profile extractor surfaces (the
+gold under-counts), legacy extractor double-counted entries the new
+extractor correctly dedups (the gold over-counts), legacy extracted
+lower-quality numbers, or legacy pulled facts from a paper whose
+content does not fit the schema (the new extractor correctly returns
+empty for that paper, so the gold's "facts from this paper" answer
+is now stale). The data layer is right; the gold is wrong.
+Recommended action: record the correction in
 `data/eval_set_corrections.json` with the question id, the corrected
-expected answer, the rationale, the audit doc that found it, and the
-date. The original `data/eval_set.json` is the submitted-artifact
+expected answer, the rationale, the audit doc that found it, and
+the date. The original `data/eval_set.json` is the submitted-artifact
 historical record and is immutable; corrections always go through
 the overlay.
+
+  Tier 8 iteration 3's Q40 (max params) is the canonical Bucket B.1
+  finding: the gold cites 100M from a paper whose extracted facts
+  contain no parameter counts in either source; the profile correctly
+  surfaces 134.3M from a different paper with verbatim evidence.
+  Gold is stale, profile is right, fix is to update the gold.
+
+**Bucket B.2: extraction-layer fix (gold was right, current system
+output is wrong because of an extraction-layer artifact that needs
+fixing in the data layer, not in the gold).**
+The new system answer disagrees with the gold and with what the
+papers say. The cause is not solver logic (Bucket A) and not stale
+gold (B.1); it is an extraction artifact like uncollapsed duplicates,
+missing required attribute, prompt truncation, or a similar data
+layer issue. The fix lives at extraction or in the data layer.
+Recommended action: fix the extraction layer. Gold stays. Diagnosis
+and fix stay in separate commits (same separation-of-concerns rule
+as Bucket A).
+
+  Tier 8 iteration 2's Q36 was the canonical B.2 case retrospectively:
+  iter-2 returned 275.2M against a gold of 137.6M because ViT and
+  VTFF were emitted twice per paper under acronym and expansion
+  forms; the legacy gold was right; the fix was at the extraction
+  layer (the `_canonical_name_part` dedup in the merge key); iter-3
+  recovered cleanly. When recovery happens before the audit is
+  written, B.2 is the retrospective bucket and the recommended
+  action is "none, already closed in the named commit."
 
 **Bucket C: genuinely ambiguous.**
 The auditor cannot determine within a small effort budget (roughly
@@ -280,7 +327,9 @@ Render the diagnosis as a table in the audit doc:
 
 | Question id | Tier score (was -> now) | Bucket | Evidence summary | Recommended action |
 |---|---|---|---|---|
-| Q36 | 1.00 -> 0.00 | B | (one or two sentences on the underlying paper finding) | (update gold / fix solver / escalate) |
+| Q36 | 0.00 -> 1.00 | B.2 (retrospective) | (recovery after dedup fix; the named commit closed it) | none |
+| Q37 | 0.10 -> 0.10 | B.1 + A (side) | (gold under-counts; one solver filter side issue) | record correction; track filter fix |
+| Q40 | 0.00 -> 0.10 | B.1 | (gold is unverifiable; profile surfaces real value) | record correction |
 
 Recovery cases (questions that went from failing to passing across
 the same cycle) get the same table with their own bucket attribution.
@@ -289,9 +338,11 @@ record of what the fix closed.
 
 #### 6d. The corrections overlay file (data/eval_set_corrections.json)
 
-When Bucket B applies and the recommended action is to update gold,
-the correction lands in `data/eval_set_corrections.json` as a list
-entry. Required schema per entry:
+When Bucket B.1 applies and the recommended action is to update
+gold, the correction lands in `data/eval_set_corrections.json` as a
+list entry. (Bucket B.2 does not produce a correction file entry,
+because the fix is at the extraction layer and the gold stays.)
+Required schema per entry:
 
 ```json
 {
