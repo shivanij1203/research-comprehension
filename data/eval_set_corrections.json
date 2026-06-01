@@ -1,0 +1,16 @@
+[
+  {
+    "question_id": "Q37",
+    "corrected_gold": "~31.24M average across 16 CNN architectures with reported parameter counts (excluding hybrid transformer architectures). The original gold of ~14.72M across 12 entries was anchored to the legacy extractor's under-capture of CNN models from comparison tables, particularly in Pbfb904f7de (VGG-16=134.3M, NFNet-F0=66.4M, Inception-v3=19.7M, ResNet-18=11.7M, SENet-50=25.5M, MobileNet-v1=3.2M, EfficientNet-B0=4.3M, RexNet-150=8.3M) and the high-parameter models in Pb28f1825e3 (DeepFace=120M, AlexNet=60M). The profile-driven extractor surfaces these correctly with verbatim paper evidence for each parameter count.",
+    "rationale": "Tier 8 iteration 3 audit (Section 6c) bucketed this as B.1 dominant + Bucket A side issue. The dominant cause is stale gold: the legacy extractor under-captured CNN architectures, especially in comparison tables, producing a gold of 14.72M across 12 entries that the profile-driven extractor surpasses with 31.24M across 16 CNN entries (each backed by verbatim paper evidence). The corrected gold excludes one hybrid transformer (VTFF, 51.8M) that the current solver's loose CNN filter pattern admits via substring match; that solver-side issue is tracked as a separate Bucket A commit and will not affect this corrected gold once the filter is tightened.",
+    "audit_doc": "docs/audits/tier8-audit-iter3.md",
+    "added_at": "2026-06-01"
+  },
+  {
+    "question_id": "Q40",
+    "corrected_gold": "134.3M parameters (VGG-16, reported by Pbfb904f7de with verbatim evidence: 'VGG-16 has 134.3 MB parameter count'). The original gold of 100M citing Pde0c797106 is unverifiable from the extracted data: Pde0c797106 has zero parameter counts in both the legacy and profile-driven extractions. The real corpus maximum among architectures with extracted parameter counts is 134.3M.",
+    "rationale": "Tier 8 iteration 3 audit (Section 6c) bucketed this as B.1 stale gold. The original gold cited 100M from Pde0c797106, but inspection of both the legacy and profile-driven facts for that paper shows no parameter counts extracted at all. The legacy extractor's actual maximum would have been 56M (AlexNet-based from Pb28f1825e3); the profile-driven extractor surfaces a verifiable 134.3M (VGG-16 from Pbfb904f7de). The new gold reflects what the data actually supports.",
+    "audit_doc": "docs/audits/tier8-audit-iter3.md",
+    "added_at": "2026-06-01"
+  }
+]
