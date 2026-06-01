@@ -26,11 +26,17 @@ from dotenv import load_dotenv
 load_dotenv(ROOT / ".env")
 
 from src.cache import APICache  # noqa: E402
+from src.eval_corrections import (  # noqa: E402
+    apply_corrections,
+    format_active_corrections,
+    load_corrections,
+)
 from src.judge import judge as run_judge  # noqa: E402
 from src.llm_client import LLMClient  # noqa: E402
 from src.qa import QAPipeline  # noqa: E402
 
 DATA = ROOT / "data"
+CORRECTIONS_PATH = DATA / "eval_set_corrections.json"
 
 
 def main() -> int:
@@ -44,6 +50,16 @@ def main() -> int:
     args = parser.parse_args()
 
     eval_set = json.loads((DATA / "eval_set.json").read_text())
+
+    # Apply the corrections overlay (template Section 6d). Empty if no
+    # corrections file exists. Hard-fails if any entry's audit_doc
+    # field is missing or points to a non-existent file; that guarantee
+    # is the protection against silent gold rewrites.
+    corrections = load_corrections(CORRECTIONS_PATH, repo_root=ROOT)
+    print(format_active_corrections(corrections))
+    if corrections:
+        eval_set = apply_corrections(eval_set, corrections)
+
     if args.limit:
         eval_set = eval_set[: args.limit]
 
