@@ -25,6 +25,8 @@ from src.domain_profile import (  # noqa: E402
 from src.profile_extractor import (  # noqa: E402
     Fact,
     PROFILE_EXTRACTOR_SOURCE,
+    _canonical_name_part,
+    _fact_key,
     _items_to_facts,
     _merge_facts,
     _name_attribute_for,
@@ -238,6 +240,68 @@ def test_merge_facts_keys_on_entity_type_and_name():
 
 def test_merge_facts_handles_empty_lists():
     assert _merge_facts([], []) == []
+
+
+# --------------------------------------------------------------------------
+# Acronym/expansion dedup in the merge key (T8 eval regression fix)
+# --------------------------------------------------------------------------
+
+
+def test_canonical_name_strips_parenthetical_expansion():
+    """Pin the rule: 'X (Y)' canonicalizes to 'X'."""
+    assert _canonical_name_part("ViT (Vision Transformer)") == "ViT"
+    assert _canonical_name_part("VTFF (Visual Transformers with Feature Fusion)") == "VTFF"
+    assert _canonical_name_part("NCUFE (Nanchang University)") == "NCUFE"
+
+
+def test_canonical_name_preserves_names_with_no_parens():
+    """Names that have no parens pass through unchanged."""
+    assert _canonical_name_part("ResNet-50") == "ResNet-50"
+    assert _canonical_name_part("ViT") == "ViT"
+
+
+def test_canonical_name_falls_back_when_prefix_is_empty():
+    """Edge case: a name that starts with '(' (no useful prefix) falls
+    back to the full name so the key is never empty."""
+    assert _canonical_name_part("(only parens)") == "(only parens)"
+    assert _canonical_name_part("()") == "()"
+
+
+def test_fact_key_collapses_acronym_and_expansion():
+    """The motivating case: 'ViT' and 'ViT (Vision Transformer)' must
+    produce the same merge key so the duplicate doesn't survive into
+    the fact store. The T8 eval regression that surfaced this lived in
+    a paper that emitted both forms; one fix in _fact_key closes it."""
+    f_short = Fact("neural_network_architecture", "ViT",
+                   {"params_millions": 85.8}, "ev", 0.0)
+    f_long = Fact("neural_network_architecture", "ViT (Vision Transformer)",
+                  {"params_millions": 85.8}, "ev", 0.0)
+    assert _fact_key(f_short) == _fact_key(f_long)
+
+
+def test_merge_collapses_within_paper_acronym_and_expansion():
+    """End-to-end: a paper emitting ViT under both names in run A and
+    only under the short form in run B merges to ONE fact, not two."""
+    a = [
+        Fact("neural_network_architecture", "ViT (Vision Transformer)",
+             {"params_millions": 85.8}, "ev-long", 0.0),
+    ]
+    b = [
+        Fact("neural_network_architecture", "ViT",
+             {"params_millions": 85.8}, "ev-short", 0.0),
+    ]
+    out = _merge_facts(a, b)
+    assert len(out) == 1
+    assert out[0].confidence == 1.0  # acronym+expansion merged on agreement
+
+
+def test_merge_keeps_distinct_entities_apart():
+    """Sanity: the canonicalization must not collapse genuinely
+    distinct entities. 'ViT' and 'ResNet' must still produce different
+    keys even though neither has a parenthetical expansion."""
+    f_vit = Fact("neural_network_architecture", "ViT", {}, "", 0.0)
+    f_resnet = Fact("neural_network_architecture", "ResNet-50", {}, "", 0.0)
+    assert _fact_key(f_vit) != _fact_key(f_resnet)
 
 
 # --------------------------------------------------------------------------

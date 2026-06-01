@@ -199,6 +199,55 @@ The lesson generalizes: induction will produce schemas that capture
 identity is what the rubric's Recurrence and Atomicity criteria most
 naturally reward. Measurement-bearing entities need an explicit rule.
 
+**Case study: the rule has fired twice on FER, both times correctly.**
+The rule has been invoked twice during development. The first invocation
+added `value`, `dataset`, and `conditions` to `evaluation_metric` after
+the P3 parity audit found Tier 8 numerics missing from the fact store.
+The second invocation added `params_millions` to
+`neural_network_architecture` after the early-P4 Tier 8 audit found the
+parameter-count attribute missing on the architecture entity. In both
+cases the original induction proposed only identity attributes
+(metric_name and metric_type; architecture_type, key_components,
+key_innovation, etc.) without the quantitative attribute the same entity
+class needed. In both cases the human review approved the schema before
+this rule existed. In both cases the audit at the next layer caught the
+omission and pushed a fix back into the profile.
+
+Two independent firings is evidence that the rule generalizes within the
+same domain. It also surfaces a real weakness in the original review gate
+in section 5.5: the gate is descriptive ("the human reviewer checks the
+schema") rather than enforcing. A reviewer working without the rule in
+hand would not have caught either omission. The reviewer with the rule
+in a checklist might. A `validate_profile` function that mechanically
+flags measurement-vocabulary entity types (names or descriptions
+containing words like *metric, score, result, evaluation, measurement,
+performance, accuracy, error rate, count, total, parameter count, size*)
+without both a numeric-typed attribute and a context anchor attribute
+would catch the omission at induction time, before the review step ever
+runs. The flag is a warning to surface for the reviewer, not a hard
+rejection: a real qualitative entity type can still pass review with an
+override. Future enhancement, deferred until P6 or the third domain
+audit, whichever comes first. Tier 8 implementation is the current
+critical path.
+
+**Empty extraction on out-of-schema papers is correct, not a failure.**
+A related finding from the iter-2 Tier 8 audit. Four of the 100 FER
+corpus papers (one cognitive-science paper, one cognitive-architecture
+paper, one book-chapter index, and one preprint draft with no
+extractable ML content) returned valid JSON with empty entity lists when
+extracted under the FER profile. The legacy extractor pulled methodology
+facts from three of them because its schema treated methodology as a
+catch-all. The induced profile has no `methodology` entity type, and
+those papers do not contain `dataset`, `evaluation_metric`,
+`neural_network_architecture`, `feature_extraction_method`, or
+`action_unit` instances. The empty return is the correct response of the
+profile-driven extractor to a paper that does not fit the schema. A
+future generalized system pointed at a mixed corpus (empirical and
+theoretical papers, ML and cognitive science) should be evaluated with
+this in mind: an extractor that hallucinates entities from a theoretical
+paper to avoid an empty return is worse than one that correctly returns
+empty.
+
 ### 5.3 Consensus across runs (merge logic)
 
 A single run is unstable: the sample it saw biases the result. Induction is run
@@ -469,6 +518,27 @@ because it shows the system reasoning rather than retrieving.
 - **P3.** Profile-driven extractor.
 - **P4.** Profile-driven solvers (Tier 2 and Tier 8 rewrites, audit of the
   rest).
+  - **Audit-before-rewrite sub-discipline.** Each solver rewrite is
+    preceded by a written audit with explicit sign-off criteria.
+    Implementation proceeds only when all criteria pass. The audit
+    pastes the verbatim current SQL from the typed-table solver,
+    expresses each query against the EAV facts table using the
+    reviewed profile, runs the new query on real data and shows a
+    sample of its output, and categorizes any gaps as data (missing
+    attribute), normalization (attribute present but unusable shape),
+    or expressive (the EAV+JSON shape cannot express what the typed
+    table expressed cleanly). Pass criteria include numeric coverage
+    thresholds, compound-query nesting limits, and non-empty output
+    on a fixed number of eval-set questions. Implementation never
+    starts on a failing audit; the failure is fixed at the data
+    layer first, then the audit reruns. The Tier 8 audit caught two
+    such failures before any solver code was written and pushed the
+    fixes back into the profile (the metric `value` augmentation in
+    P3 and the architecture `params_millions` augmentation early in
+    P4). The pattern is the same empirical-checkpoint discipline
+    used at every previous phase boundary; P4 does not skip it just
+    because the phase is "solver rewrites" rather than "data layer
+    changes."
 - **P5.** Profile carried through `QAPipeline` and `SolverContext`, router
   examples generalized, answer-level confidence propagation (section 8).
 - **P6.** End-to-end validation on EEG-based emotion recognition against the

@@ -38,6 +38,17 @@ from .pdf_parser import ParsedPaper
 
 EXTRACTION_MODEL = "claude-haiku-4-5"
 
+# Output token cap per prompt. Raised from 4000 to 8000 after the P3 metric
+# augmentation: adding `value`, `dataset`, and `conditions` to each
+# evaluation_metric row roughly doubled the per-metric character count, and
+# heavily-evaluated papers (cross-database accuracy on many datasets) began
+# truncating mid-JSON at the 4000 cap. 7 of 100 papers wrote 0 facts because
+# both prompts hit the cap and the JSON parse failed. 8000 absorbs the
+# augmentation headroom. If the profile schema is augmented further later
+# (e.g., another numeric attribute on a high-frequency entity type), check
+# the truncation rate again before assuming this is sufficient.
+EXTRACTION_MAX_TOKENS = 8000
+
 # Every row this extractor writes to the facts table carries this source.
 # The parity gate filters by it to isolate profile-extractor output from
 # the rows produced by the P2 migration of the four legacy typed tables.
@@ -213,16 +224,45 @@ def _items_to_facts(entity_type: EntityType, items: list[Any]) -> list[Fact]:
 # --------------------------------------------------------------------------
 
 
+def _canonical_name_part(name: str) -> str:
+    """Strip a parenthetical expansion to collapse acronym/expansion pairs.
+
+    LLMs commonly emit the same entity twice in one extraction under
+    both an acronym-first form ("ViT (Vision Transformer)") and an
+    acronym-alone form ("ViT"). Without this collapse, the merge keys
+    differ ("vit" vs "vitvisiontransformer") and the duplicate survives
+    into the fact store, inflating Tier 8 aggregates.
+
+    Rule: take the part of `name` before the first '(', if non-empty,
+    otherwise fall back to the full name. Handles:
+
+        "ViT (Vision Transformer)" -> "ViT"
+        "VTFF (Visual Transformers...)" -> "VTFF"
+        "NCUFE (Nanchang University FE)" -> "NCUFE"
+        "(only parens)" -> "(only parens)"    (fallback)
+        "ResNet-50" -> "ResNet-50"            (no parens, unchanged)
+
+    Does NOT solve the cross-paper alias case (CCC vs Concordance
+    Correlation Coefficient with no parenthetical form anywhere),
+    which is the P3.5 alias-resolution work. This is a narrow,
+    in-paper fix.
+    """
+    if "(" not in name:
+        return name
+    prefix = name.split("(", 1)[0].strip()
+    return prefix if prefix else name
+
+
 def _fact_key(fact: Fact) -> str:
     """Identity for the cross-run merge: entity_type plus normalized name.
 
     Two facts of the same entity type with names that normalize to the
-    same string are treated as the same instance. Attribute differences
-    do not break identity (the merge picks the longer evidence string
-    and unions attributes from both sides on agreement); attribute
-    diffs surface at the parity gate, not here.
+    same string (after stripping any parenthetical expansion) are
+    treated as the same instance. Attribute differences do not break
+    identity; the merge picks the longer evidence string and unions
+    attributes from both sides on agreement.
     """
-    return f"{fact.entity_type}:{normalize_name(fact.name)}"
+    return f"{fact.entity_type}:{normalize_name(_canonical_name_part(fact.name))}"
 
 
 def _merge_facts(a: list[Fact], b: list[Fact]) -> list[Fact]:
@@ -246,7 +286,10 @@ def _merge_facts(a: list[Fact], b: list[Fact]) -> list[Fact]:
     items_b = [to_dict(f) for f in b]
 
     def key_fn(item: dict[str, Any]) -> str:
-        return f"{item['_entity_type']}:{normalize_name(item['_name'])}"
+        return (
+            f"{item['_entity_type']}:"
+            f"{normalize_name(_canonical_name_part(item['_name']))}"
+        )
 
     merged = merge_with_self_consistency(items_a, items_b, key_fn=key_fn)
 
@@ -282,14 +325,14 @@ def extract_paper_with_profile(
         model=EXTRACTION_MODEL,
         system=system_a,
         user=user_prompt,
-        max_tokens=4000,
+        max_tokens=EXTRACTION_MAX_TOKENS,
         temperature=0.0,
     )
     response_b = client.call(
         model=EXTRACTION_MODEL,
         system=system_b,
         user=user_prompt,
-        max_tokens=4000,
+        max_tokens=EXTRACTION_MAX_TOKENS,
         temperature=0.0,
     )
 

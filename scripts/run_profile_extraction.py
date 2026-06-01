@@ -144,6 +144,29 @@ def main() -> int:
     print(f"  total fresh cost: ${total_cost:.4f}")
     print(f"  total parse errors: {total_parse_errors}")
 
+    # Post-extraction invariant: when running over the full corpus, the
+    # profile_extractor source must cover exactly len(pdf_files) distinct
+    # paper_ids. Mismatch means a paper silently produced zero facts
+    # (parse errors that survived both prompts, an exception in the loop
+    # the per-paper print did not catch, etc.) and the parity gate would
+    # then compare a partial dataset against the full migration without
+    # noticing.
+    distinct_paper_count = conn.execute(
+        "SELECT COUNT(DISTINCT paper_id) FROM facts WHERE source = ?",
+        ("profile_extractor",),
+    ).fetchone()[0]
+    expected = len(pdf_files)
+    if distinct_paper_count != expected:
+        print(
+            f"  INVARIANT FAILED: profile_extractor covers "
+            f"{distinct_paper_count} distinct paper_ids, expected {expected}"
+        )
+    else:
+        print(
+            f"  invariant ok: profile_extractor covers "
+            f"{distinct_paper_count} distinct paper_ids"
+        )
+
     # Final source distribution
     rows = conn.execute(
         "SELECT source, COUNT(*) FROM facts GROUP BY source"

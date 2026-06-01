@@ -1,9 +1,37 @@
-"""Tier 8 — quantitative computation.
+"""Tier 8 - quantitative computation.
 
-SUM, AVG, COUNT, correlation. Examples:
-  - "Sum the parameter counts of all transformer-based models" → SUM WHERE family='transformer'
-  - "Correlation between dataset size and accuracy"             → Pearson on metric values
-  - "Average number of datasets per paper"                      → AVG over GROUP BY
+SUM, AVG, COUNT, correlation, etc. Reads the EAV `facts` table filtered to
+source='profile_extractor', via entity types from the reviewed domain
+profile. The branches that hit the `papers` table directly (citation_count,
+default count) stay unchanged because the migration did not touch papers.
+
+Examples:
+  - "Sum the parameter counts of all transformer-based models"
+        -> SUM(json_extract(attributes, '$.params_millions'))
+           on entity_type='neural_network_architecture' filtered by
+           architecture_type LIKE '%transformer%'
+  - "Correlation between dataset size and accuracy"
+        -> Pearson on per-paper (count of dataset facts, avg of accuracy
+           values from evaluation_metric facts)
+  - "Average number of datasets per paper"
+        -> AVG over COUNT(*) GROUP BY paper_id on entity_type='dataset'
+
+The query dispatch logic (_detect_aggregate / _detect_target /
+_detect_arch_filter / _aggregate / _pearson) is pure question
+classification with no schema knowledge, so it carries over unchanged
+from the legacy solver.
+
+Two invariants applied to every facts-table query:
+
+  SOURCE-INVARIANT: every query filters on source = PROFILE_EXTRACTOR_SOURCE.
+    Migrated rows (source='fer_migration') must not contaminate
+    profile-side aggregates. Search for SOURCE-INVARIANT across the
+    solvers/ tree to confirm consistency once Tier 2/4/5/7 land.
+
+  COERCION-GUARD: every numeric read from the JSON `attributes` blob
+    filters NULL and empty string before CAST AS REAL. SQLite's
+    CAST('' AS REAL) returns 0.0 silently, which would inflate counts
+    and skew averages. The guard makes the cast safe.
 """
 
 from __future__ import annotations
@@ -16,6 +44,22 @@ from typing import Any
 from .base import SolverContext, SolverResult
 
 
+# SOURCE-INVARIANT: every facts-table query in this file uses this source.
+PROFILE_EXTRACTOR_SOURCE = "profile_extractor"
+
+# Entity-type names from the reviewed FER profile. When this solver gets
+# generalized for a second domain (P6 onward), these become inputs from
+# the profile rather than constants.
+ENTITY_TYPE_DATASET = "dataset"
+ENTITY_TYPE_METRIC = "evaluation_metric"
+ENTITY_TYPE_ARCHITECTURE = "neural_network_architecture"
+
+
+# --------------------------------------------------------------------------
+# Question classification (unchanged from legacy; no schema knowledge)
+# --------------------------------------------------------------------------
+
+
 def _detect_aggregate(q: str) -> str:
     q_lower = q.lower()
     if "correlation" in q_lower or "correlate" in q_lower:
@@ -26,8 +70,6 @@ def _detect_aggregate(q: str) -> str:
         return "median"
     if "average" in q_lower or "mean " in q_lower or " avg" in q_lower:
         return "avg"
-    # Check max/min BEFORE count, since "parameter count" contains "count"
-    # but the actual aggregation may be max/min/etc.
     if "maximum" in q_lower or "max " in q_lower or "highest" in q_lower or "largest" in q_lower:
         return "max"
     if "minimum" in q_lower or "min " in q_lower or "lowest" in q_lower or "smallest" in q_lower:
@@ -35,11 +77,10 @@ def _detect_aggregate(q: str) -> str:
     if "how many" in q_lower:
         return "count"
     if "count" in q_lower:
-        # Disambiguate: "X count" as a metric noun phrase is NOT aggregation
         if any(p in q_lower for p in (" count of ", " count is ", "count across")):
             return "count"
         return "count"
-    return "count"  # safe default
+    return "count"
 
 
 def _detect_target(q: str) -> str:
@@ -58,14 +99,19 @@ def _detect_target(q: str) -> str:
 
 
 def _detect_arch_filter(q: str) -> str | None:
-    """If question mentions architecture family, return SQL LIKE pattern."""
+    """If the question mentions an architecture family, return a SQL LIKE pattern.
+
+    The legacy solver filtered on the typed `architectures.family` column.
+    In the profile schema the same dimension is `architecture_type`. The
+    pattern format is unchanged; only the column it targets has moved.
+    """
     q_lower = q.lower()
     if "transformer" in q_lower or "vit" in q_lower:
-        return "%transformer%"  # also matches 'vision transformer'
+        return "%transformer%"
     if "cnn" in q_lower:
         return "%cnn%"
     if "rnn" in q_lower or "lstm" in q_lower:
-        return "%rnn%"  # caller may need a separate match for LSTM
+        return "%rnn%"
     return None
 
 
@@ -76,109 +122,6 @@ def _pearson(xs: list[float], ys: list[float]) -> float | None:
         return statistics.correlation(xs, ys)
     except (statistics.StatisticsError, ValueError):
         return None
-
-
-def solve(question: str, ctx: SolverContext) -> SolverResult:
-    conn = ctx.conn()
-    agg = _detect_aggregate(question)
-    target = _detect_target(question)
-    arch_filter = _detect_arch_filter(question)
-
-    if agg == "correlation":
-        # Currently support: dataset count vs accuracy mean per paper
-        rows = conn.execute("""
-            SELECT p.id,
-                   (SELECT COUNT(*) FROM datasets WHERE paper_id = p.id) AS n_ds,
-                   (SELECT AVG(value) FROM metrics WHERE paper_id = p.id AND metric_name LIKE '%accur%') AS avg_acc
-            FROM papers p
-        """).fetchall()
-        xs = [r[1] for r in rows if r[1] is not None and r[2] is not None]
-        ys = [r[2] for r in rows if r[1] is not None and r[2] is not None]
-        corr = _pearson(xs, ys)
-        text = (
-            f"Pearson correlation between dataset count and mean accuracy: "
-            f"{corr:.3f} (n={len(xs)})" if corr is not None
-            else "Insufficient data for correlation."
-        )
-        conn.close()
-        return SolverResult(
-            text=text,
-            evidence=[{"n": len(xs), "correlation": corr}],
-            confidence=0.85 if corr is not None else 0.4,
-            tier="T8",
-        )
-
-    if target == "params_millions":
-        sql = "SELECT params_millions FROM architectures WHERE params_millions IS NOT NULL"
-        params: tuple = ()
-        if arch_filter:
-            sql += " AND LOWER(family) LIKE ?"
-            params = (arch_filter,)
-        rows = conn.execute(sql, params).fetchall()
-        values = [r[0] for r in rows]
-        if not values:
-            conn.close()
-            return SolverResult(
-                text=f"No architectures matched filter='{arch_filter}'.",
-                confidence=0.4, tier="T8",
-            )
-        result = _aggregate(agg, values)
-        text = f"{agg} of params_millions ({arch_filter or 'all'}, n={len(values)}): {result:.2f}M"
-        conn.close()
-        return SolverResult(
-            text=text, evidence=[{"agg": agg, "n": len(values), "value": result}],
-            confidence=0.9, tier="T8",
-        )
-
-    if target == "metric_value":
-        sql = "SELECT value FROM metrics WHERE value IS NOT NULL"
-        rows = conn.execute(sql).fetchall()
-        values = [r[0] for r in rows]
-        if not values:
-            conn.close()
-            return SolverResult(text="No metric values in DB.", confidence=0.3, tier="T8")
-        result = _aggregate(agg, values)
-        text = f"{agg} of all metric values (n={len(values)}): {result:.4f}"
-        conn.close()
-        return SolverResult(
-            text=text, evidence=[{"agg": agg, "n": len(values), "value": result}],
-            confidence=0.85, tier="T8",
-        )
-
-    if target == "citation_count":
-        sql = "SELECT citation_count FROM papers WHERE citation_count IS NOT NULL"
-        rows = conn.execute(sql).fetchall()
-        values = [r[0] for r in rows]
-        result = _aggregate(agg, values)
-        conn.close()
-        return SolverResult(
-            text=f"{agg} citation count across corpus (n={len(values)}): {result}",
-            evidence=[{"agg": agg, "n": len(values), "value": result}],
-            confidence=0.95, tier="T8",
-        )
-
-    if target == "datasets":
-        # Count datasets per paper, aggregate
-        sql = "SELECT paper_id, COUNT(*) FROM datasets GROUP BY paper_id"
-        rows = conn.execute(sql).fetchall()
-        values = [r[1] for r in rows]
-        result = _aggregate(agg, values) if values else 0
-        conn.close()
-        return SolverResult(
-            text=f"{agg} datasets per paper (n={len(values)}): {result:.1f}",
-            evidence=[{"agg": agg, "n": len(values), "value": result}],
-            confidence=0.9, tier="T8",
-        )
-
-    # Default: count papers
-    sql = "SELECT COUNT(*) FROM papers"
-    n = conn.execute(sql).fetchone()[0]
-    conn.close()
-    return SolverResult(
-        text=f"Total papers in corpus: {n}",
-        evidence=[{"agg": "count", "value": n}],
-        confidence=0.95, tier="T8",
-    )
 
 
 def _aggregate(agg: str, values: list[float]) -> float:
@@ -197,3 +140,226 @@ def _aggregate(agg: str, values: list[float]) -> float:
     if agg == "count":
         return len(values)
     return sum(values) / len(values)
+
+
+# --------------------------------------------------------------------------
+# Solver entry point
+# --------------------------------------------------------------------------
+
+
+def solve(question: str, ctx: SolverContext) -> SolverResult:
+    conn = ctx.conn()
+    agg = _detect_aggregate(question)
+    target = _detect_target(question)
+    arch_filter = _detect_arch_filter(question)
+
+    if agg == "correlation":
+        return _solve_correlation(conn)
+
+    if target == "params_millions":
+        return _solve_arch_params(conn, agg, arch_filter)
+
+    if target == "metric_value":
+        return _solve_metric_values(conn, agg)
+
+    if target == "citation_count":
+        return _solve_citation_count(conn, agg)
+
+    if target == "datasets":
+        return _solve_datasets_per_paper(conn, agg)
+
+    # Default: count papers in the corpus.
+    n = conn.execute("SELECT COUNT(*) FROM papers").fetchone()[0]
+    conn.close()
+    return SolverResult(
+        text=f"Total papers in corpus: {n}",
+        evidence=[{"agg": "count", "value": n}],
+        confidence=0.95, tier="T8",
+    )
+
+
+# --------------------------------------------------------------------------
+# Branch implementations
+# --------------------------------------------------------------------------
+
+
+_CORRELATION_SQL = """
+SELECT p.id,
+       (SELECT COUNT(*) FROM facts
+          WHERE paper_id = p.id
+            AND source = ?
+            AND entity_type = ?) AS n_ds,
+       (SELECT AVG(CAST(json_extract(attributes, '$.value') AS REAL))
+          FROM facts
+          WHERE paper_id = p.id
+            AND source = ?
+            AND entity_type = ?
+            AND LOWER(name) LIKE '%accur%'
+            AND json_extract(attributes, '$.value') IS NOT NULL
+            AND json_extract(attributes, '$.value') != ''
+       ) AS avg_acc
+FROM papers p
+"""
+
+
+def _solve_correlation(conn: sqlite3.Connection) -> SolverResult:
+    """Correlation between dataset count per paper and mean accuracy per paper."""
+    rows = conn.execute(
+        _CORRELATION_SQL,
+        (PROFILE_EXTRACTOR_SOURCE, ENTITY_TYPE_DATASET,
+         PROFILE_EXTRACTOR_SOURCE, ENTITY_TYPE_METRIC),
+    ).fetchall()
+    xs = [r[1] for r in rows if r[1] is not None and r[2] is not None]
+    ys = [r[2] for r in rows if r[1] is not None and r[2] is not None]
+    corr = _pearson(xs, ys)
+    text = (
+        f"Pearson correlation between dataset count and mean accuracy: "
+        f"{corr:.3f} (n={len(xs)})" if corr is not None
+        else "Insufficient data for correlation."
+    )
+    conn.close()
+    return SolverResult(
+        text=text,
+        evidence=[{"n": len(xs), "correlation": corr}],
+        confidence=0.85 if corr is not None else 0.4,
+        tier="T8",
+    )
+
+
+_ARCH_PARAMS_SQL = """
+SELECT CAST(json_extract(attributes, '$.params_millions') AS REAL)
+FROM facts
+WHERE source = ?
+  AND entity_type = ?
+  AND json_extract(attributes, '$.params_millions') IS NOT NULL
+  AND json_extract(attributes, '$.params_millions') != ''
+"""
+
+_ARCH_PARAMS_BY_TYPE_SQL = """
+SELECT CAST(json_extract(attributes, '$.params_millions') AS REAL)
+FROM facts
+WHERE source = ?
+  AND entity_type = ?
+  AND LOWER(json_extract(attributes, '$.architecture_type')) LIKE ?
+  AND json_extract(attributes, '$.params_millions') IS NOT NULL
+  AND json_extract(attributes, '$.params_millions') != ''
+"""
+
+
+def _solve_arch_params(
+    conn: sqlite3.Connection, agg: str, arch_filter: str | None
+) -> SolverResult:
+    """Aggregate parameter counts on neural_network_architecture facts.
+
+    arch_filter, when present, is a SQL LIKE pattern (e.g., '%transformer%')
+    applied to the `architecture_type` attribute. When absent, the
+    aggregate runs across every architecture row with a present
+    params_millions value.
+    """
+    if arch_filter:
+        rows = conn.execute(
+            _ARCH_PARAMS_BY_TYPE_SQL,
+            (PROFILE_EXTRACTOR_SOURCE, ENTITY_TYPE_ARCHITECTURE, arch_filter),
+        ).fetchall()
+    else:
+        rows = conn.execute(
+            _ARCH_PARAMS_SQL,
+            (PROFILE_EXTRACTOR_SOURCE, ENTITY_TYPE_ARCHITECTURE),
+        ).fetchall()
+
+    values = [r[0] for r in rows if r[0] is not None]
+    if not values:
+        conn.close()
+        return SolverResult(
+            text=f"No architectures matched filter='{arch_filter}'.",
+            confidence=0.4, tier="T8",
+        )
+
+    result = _aggregate(agg, values)
+    text = (
+        f"{agg} of params_millions ({arch_filter or 'all'}, "
+        f"n={len(values)}): {result:.2f}M"
+    )
+    conn.close()
+    return SolverResult(
+        text=text,
+        evidence=[{"agg": agg, "n": len(values), "value": result}],
+        confidence=0.9, tier="T8",
+    )
+
+
+_METRIC_VALUES_SQL = """
+SELECT CAST(json_extract(attributes, '$.value') AS REAL)
+FROM facts
+WHERE source = ?
+  AND entity_type = ?
+  AND json_extract(attributes, '$.value') IS NOT NULL
+  AND json_extract(attributes, '$.value') != ''
+"""
+
+
+def _solve_metric_values(
+    conn: sqlite3.Connection, agg: str
+) -> SolverResult:
+    """Aggregate over every numeric metric value in the corpus."""
+    rows = conn.execute(
+        _METRIC_VALUES_SQL,
+        (PROFILE_EXTRACTOR_SOURCE, ENTITY_TYPE_METRIC),
+    ).fetchall()
+    values = [r[0] for r in rows if r[0] is not None]
+    if not values:
+        conn.close()
+        return SolverResult(
+            text="No metric values in DB.", confidence=0.3, tier="T8",
+        )
+    result = _aggregate(agg, values)
+    text = f"{agg} of all metric values (n={len(values)}): {result:.4f}"
+    conn.close()
+    return SolverResult(
+        text=text,
+        evidence=[{"agg": agg, "n": len(values), "value": result}],
+        confidence=0.85, tier="T8",
+    )
+
+
+def _solve_citation_count(
+    conn: sqlite3.Connection, agg: str
+) -> SolverResult:
+    """Aggregate over citation_count on papers. Unaffected by the migration."""
+    rows = conn.execute(
+        "SELECT citation_count FROM papers WHERE citation_count IS NOT NULL"
+    ).fetchall()
+    values = [r[0] for r in rows]
+    result = _aggregate(agg, values)
+    conn.close()
+    return SolverResult(
+        text=f"{agg} citation count across corpus (n={len(values)}): {result}",
+        evidence=[{"agg": agg, "n": len(values), "value": result}],
+        confidence=0.95, tier="T8",
+    )
+
+
+_DATASETS_PER_PAPER_SQL = """
+SELECT paper_id, COUNT(*)
+FROM facts
+WHERE source = ? AND entity_type = ?
+GROUP BY paper_id
+"""
+
+
+def _solve_datasets_per_paper(
+    conn: sqlite3.Connection, agg: str
+) -> SolverResult:
+    """Aggregate over the number of distinct dataset facts per paper."""
+    rows = conn.execute(
+        _DATASETS_PER_PAPER_SQL,
+        (PROFILE_EXTRACTOR_SOURCE, ENTITY_TYPE_DATASET),
+    ).fetchall()
+    values = [r[1] for r in rows]
+    result = _aggregate(agg, values) if values else 0
+    conn.close()
+    return SolverResult(
+        text=f"{agg} datasets per paper (n={len(values)}): {result:.1f}",
+        evidence=[{"agg": agg, "n": len(values), "value": result}],
+        confidence=0.9, tier="T8",
+    )

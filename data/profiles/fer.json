@@ -73,6 +73,11 @@
           "name": "input_modality",
           "dtype": "text",
           "description": "The type of input the architecture processes, such as static images, optical flow, or facial landmarks."
+        },
+        {
+          "name": "params_millions",
+          "dtype": "number",
+          "description": "The number of parameters in the model in millions, as reported in the paper (e.g., 25.6 for ResNet-50, 86 for ViT-B/16). Use the literal number, not a string with units."
         }
       ]
     },
