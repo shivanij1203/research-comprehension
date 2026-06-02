@@ -12,21 +12,29 @@ a confident answer. Examples surface this on sparse attributes
 (latency, GPU-hours, inference time) the FER profile does not
 capture.
 
-Structure of the user-facing text, in four parts:
+Structure of the user-facing text, in three parts:
 
-  1. acknowledgment    one sentence echoing the question topic; same
-                       heuristic the refusal composer uses
-  2. statement         fixed sentence stating that the corpus contains
+  1. statement         fixed sentence stating that the corpus contains
                        limited evidence, with the actual confidence
                        value and the floor printed for transparency
-  3. evidence_summary  itemized list of the actual facts the solver
+  2. evidence_summary  itemized list of the actual facts the solver
                        returned, each annotated with paper_id and
                        per-fact confidence. Zero-fact case is
                        rendered as an explicit "no facts found" line
                        rather than an empty section
-  4. suggestion        per-tier rephrase hint (e.g., Tier 7 hints
+  3. suggestion        per-tier rephrase hint (e.g., Tier 7 hints
                        differ from Tier 8); falls back to a generic
                        hint when the tier is not in the per-tier map
+
+There is deliberately no acknowledgment line echoing the question. In
+the refusal composer the acknowledgment signals which sub-category of
+refusal applies, which is information the user does not otherwise have.
+Here the sub-category is not meaningful: the statement already names
+what happened (limited evidence, fact count, confidence below floor),
+so a fourth "your question asks about X" line is redundant and reads as
+meta. Dropping it also avoids the question-shape topic-extraction
+heuristic, which is tuned for the out-of-scope question shapes and
+produces stilted output on declarative "what is X" questions.
 
 The composer makes no LLM calls. Every piece is templated. Same
 discipline as the refusal composer; same testability properties.
@@ -41,7 +49,6 @@ from dataclasses import dataclass
 from typing import Any
 
 from .domain_profile import DomainProfile
-from .refusal_composer import _extract_topic as _refusal_extract_topic
 
 LIMITED_EVIDENCE = "limited_evidence"
 
@@ -161,29 +168,15 @@ class LimitedEvidenceResult:
     confidence: float  # the solver-reported confidence that fell below
     floor: float       # the floor that was applied at the call site
     n_facts: int       # how many facts the solver returned
-    acknowledgment: str
     statement: str
     evidence_summary: str
     suggestion: str
-    text: str          # the four components assembled into the user-facing string
+    text: str          # the three components assembled into the user-facing string
 
 
 # --------------------------------------------------------------------------
 # Renderers
 # --------------------------------------------------------------------------
-
-
-def _render_acknowledgment(question: str) -> str:
-    """Reuses the refusal composer's topic-extraction heuristic.
-
-    Same patterns and same fallback. If the heuristic does not match,
-    falls back to a generic acknowledgment that does not assume a
-    sub-category (this composer is not sub-category-scoped).
-    """
-    extracted = _refusal_extract_topic(question)
-    if extracted:
-        return extracted
-    return "Your question asks about a corpus query that returned limited evidence."
 
 
 def _render_evidence_summary(facts: list[dict[str, Any]]) -> str:
@@ -268,7 +261,6 @@ def compose_limited_evidence(
             ch for ch in profile.topic.lower() if ch.isalnum()
         )[:16]
 
-    acknowledgment = _render_acknowledgment(question)
     statement = _LIMITED_STATEMENT.format(
         n_facts=len(facts),
         conf=float(confidence),
@@ -278,7 +270,6 @@ def compose_limited_evidence(
     suggestion = _pick_suggestion(tier, corpus_key)
 
     text = "\n\n".join([
-        acknowledgment,
         statement,
         evidence_summary,
         suggestion,
@@ -289,7 +280,6 @@ def compose_limited_evidence(
         confidence=float(confidence),
         floor=float(floor),
         n_facts=len(facts),
-        acknowledgment=acknowledgment,
         statement=statement,
         evidence_summary=evidence_summary,
         suggestion=suggestion,

@@ -82,7 +82,7 @@ def test_limited_evidence_result_carries_primary_limited_evidence():
 # --------------------------------------------------------------------------
 
 
-def test_text_includes_all_four_components():
+def test_text_includes_all_three_components():
     r = compose_limited_evidence(
         question="What is the median latency in the corpus?",
         confidence=0.2,
@@ -91,19 +91,21 @@ def test_text_includes_all_four_components():
         tier="T8",
         profile=_fer_profile(),
     )
-    assert r.acknowledgment, "acknowledgment must be non-empty"
     assert r.statement, "statement must be non-empty"
     assert r.evidence_summary, "evidence_summary must be non-empty"
     assert r.suggestion, "suggestion must be non-empty"
     assert r.text, "assembled text must be non-empty"
+    # The acknowledgment line was removed in Option B; the dataclass no
+    # longer carries it.
+    assert not hasattr(r, "acknowledgment")
 
-    # Assembled text is exactly 4 paragraphs separated by blank lines.
+    # Assembled text is exactly 3 paragraphs separated by blank lines.
     parts = r.text.split("\n\n")
     # Evidence summary itself may contain newlines (list items), so the
-    # part count is 4 only if each component is a single paragraph
+    # part count is 3 only if each component is a single paragraph
     # block. We split on the inter-component blank lines (double-newline)
     # which is how the composer assembles, so this is the contract.
-    assert len(parts) == 4
+    assert len(parts) == 3
 
 
 # --------------------------------------------------------------------------
