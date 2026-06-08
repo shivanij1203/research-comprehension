@@ -404,6 +404,54 @@ A researcher deciding whether to trust a system answer can then calibrate it.
 Confidence-calibrated answers over an induced ontology is itself a clean,
 defensible contribution.
 
+### 8.1 The confidence floor and limited-evidence response (Piece 4)
+
+Piece 4 wired a confidence floor into the pipeline. An in-scope question whose
+best solver confidence falls strictly below 0.4 no longer gets a narrative
+answer synthesized over thin evidence; it gets a structured limited-evidence
+response instead. This is a third response mode alongside the full answer and
+the out-of-scope refusal. Three findings from wiring it are recorded here.
+
+**a. Known limitations: two gold eval questions trip the floor (both Tier 6).**
+The 40-question gold eval set was expected to clear the floor everywhere. Two
+questions do not, and both are Tier 6 issues rather than Piece 4 issues:
+
+- Q28 (gold T6, routed T6): Tier 6's empty-multi-hop fallback returns 0.30, so
+  the floor correctly catches thin retrieval. Before the floor, that 0.30
+  result reached the composer and produced a thin narrative that looked like an
+  answer.
+- Q30 (gold T6, routed T8): the router misclassifies this multi-constraint
+  question as a Tier 8 quantitative question. Tier 8's unrecognized-attribute
+  branch returns 0.30, which replaced the pre-Commit-2 "Total papers in corpus:
+  N" at 0.95, a silently confidently-wrong answer. The floor caught what was
+  previously hidden behind a fabricated count.
+
+Both are tracked in `data/known_limited_evidence_questions.json` with their
+reasons and the audit that will address them. The Tier 6 audit will pull these
+forward: Q28 needs a review of the empty-multi-hop fallback at `tier6.py`, and
+Q30 needs a router-prompt refinement for the multi-constraint pattern. Neither
+was fixed in Piece 4, whose scope was the pipeline wiring, not solver or router
+work.
+
+**b. Empirical verification discipline: the bidirectional invariant.** The
+eval-regression test pins the floor behavior in both directions. It asserts that
+exactly the allowlisted questions trip, no more and no less. A question outside
+the allowlist tripping is a new finding to investigate. An allowlisted question
+no longer tripping means a solver was improved without removing the stale
+allowlist entry, which the test surfaces so the allowlist cannot rot. This is
+stronger than a one-directional "at least N pass" threshold and is the
+recommended pattern for future tier audits.
+
+**c. Test infrastructure: the OpenMP duplicate-runtime segfault.** Running all
+40 eval questions in one process segfaulted on macOS. torch, faiss, and sklearn
+each link a libomp, and loading more than one copy faults under inference load.
+The fault site was `torch.nn.functional.layer_norm` during embedding, not faiss
+search. The fix is an environment guard in `tests/conftest.py`, applied before
+torch imports: `OMP_NUM_THREADS=1`, `KMP_DUPLICATE_LIB_OK=TRUE`,
+`OPENBLAS_NUM_THREADS=1`. This is recorded so the root cause is not
+re-investigated when a future tier audit runs the same many-questions-in-one-
+process pattern.
+
 ## 9. Migration and backward compatibility
 
 FER stays a supported topic, used as the known-good reference domain during

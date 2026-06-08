@@ -1,0 +1,14 @@
+{
+  "Q28": {
+    "tier": "T6",
+    "actual_route": "T6",
+    "reason": "T6 empty-multi-hop fallback returns 0.30; the floor correctly catches thin retrieval. Pre-floor this question's 0.30 confidence went to compose and produced a thin narrative that looked like an answer.",
+    "issue_tracking": "tier6-audit pending"
+  },
+  "Q30": {
+    "tier": "T6",
+    "actual_route": "T8 (router misclassification)",
+    "reason": "Router misclassifies multi-constraint questions as T8 quantitative. Commit 2's unrecognized-attribute branch correctly returns 0.30 on what was previously 'Total papers in corpus: N' at 0.95 (a silent confidently-wrong answer).",
+    "issue_tracking": "router-improvement and tier6-audit pending"
+  }
+}

@@ -17,10 +17,21 @@ from pathlib import Path
 from .cache import APICache
 from .composer import FinalAnswer, compose
 from .domain_profile import DomainProfile, load_profile
+from .limited_evidence_composer import LIMITED_EVIDENCE, compose_limited_evidence
 from .llm_client import LLMClient
 from .refusal_composer import compose_refusal
 from .router import OUT_OF_SCOPE, RouterDecision, route
 from .solvers import SOLVERS, SolverContext, SolverResult
+
+# Confidence floor for in-scope answers. An in-scope question whose
+# best solver confidence falls strictly below this value does not get a
+# narrative answer; it gets a structured limited-evidence response
+# instead (see limited_evidence_composer). The value 0.4 matches the
+# existing fallback-dispatch threshold in _answer_in_scope and the
+# composer's "low" confidence boundary, and sits above the RFC noise
+# floor (0.20 at n=5). Strict less-than: a confidence of exactly 0.4
+# passes through to a normal answer.
+CONFIDENCE_FLOOR = 0.4
 
 
 @dataclass
@@ -34,6 +45,11 @@ class QAResult:
     # compatibility for in-scope callers that never read these fields.
     sub_category: str | None = None
     is_refusal: bool = False
+    # Set when an in-scope question fell strictly below the confidence
+    # floor and was answered with a structured limited-evidence response
+    # rather than a narrative answer. Default preserves backward
+    # compatibility for callers that never read this field.
+    is_limited_evidence: bool = False
 
 
 class QAPipeline:
@@ -45,11 +61,13 @@ class QAPipeline:
         citation_graph_path: Path | str | None = None,
         budget_tier: str = "default",
         profile_path: Path | str | None = None,
+        confidence_floor: float = CONFIDENCE_FLOOR,
     ):
         self.db_path = Path(db_path)
         self.cache = APICache(cache_dir)
         self.client = LLMClient(self.cache)
         self.budget_tier = budget_tier
+        self.confidence_floor = confidence_floor
         self.faiss_index_dir = Path(faiss_index_dir) if faiss_index_dir else None
         self.citation_graph_path = Path(citation_graph_path) if citation_graph_path else None
 
@@ -135,6 +153,17 @@ class QAPipeline:
                     result = fallback_result
                     result.tier = f"{fallback_tier} (fallback from {primary_tier})"
 
+        # 2b. Confidence floor. If the best solver result is still below
+        # the floor, the corpus does not hold enough evidence for a
+        # confident answer. Return a structured limited-evidence response
+        # instead of synthesizing a narrative over thin evidence. Gating
+        # here (before compose) skips the narrative-synthesis LLM call we
+        # would otherwise discard; compose passes result.confidence
+        # through unchanged, so this is the same value the design refers
+        # to as final.confidence. Strict less-than: exactly-floor passes.
+        if result.confidence < self.confidence_floor:
+            return self._answer_limited_evidence(question, router_decision, result)
+
         # 3. Compose final answer with narrative synthesis + citations + confidence
         final = compose(
             result, self.db_path,
@@ -154,6 +183,57 @@ class QAPipeline:
             router=router_decision,
             solver=result,
             total_cost_usd=total_cost,
+        )
+
+    def _answer_limited_evidence(
+        self,
+        question: str,
+        router_decision: RouterDecision,
+        result: SolverResult,
+    ) -> QAResult:
+        """Limited-evidence path for in-scope questions below the floor.
+
+        The question was correctly classified as in-scope and a tier
+        solver ran (so this is not a refusal), but the best confidence
+        the solver produced fell strictly below self.confidence_floor.
+        Rather than synthesize a narrative over evidence the system does
+        not trust, compose a structured limited-evidence response that
+        states what happened, lists the facts that were found, and
+        suggests a rephrase.
+
+        No additional LLM call is made: the limited-evidence composer is
+        template-driven. The original solver result is preserved on the
+        QAResult.solver field so callers can inspect the raw evidence.
+        The wrapped FinalAnswer carries the composed text and the
+        solver's own (sub-floor) confidence for transparency.
+        """
+        profile = self._get_profile()
+        limited = compose_limited_evidence(
+            question=question,
+            confidence=result.confidence,
+            floor=self.confidence_floor,
+            facts=result.evidence,
+            tier=result.tier or router_decision.primary,
+            profile=profile,
+        )
+
+        final = FinalAnswer(
+            text=limited.text,
+            paper_ids=list(result.paper_ids),
+            citations=[],
+            tier=LIMITED_EVIDENCE,
+            confidence=result.confidence,
+            cost_usd=0.0,
+        )
+
+        total_cost = router_decision.cost_usd + result.cost_usd
+        return QAResult(
+            question=question,
+            final=final,
+            router=router_decision,
+            solver=result,
+            total_cost_usd=total_cost,
+            is_limited_evidence=True,
         )
 
     def _answer_out_of_scope(
