@@ -285,14 +285,27 @@ def test_citation_count_branch_reads_from_papers_unchanged():
 
 
 # --------------------------------------------------------------------------
-# Default papers count
+# Unrecognized quantitative target
 # --------------------------------------------------------------------------
 
 
-def test_default_branch_counts_papers():
+def test_unrecognized_target_returns_low_confidence():
+    """A question with no recognized quantitative attribute (here, a
+    latency aggregate, which the FER profile does not capture) must NOT
+    fall through to a corpus paper count. The legacy default branch
+    answered "Total papers in corpus: N" at 0.95, which is a wrong answer
+    to "median latency", not a low-confidence one. The fix returns a
+    low-confidence unrecognized-attribute signal with no stand-in count,
+    which the pipeline confidence floor converts to a limited-evidence
+    response. Paper-count questions route to Tier 2 in the pipeline, so
+    nothing in distribution depends on the removed branch.
+    """
     db = _fresh_db_with_facts()
-    r = solve("How many papers in the corpus?", _ctx(db))
-    assert "3" in r.text or r.evidence[0]["value"] == 3
+    r = solve("What is the median latency in milliseconds?", _ctx(db))
+    assert r.confidence == 0.3
+    assert r.evidence == []
+    assert "Total papers" not in r.text
+    assert "3" not in r.text
 
 
 # --------------------------------------------------------------------------

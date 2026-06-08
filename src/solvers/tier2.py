@@ -93,6 +93,20 @@ def _execute(conn: sqlite3.Connection, sql: str) -> list[tuple]:
     return conn.execute(sql).fetchall()
 
 
+def _is_empty_scalar(value: Any) -> bool:
+    """True for a numeric zero (COUNT=0, SUM=0) or NULL (median or
+    min/max/avg over an empty set returns NULL). Booleans excluded so a
+    legitimate 0/1 flag column is not misread; non-numeric strings are
+    not empty."""
+    if value is None:
+        return True
+    return (
+        isinstance(value, (int, float))
+        and not isinstance(value, bool)
+        and value == 0
+    )
+
+
 def _format_rows(rows: list[tuple], limit: int = 30) -> str:
     if not rows:
         return "(no rows)"
@@ -177,6 +191,19 @@ def solve(question: str, ctx: SolverContext) -> SolverResult:
     n = len(rows)
     text = f"Found {n} result{'s' if n != 1 else ''}.\n{_format_rows(rows)}"
 
+    # Confidence downgrade for no-evidence results. A clean SELECT that
+    # returns zero rows, or a single scalar that is zero or NULL (COUNT=0,
+    # SUM=0, or an aggregate over an empty set), carries no evidence even
+    # though the query executed successfully. Reporting 0.9 here is what
+    # let "how many papers report GPU-hours?" clear the confidence floor
+    # with an empty answer. Downgrade to 0.3 so the pipeline routes it to
+    # a limited-evidence response.
+    confidence = 0.9
+    if n == 0:
+        confidence = 0.3
+    elif n == 1 and len(rows[0]) == 1 and _is_empty_scalar(rows[0][0]):
+        confidence = 0.3
+
     # Pull paper_ids if present in results
     paper_ids: list[str] = []
     if rows and len(rows[0]) >= 1 and isinstance(rows[0][0], str) and rows[0][0].startswith("P"):
@@ -187,7 +214,7 @@ def solve(question: str, ctx: SolverContext) -> SolverResult:
         text=text,
         paper_ids=paper_ids,
         evidence=[{"row": r} for r in rows[:50]],
-        confidence=0.9,
+        confidence=confidence,
         cost_usd=cost,
         cached=cached,
         tier="T2",

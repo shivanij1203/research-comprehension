@@ -183,13 +183,22 @@ def solve(question: str, ctx: SolverContext) -> SolverResult:
     if target == "datasets":
         return _solve_datasets_per_paper(conn, agg)
 
-    # Default: count papers in the corpus.
-    n = conn.execute("SELECT COUNT(*) FROM papers").fetchone()[0]
+    # No recognized quantitative target. The question did not name a
+    # parameter count, metric value, citation count, dataset count, or a
+    # correlation, so Tier 8 has nothing to aggregate. Return low
+    # confidence and NO stand-in count: emitting "Total papers in corpus"
+    # here is a wrong answer to questions like "median latency", not a
+    # low-confidence one. The pipeline confidence floor converts this into
+    # a structured limited-evidence response (see qa.py CONFIDENCE_FLOOR).
     conn.close()
     return SolverResult(
-        text=f"Total papers in corpus: {n}",
-        evidence=[{"agg": "count", "value": n}],
-        confidence=0.95, tier="T8",
+        text=(
+            "No recognized quantitative attribute in the question. Tier 8 "
+            "can aggregate parameter counts, metric values, citation "
+            "counts, or dataset counts."
+        ),
+        evidence=[],
+        confidence=0.3, tier="T8",
     )
 
 
