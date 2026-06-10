@@ -1,0 +1,35 @@
+{
+  "_about": "Accepted, documented divergence between the two data stores. Tier 2 reads the legacy typed tables (datasets, metrics, architectures); Tier 8 reads the EAV facts store under source='profile_extractor'. Tier 2 stays on legacy as a deliberate architectural choice (see docs/audits/tier2-pre-audit-divergence-investigation.md). Each entry records where the two stores disagree on a Tier 2 eval question, which store is more correct against the papers, and the specific extraction-layer gap that must be closed before migration. Q06 (paper count) is omitted: the papers table is shared and does not diverge.",
+  "Q07": {
+    "question": "What are the 5 most commonly-used datasets across the corpus?",
+    "legacy_answer": "CK+ (25), MMI (18), JAFFE (14), RAF-DB (13), AffectNet (13)",
+    "eav_answer": "CK+ (31), MMI (21), JAFFE (18), AffectNet (17), RAF-DB (13)",
+    "direction": "legacy more correct",
+    "reason": "Same five datasets in both top fives, but EAV counts are uniformly higher because EAV stores dataset mentions as dataset facts alongside actual uses, inflating per-dataset paper counts. Legacy distinguishes the two via its role column. Gold matches legacy.",
+    "prerequisite_to_resolve": "EAV dataset entity needs a role attribute (use vs mention)"
+  },
+  "Q08": {
+    "question": "What is the most commonly reported evaluation metric in the corpus?",
+    "legacy_answer": "accuracy (418); then F1 (48), recognition_rate (32)",
+    "eav_answer": "accuracy (483); then recognition accuracy (51), Fairness (Equal Opportunity) (42)",
+    "direction": "mixed",
+    "reason": "The headline answer agrees (accuracy is most common). The tail diverges: EAV surfaces a real additional signal (fairness metrics) that legacy missed, arguing for EAV recall, but both stores carry naming-normalization noise (casing and paraphrase variants such as F1 vs F1-score). Neither store is cleanly better.",
+    "prerequisite_to_resolve": "metric name canonicalization across casing and paraphrase variants"
+  },
+  "Q09": {
+    "question": "How many papers in the corpus use the FER2013 benchmark?",
+    "legacy_answer": "12 papers",
+    "eav_answer": "18 papers",
+    "direction": "legacy more correct",
+    "reason": "EAV returns 6 papers legacy does not; legacy returns none EAV does not. Reading the evidence_text for the 6 extra facts, at least four mention or reference FER2013 rather than use it (for example P062013fcd1 'mentioned as one of three most popular ITW FER datasets', P36fd9fd9e8 'referenced as a standard dataset'). For a use question, legacy (12, matching gold) is more correct than EAV (18).",
+    "prerequisite_to_resolve": "EAV dataset entity needs a role attribute (use vs mention)"
+  },
+  "Q10": {
+    "question": "What is the distribution of architecture families across the corpus?",
+    "legacy_answer": "CNN (53), handcrafted (27), hybrid (24), convolutional neural network (7), RNN (6)",
+    "eav_answer": "CNN (106), CNN with attention mechanism (7), Transformer (5), GAN (5), RNN (4)",
+    "direction": "neither store clean; legacy aligns with gold taxonomy",
+    "reason": "The two stores use different architecture taxonomies and both fragment it. Legacy splits CNN from convolutional neural network (and further case-splits the latter because GROUP BY family is case-sensitive). EAV's architecture_type field is more granular and free-form, fragmenting CNN across many one-off variants (CNN with attention mechanism, CNN with Inception modules, and so on). Legacy's coarser top-level families happen to align with gold because gold was written from legacy. Counting basis: legacy figures are per-paper counts (COUNT(DISTINCT paper_id) GROUP BY family), matching the SQL Tier 2 actually generates and the gold; the pre-audit investigation originally recorded raw row counts (CNN 95) and this entry was corrected during the Tier 2 audit. The EAV figures remain the pre-audit's raw fact counts.",
+    "prerequisite_to_resolve": "EAV architecture_type canonicalization via cross-paper alias resolution"
+  }
+}

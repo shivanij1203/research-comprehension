@@ -1,19 +1,28 @@
 # Solver audit template
 
-> **Template version: 4.** Refines Bucket B in Section 6c into two
-> sub-cases that the Tier 8 iteration 3 audit surfaced as practically
-> distinct: B.1 (stale gold, fix is to record a correction) and B.2
-> (extraction-layer fix, gold was right, fix is at the extraction
-> layer). The original Bucket B description bundled them together,
-> but the recommended action differs and the audit doc that uses the
-> wrong label loses information. The retrospective bucketing of
-> Tier 8 Q36's recovery is the canonical case: gold was right at
-> 137.6M, iter-2 system was wrong at 275.2M because of a merge-key
-> bug, the fix was at the extraction layer (dedup), iter-3 recovered
-> cleanly. That is B.2, not Bucket A. The distinction lets the audit
-> doc record what actually closed the case.
+> **Template version: 5.** Adds Section 7 (LLM-generated SQL quality), the
+> first template section for a solver whose SQL is model-generated rather
+> than authored. Tier 2 is the trigger: its fallback path generates SQL via
+> a model call, so the v4 assumption in Section 1 ("paste the exact SQL the
+> solver runs") does not hold for the generated branch. v5 also clarifies
+> that Section 2's facts-table equivalent is written for divergence
+> measurement and migration-readiness, not necessarily as the implementation
+> target: a tier may, on evidence, deliberately stay on the legacy store, in
+> which case Section 2's output is recorded as cross-store divergence rather
+> than as the query to ship. See
+> `docs/audits/tier2-pre-audit-divergence-investigation.md` for the worked
+> divergence measurement and `data/cross_store_divergence.json` for the
+> tracked artifact.
 >
 > Prior versions:
+>
+> - v4 (after Tier 8 iteration 3): refines Bucket B in Section 6c into B.1
+>   (stale gold, record a correction) and B.2 (extraction-layer fix, gold
+>   was right). The original Bucket B bundled them together, but the
+>   recommended action differs. Tier 8 Q36's recovery is the canonical B.2
+>   case: gold right at 137.6M, iter-2 wrong at 275.2M from a merge-key bug,
+>   fixed at the extraction layer (dedup), iter-3 recovered cleanly. See
+>   `docs/audits/tier8-audit-iter3.md`.
 >
 > - v3 (Piece 1 of the discipline updates): adds Section 6
 >   (post-implementation eval verification with a staleness-
@@ -80,6 +89,12 @@ Each branch of the solver gets its own labelled block. Branches that hit
 tables unaffected by the EAV migration (typically `papers`, `refs`,
 `sections`) are noted as out of scope and not rewritten.
 
+**Note for generated-SQL solvers.** When a branch generates SQL through a
+model call rather than running authored SQL, there is no single query to paste.
+Paste the system prompt and the construction logic instead, and state that the
+exact SQL is non-deterministic and is evaluated in Section 7 rather than pinned
+here. The hand-tuned shortcut queries are still pasted verbatim.
+
 ### 2. Equivalent facts-table queries, with real output
 
 For each in-scope branch:
@@ -94,6 +109,14 @@ For each in-scope branch:
 
 The point of running the query is to confirm that the data supports the
 query, not just that the query is writable.
+
+**Note when the tier is staying on the legacy store by decision.** If a prior
+investigation has established that the tier will deliberately stay on the
+legacy tables, Section 2 is run as a divergence measurement rather than as the
+implementation target. Its output is recorded in `data/cross_store_divergence.json`
+(which store is more correct per question, and the extraction-layer gap that
+drives each disagreement), not adopted as the query to ship. The Tier 2
+pre-audit investigation is the worked example.
 
 ### 3. Sign-off criteria check
 
@@ -369,6 +392,72 @@ Operational rules:
 The loader is not implemented at the time this section is written.
 It lands when the first stale-gold correction needs to ship, with a
 test that asserts the hard-fail behavior on a missing audit_doc.
+
+### 7. LLM-generated SQL quality
+
+Required for any tier whose solver generates SQL through a model call rather
+than running authored SQL. Tier 2's fallback path is the first such case: a
+model translates the question into SQL against the schema described in the
+solver's system prompt. Section 1 cannot pin "the SQL the solver runs" for this
+branch because it is generated per question and is non-deterministic, so its
+quality is evaluated here instead. Four sub-checks, each with an explicit
+threshold, same pass/fail discipline as Section 3.
+
+#### 7a. Prompt-schema fidelity
+
+Read the solver's system prompt against the live schema it actually queries.
+Every table and column named in the prompt must exist and must be one the
+solver queries; there must be no phantom columns and no tables the solver does
+not use. For a tier staying on the legacy store, this checks the prompt against
+the legacy typed-table columns; for a migrated tier, against the facts EAV
+shape. Threshold: full correspondence, pass or fail.
+
+#### 7b. Generated-SQL correctness versus intent
+
+For a fixed probe set of questions, sample the generated SQL and check that it
+targets the right table, the right filter, and the right aggregate for the
+question's intent, and that it executes without error. Because generation is
+probabilistic, the threshold is a hit rate over the probe set, not a single
+pass: at least N-1 of N probe questions produce SQL that is correct against
+intent. This is the generated-SQL analogue of the v4 compound-expressiveness
+criterion: the question shifts from "can a human author this" to "can the model
+reliably generate it".
+
+#### 7c. Generation determinism
+
+For each probe question, run the generation N=5 times at temperature 0.0 and
+collect the 5 SQL strings and the 5 result sets.
+
+Gate: all 5 result sets must be identical, per question. Result stability is
+the user-visible correctness property, and that is what the gate pins. Pass or
+fail.
+
+Diagnostic (does not affect the gate): if the 5 SQL strings are not identical
+even though the results match, record the variance under a "SQL variance
+observed" note for that question. State which question produced variance, how
+many distinct SQL strings emerged, and a brief description (whitespace, alias
+differences, column order, and so on). Differing SQL for the same question can
+signal semantic instability that might surface on a slightly different
+question, or it might be harmless cosmetic variance. Logging preserves that
+diagnostic signal without failing the gate on cosmetic differences.
+
+This mirrors the Piece 4 bidirectional pattern: the gate pins one direction
+strictly (results identical across runs), and the diagnostic captures
+information in the other direction (SQL varies while results do not) without
+polluting the gate.
+
+#### 7d. SQL safety under generation
+
+Across the entire probe set and every run, 100% of generated SQL must pass the
+solver's safety filter (no INSERT, UPDATE, DELETE, DROP, ALTER, CREATE, ATTACH,
+or PRAGMA, and no multi-statement). This is a safety gate with zero tolerance,
+evaluated separately from 7c so that result stability and safety stay distinct
+concerns.
+
+A worked instance of a 7b and 7d style probe is the pre-audit investigation's
+Part 4 (`docs/audits/tier2-pre-audit-divergence-investigation.md`): three
+questions, all of which generated valid, safe, correctly filtered SQL. That was
+a three-sample probe; the formal audit runs the full N.
 
 ## Re-audit after a fix
 
