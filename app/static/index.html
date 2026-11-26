@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research Comprehension System</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f5d8a'/%3E%3Ccircle cx='11' cy='12' r='3' fill='%23fbfaf7'/%3E%3Ccircle cx='22' cy='10' r='2' fill='%23fbfaf7'/%3E%3Ccircle cx='18' cy='22' r='4' fill='%23fbfaf7'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1>Research Comprehension System</h1>
+      <p class="lead">This tool reads a pile of documents for you, whether that's reports, company policies, or research papers. Ask it a question and you get an answer, plus the list of documents the answer is based on, so you can check it yourself.</p>
+      <p class="byline">This demo is loaded with <span id="n-papers">100</span> research papers on how computers read facial expressions. Built by Shivani Jagannatham.</p>
+      <div class="cta">
+        <a class="btn primary" href="#try">Try it</a>
+        <a class="btn" href="/upload">Use your own documents</a>
+      </div>
+    </div>
+    <figure class="hero-map">
+      <div class="map" id="hero-map"></div>
+      <figcaption>Each dot is one paper. Bigger dots are cited more often, and lines join papers that cite each other. Drag to turn it, click a dot to read it.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<section id="how" class="band">
+  <div class="wrap">
+    <span class="eyebrow">How it works</span>
+    <div class="track" aria-hidden="true"><i id="track-fill"></i></div>
+    <ol class="steps" id="steps">
+      <li data-step="0"><span>1</span><b>Read every paper once</b><p>Key facts from each paper are saved ahead of time.</p>
+        <div class="viz viz-read">
+          <div class="doc"><i class="t"></i><i></i><i></i><i class="s"></i><i></i><em class="scan"></em></div>
+          <div class="facts"><u>datasets</u><u>method</u><u>accuracy</u><u>cites</u></div>
+        </div></li>
+      <li data-step="1"><span>2</span><b>Work out the question</b><p>Is it a count, a fact about one paper, or about who cites whom?</p>
+        <div class="viz viz-ask"><q id="how-q"></q><div class="type">Type: <b id="how-type"></b></div></div></li>
+      <li data-step="2"><span>3</span><b>Look it up the right way</b><p>Count the saved facts, read the matching passages, or follow the citations.</p>
+        <div class="viz viz-look">
+          <div class="route" data-route="count">Count saved facts</div>
+          <div class="route" data-route="read">Read matching passages</div>
+          <div class="route" data-route="cite">Follow citations</div>
+        </div></li>
+      <li data-step="3"><span>4</span><b>Answer with sources</b><p>It names its papers, and says so when the evidence is thin.</p>
+        <div class="viz viz-answer"><div id="how-answer"></div><div class="srcs" id="how-srcs"></div></div></li>
+    </ol>
+  </div>
+</section>
+
+<section id="try" class="band alt">
+  <div class="wrap">
+    <span class="eyebrow">See it work</span>
+    <h2>Ask a question and watch which papers it uses.</h2>
+    <div class="try-grid">
+      <div class="map-panel">
+        <div class="map" id="try-map"></div>
+        <p class="map-caption" id="map-caption"></p>
+      </div>
+      <div class="try-side">
+        <form class="ask" id="ask-form" autocomplete="off">
+          <label for="q" class="sr">Your question</label>
+          <textarea id="q" name="q" rows="1" maxlength="500" required placeholder="Ask about these papers"></textarea>
+          <button type="submit" id="ask-btn">Ask</button>
+        </form>
+        <div class="chips" id="chips" aria-label="Suggested questions"></div>
+        <div id="result" class="result" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap foot">
+  Runs on this computer. Questions asked before are saved and free; a brand-new one costs under a cent in AI fees.
+</footer>
+
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+  <div class="drawer-card">
+    <button class="close" id="drawer-close" aria-label="Close">×</button>
+    <div id="drawer-body"></div>
+  </div>
+</div>
+
+<script type="module" src="/static/app.js"></script>
+<script type="module" src="/static/how.js"></script>
+</body>
+</html>

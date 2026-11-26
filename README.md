@@ -43,10 +43,22 @@ python scripts/add_paper.py <DOI-or-paper-id> <path-to-pdf>
 
 The script validates the PDF first-page text against the expected title before accepting it.
 
+## Web UI
+
+A local web app over the same pipeline: ask a question, see which of the 8 question types it was routed to and why, the answer, the source papers (click one for its abstract), a confidence meter, and the work behind it (the SQL it ran, the raw result, the evidence rows).
+
+```bash
+venv/bin/python -m app.server          # then open http://127.0.0.1:8000
+PORT=8010 venv/bin/python -m app.server   # any other port
+```
+
+It binds to 127.0.0.1 only, because every new question spends the API key in `.env`. Questions asked before come from the cache and cost nothing; the "Spent" figure on each answer counts only new API calls.
+
 ## Project layout
 
 ```
 src/         core modules: cache, parser, extractor, solvers, judge, qa
+app/         local web UI (FastAPI server + static page)
 scripts/     pipeline runners
 data/        corpus, manifest, indexes, eval results, cost report
 tests/       unit tests
