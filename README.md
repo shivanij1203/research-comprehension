@@ -45,7 +45,9 @@ The script validates the PDF first-page text against the expected title before a
 
 ## Web UI
 
-A local web app over the same pipeline: ask a question, see which of the 8 question types it was routed to and why, the answer, the source papers (click one for its abstract), a confidence meter, and the work behind it (the SQL it ran, the raw result, the evidence rows).
+A local web app that works like a chat. The home page asks one question, "What do you want to understand?", and offers two ways in: add your own documents, or try the example collection of 100 papers. Answers cite their sources as numbered chips; opening one shows the passage (or the paper's abstract) in place. Follow-up questions ("what about the second one?") are rewritten into full questions from the last two turns before searching. The details behind each answer (question type, match strength, cost, closest passages) sit under "How this answer was made".
+
+Other pages: `/tour` walks through how the paper pipeline works, and `/results` compares the accuracy numbers the example papers report.
 
 ```bash
 venv/bin/python -m app.server          # then open http://127.0.0.1:8000
@@ -54,11 +56,35 @@ PORT=8010 venv/bin/python -m app.server   # any other port
 
 It binds to 127.0.0.1 only, because every new question spends the API key in `.env`. Questions asked before come from the cache and cost nothing; the "Spent" figure on each answer counts only new API calls.
 
+## Upload your own documents
+
+The chat takes up to 100 PDFs or text files (drop them anywhere on the page) and answers from them, citing the document and page. Keyword search (BM25) picks about 30 candidate passages per question, the local embedding model ranks them, and the answer is written from the best eight. Questions that need advice, opinions or predictions are declined, and when the best passage is a weak match it says the documents don't cover it.
+
+### How well it finds the right source
+
+`data/docqa_eval_set.json` has 39 questions over all 100 PDFs: 29 that one specific paper answers, and 10 the papers can't answer. `scripts/eval_docqa.py` scores retrieval and the decline decision without any API calls:
+
+| Measure | Result |
+|---|---|
+| Right paper among the top 8 passages | 28 / 29 (96.6%) |
+| Right paper as the top passage | 18 / 29 (62.1%) |
+| Answerable questions it attempts | 29 / 29 |
+| Unanswerable questions declined at the match floor | 8 / 10 |
+| Reading 100 PDFs (8,448 passages) | 44 s on a 2020 laptop CPU |
+
+The two unanswerable questions that pass the floor are near the topic (lidar pedestrian detection, machine translation); the writing step is told to reply NOT_FOUND when the passages don't answer. `--answers` also writes the answers and has a judge model check that each cited passage supports its claim (needs API credit).
+
+## Deploying
+
+`deploy/build_space.sh` assembles a Hugging Face Docker Space in `build/space` without the source PDFs or `.env`. Set the API key as a Space secret. The container runs in public mode: a $2 daily cap on new model calls (saved answers keep working), 30 questions per visitor per hour, and generic error messages. `/api/stats` shows today's questions, spend, latency, refusal rate and helpful ratings; question text is never stored.
+
 ## Project layout
 
 ```
 src/         core modules: cache, parser, extractor, solvers, judge, qa
-app/         local web UI (FastAPI server + static page)
+app/         web UI (FastAPI server, limits, stats, static pages)
+docqa/       upload-your-own-documents: reading, search, answers, eval scoring
+deploy/      Hugging Face Space bundle: Dockerfile, pinned requirements
 scripts/     pipeline runners
 data/        corpus, manifest, indexes, eval results, cost report
 tests/       unit tests

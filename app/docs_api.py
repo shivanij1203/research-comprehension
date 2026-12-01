@@ -11,7 +11,9 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import os
 import threading
+import time
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
@@ -20,7 +22,9 @@ import numpy as np
 from fastapi import APIRouter, File, HTTPException, Request, Response, UploadFile
 
 from app.common import AskRequest, friendly_error, log_offset, spent_since
+from app.usage import Usage
 from docqa.answer import MATCH_FLOOR, answer_question
+from docqa.followup import standalone_question
 from docqa.session import Session, SessionStore, StoreFull
 
 log = logging.getLogger("research-ui.docs")
@@ -33,6 +37,11 @@ MULTIPART_OVERHEAD = 64 * 1024  # form boundaries and headers on top of the file
 
 def default_embed(texts: list[str]) -> np.ndarray:
     """The project's local embedding model, imported on first use so startup stays fast."""
+    # PyTorch and FAISS each ship an OpenMP runtime; on macOS two runtimes with
+    # many threads can segfault. One thread each avoids it (the paper pipeline does the same).
+    for name in ("OMP_NUM_THREADS", "MKL_NUM_THREADS"):
+        os.environ.setdefault(name, "1")
+    os.environ.setdefault("TOKENIZERS_PARALLELISM", "false")
     from src.embeddings import embed_texts
 
     return embed_texts(texts)
@@ -49,7 +58,8 @@ def default_llm() -> Any:
 
 
 def build_docs_router(store: SessionStore, llm_factory: Callable[[], Any], lock: threading.Lock,
-                      cost_log: Path, match_floor: float = MATCH_FLOOR, public: bool = False) -> APIRouter:
+                      cost_log: Path, usage: Usage, match_floor: float = MATCH_FLOOR,
+                      public: bool = False) -> APIRouter:
     router = APIRouter(prefix="/api/docs")
     state: dict[str, Any] = {"llm": None}
     uploads = asyncio.Semaphore(UPLOADS_IN_FLIGHT)
@@ -98,20 +108,26 @@ def build_docs_router(store: SessionStore, llm_factory: Callable[[], Any], lock:
         return session_or_404(sid).status()
 
     @router.post("/{sid}/ask")
-    def ask(sid: str, req: AskRequest) -> dict[str, Any]:
+    def ask(sid: str, req: AskRequest, request: Request) -> dict[str, Any]:
         session = session_or_404(sid)
         if session.status()["read"] == 0:
             raise HTTPException(status_code=409, detail="Upload at least one readable file first.")
+        usage.admit(request)
+        started = time.perf_counter()
         try:
             with lock:  # shared with the paper demo: one model call at a time keeps spend tracking exact
                 offset = log_offset(cost_log)
-                body = answer_question(req.question, session.index, llm(), floor=match_floor)
+                question, _ = standalone_question(req.question, req.turns(), llm())
+                body = answer_question(question, session.index, llm(), floor=match_floor)
                 spent = spent_since(cost_log, offset)
         except Exception as exc:  # shown to the person as a readable message, logged in full here
             log.exception("document question failed: %r", req.question)
             code, message = friendly_error(exc, public=public)
             raise HTTPException(status_code=code, detail=message)
         body["spent_usd"] = round(spent, 5)
+        body["question"], body["read_as"] = req.question, question if question != req.question else None
+        body["event_id"] = usage.log.record(route="docs", kind=body["kind"], seconds=time.perf_counter() - started,
+                                            spent_usd=spent, stages=body.get("timings"))
         return body
 
     @router.delete("/{sid}", status_code=204)

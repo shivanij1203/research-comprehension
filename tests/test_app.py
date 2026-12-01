@@ -143,9 +143,16 @@ def test_paper_lookup_and_missing_paper():
     assert c.get("/api/paper/not-a-paper").status_code == 404
 
 
-def test_index_serves_the_app():
-    r = client(FakePipeline()).get("/")
-    assert r.status_code == 200 and "Research Comprehension System" in r.text
+def test_home_is_the_chat_and_the_tour_moved():
+    c = client(FakePipeline())
+    home = c.get("/")
+    assert home.status_code == 200 and "What do you want to understand?" in home.text
+    assert "Research Comprehension System" in c.get("/tour").text
+
+
+def test_old_upload_link_lands_on_the_chat():
+    r = client(FakePipeline()).get("/upload", follow_redirects=False)
+    assert r.status_code == 308 and r.headers["location"] == "/"
 
 
 def test_spent_counts_only_new_uncached_calls(tmp_path):
@@ -199,3 +206,18 @@ def test_generic_title_starts_do_not_match_early():
     cites = [{"title": "Facial expression recognition from near-infrared videos"}, {"title": "Learning active facial patches"}]
     text = "Going Deeper in Facial Expression Recognition Using Deep Nets. Then Learning Active Facial Patches. Then Facial expression recognition from near-infrared videos."
     assert order_by_mention(cites, text)[0]["title"] == "Learning active facial patches"
+
+
+def test_leaderboard_route_uses_the_real_extracted_results():
+    body = client(FakePipeline()).get("/api/leaderboard").json()
+    names = [d["name"] for d in body["datasets"]]
+    assert "CK+" in names and "FER2013" in names
+    assert body["stats"]["cells"] > 0 and body["rows"][0]["cells"]
+    story = body["story"]
+    assert story["settings"]["lab"]["median"] > story["settings"]["real-world"]["median"]
+    assert all(b["about"] for b in story["benchmarks"])
+
+
+def test_results_page_is_served():
+    r = client(FakePipeline()).get("/results")
+    assert r.status_code == 200 and "100 papers report" in r.text

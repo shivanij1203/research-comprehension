@@ -6,7 +6,7 @@ from pathlib import Path
 
 from fastapi.testclient import TestClient
 from test_app import FakePipeline
-from test_docqa import ANSWERABLE, FakeLLM, fake_embed
+from test_docqa import ANSWERABLE, FakeLLM, _Resp, fake_embed
 
 from app.server import create_app
 from docqa.session import SessionStore
@@ -91,9 +91,38 @@ def test_model_failure_becomes_a_readable_error():
     assert r.status_code == 402
 
 
-def test_upload_page_is_served():
-    r = client().get("/upload")
-    assert r.status_code == 200 and "your own documents" in r.text.lower()
+def test_follow_up_is_rewritten_using_earlier_turns():
+    class Rewriter(FakeLLM):
+        def call(self, model, system, user, max_tokens=1024, temperature=0.0):
+            if "Rewrite the new question" in system:
+                self.calls.append("rewrite")
+                assert "Refunds are paid" in user and "how long" in user.lower()
+                return _Resp("How long do refunds take to be paid?")
+            return super().call(model, system, user, max_tokens, temperature)
+
+    llm = Rewriter(ANSWERABLE)
+    c = client(llm=llm)
+    sid, _ = upload(c)
+    history = [{"question": "When are refunds paid?", "answer": "Refunds are paid within five business days."}]
+    body = c.post(f"/api/docs/{sid}/ask", json={"question": "How long does it take?", "history": history}).json()
+    assert body["question"] == "How long does it take?"
+    assert body["read_as"] == "How long do refunds take to be paid?"
+    assert llm.calls[0] == "rewrite"
+
+
+def test_first_question_skips_the_rewrite():
+    llm = FakeLLM(ANSWERABLE)
+    c = client(llm=llm)
+    sid, _ = upload(c)
+    body = c.post(f"/api/docs/{sid}/ask", json={"question": "When are refunds paid?"}).json()
+    assert body["read_as"] is None and len(llm.calls) == 2  # classify, then write
+
+
+def test_history_is_capped():
+    c = client()
+    sid, _ = upload(c)
+    turns = [{"question": "q", "answer": "a"}] * 7
+    assert c.post(f"/api/docs/{sid}/ask", json={"question": "When are refunds paid?", "history": turns}).status_code == 422
 
 
 def test_public_mode_hides_account_details():
@@ -122,3 +151,60 @@ def test_full_server_says_busy():
     upload(c)
     r = c.post("/api/docs")
     assert r.status_code == 503 and "try again" in r.json()["detail"].lower()
+
+
+# ---------- limits, stats and feedback ----------
+
+def limited_client(**kw):
+    store = SessionStore(fake_embed, runner=lambda fn, *a: fn(*a))
+    return TestClient(create_app(pipeline_factory=FakePipeline, cost_log=NO_LOG, docs_store=store,
+                                 docs_llm_factory=lambda: FakeLLM(ANSWERABLE), docs_match_floor=0.3, **kw))
+
+
+def test_visitors_are_limited_per_hour_across_both_question_routes():
+    c = limited_client(questions_per_hour=2)
+    sid, _ = upload(c)
+    assert c.post(f"/api/docs/{sid}/ask", json={"question": "When are refunds paid?"}).status_code == 200
+    assert c.post("/api/ask", json={"question": "How many papers?"}).status_code == 200
+    r = c.post("/api/ask", json={"question": "How many papers again?"})
+    assert r.status_code == 429 and "hour" in r.json()["detail"]
+
+
+def test_answers_carry_stage_timings_and_feed_the_stats():
+    c = limited_client()
+    sid, _ = upload(c)
+    body = c.post(f"/api/docs/{sid}/ask", json={"question": "When are refunds paid?"}).json()
+    assert set(body["timings"]) >= {"route_s", "search_s", "write_s"}
+    c.post("/api/ask", json={"question": "How many papers?"})
+    stats = c.get("/api/stats").json()
+    assert stats["questions"] == 2 and stats["by_route"] == {"papers": 1, "docs": 1}
+    assert stats["daily_budget_usd"] == 2.0
+
+
+def test_feedback_on_an_answer():
+    c = limited_client()
+    event = c.post("/api/ask", json={"question": "How many papers?"}).json()["event_id"]
+    assert c.post("/api/feedback", json={"id": event, "helpful": True}).status_code == 204
+    assert c.get("/api/stats").json()["helpful"] == 1
+    assert c.post("/api/feedback", json={"id": "nope", "helpful": True}).status_code == 404
+
+
+def test_spent_budget_gets_a_plain_message():
+    from app.limits import BudgetExceeded
+
+    class Spent(FakeLLM):
+        def call(self, *a, **k):
+            raise BudgetExceeded("daily budget for new questions is used up")
+
+    store = SessionStore(fake_embed, runner=lambda fn, *a: fn(*a))
+    c = TestClient(create_app(pipeline_factory=FakePipeline, cost_log=NO_LOG, docs_store=store,
+                              docs_llm_factory=lambda: Spent(ANSWERABLE), docs_match_floor=0.3, public=True))
+    sid, _ = upload(c)
+    r = c.post(f"/api/docs/{sid}/ask", json={"question": "When are refunds paid?"})
+    assert r.status_code == 429 and "tomorrow" in r.json()["detail"]
+
+
+def test_missing_key_is_a_plain_unavailable_message_in_public_mode():
+    from app.common import PUBLIC_UNAVAILABLE, friendly_error
+    status, message = friendly_error(RuntimeError("ANTHROPIC_API_KEY not set in environment"), public=True)
+    assert status == 503 and message == PUBLIC_UNAVAILABLE

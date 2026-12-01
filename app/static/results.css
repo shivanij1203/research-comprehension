@@ -1,0 +1,103 @@
+/* What the papers report. Builds on styles.css. Chart colors validated for both modes (light and dark). */
+:root { --chart-dot: #2563b0; --chart-rec: #d0632f; }
+@media (prefers-color-scheme: dark) { :root { --chart-dot: #4a8ad6; --chart-rec: #cf6a30; } }
+
+.lb-head { padding-top: 40px; padding-bottom: 8px; }
+.lb-head h1 { max-width: 22ch; font-size: clamp(32px, 4vw, 50px); }
+.back { display: inline-block; margin-bottom: 28px; font-size: 14px; color: var(--muted); text-decoration: none; }
+.back:hover { color: var(--ink); }
+.block-lg { margin-top: 56px; }
+.block-lg h2 { margin-bottom: 8px; }
+.block-lg h3 { margin: 0 0 12px; font: 600 12px var(--sans); letter-spacing: .1em; text-transform: uppercase; color: var(--faint); }
+.section-lead { max-width: 66ch; margin: 0 0 22px; color: var(--muted); }
+
+/* headline numbers */
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 32px; }
+.tile { padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); }
+.tile b { display: block; font: 600 40px/1 var(--serif); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.tile span { display: block; margin-top: 8px; font-weight: 600; font-size: 15px; }
+.tile small { display: block; margin-top: 4px; font-size: 13px; color: var(--faint); }
+
+/* overview strip */
+.strip { display: grid; gap: 18px; }
+.strip-group h3 { margin-bottom: 4px; }
+.srow { display: grid; grid-template-columns: 170px 1fr; align-items: center; gap: 16px; width: 100%; padding: 6px 10px; border: 1px solid transparent; border-radius: 10px; background: none; text-align: left; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease; }
+.srow:hover { background: var(--panel); }
+.srow.on { border-color: var(--line); background: var(--card); }
+.sname { font-weight: 600; font-size: 15px; }
+.sname small { display: block; font-weight: 400; font-size: 12.5px; color: var(--faint); font-variant-numeric: tabular-nums; }
+.strack { position: relative; height: 26px; border-radius: 13px; background: linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat; }
+.sdot { position: absolute; top: 50%; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--chart-dot); opacity: .7; box-shadow: 0 0 0 2px var(--bg); }
+.srow.on .sdot { box-shadow: 0 0 0 2px var(--card); }
+.sdot:hover { opacity: 1; }
+.smed { position: absolute; top: 2px; bottom: 2px; width: 2px; margin-left: -1px; background: var(--ink); border-radius: 1px; }
+.axis-row { cursor: default; padding-top: 0; }
+.axis-row:hover { background: none; }
+.strip-axis { position: relative; height: 18px; font-size: 12px; color: var(--faint); }
+.strip-axis span { position: absolute; transform: translateX(-50%); font-variant-numeric: tabular-nums; }
+.chart-note { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 12px 0 0; font-size: 13px; color: var(--faint); }
+.key { display: inline-block; flex: none; }
+.key.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--chart-dot); }
+.key.dot.rec { background: var(--chart-rec); }
+.key.tick { width: 2px; height: 12px; background: var(--ink); }
+.key.line { width: 16px; height: 2px; background: var(--chart-rec); }
+
+/* detail */
+.detail { padding: 28px; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); scroll-margin-top: 20px; }
+.detail-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 36px; margin-top: 8px; }
+.top { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.topcard { display: grid; grid-template-columns: 26px auto 1fr; align-items: center; gap: 12px; width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); text-align: left; cursor: pointer; transition: border-color 150ms ease; }
+.topcard:hover { border-color: var(--accent); }
+.rank { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 600; font-size: 13px; }
+.tval { font: 600 22px var(--serif); font-variant-numeric: tabular-nums; }
+.ttitle { font-size: 14px; line-height: 1.35; }
+.ttitle small { display: block; margin-top: 2px; font-size: 12.5px; color: var(--accent); }
+.chart { display: block; width: 100%; height: auto; overflow: visible; }
+.chart .grid { stroke: var(--line); stroke-width: 1; }
+.chart .tick { fill: var(--faint); font: 12px var(--sans); }
+.chart .record { fill: none; stroke: var(--chart-rec); stroke-width: 2; stroke-linejoin: round; }
+.chart .pt { fill: var(--chart-dot); stroke: var(--card); stroke-width: 2; cursor: pointer; }
+.chart .rec { fill: var(--chart-rec); stroke: var(--card); stroke-width: 2; cursor: pointer; }
+.chart circle:hover, .chart circle:focus-visible { stroke: var(--ink); outline: none; }
+
+/* numbers to double-check */
+.checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+.check { padding: 18px 20px; border: 1px solid var(--line); border-left: 3px solid var(--map-hi); border-radius: 0 var(--r) var(--r) 0; background: var(--card); }
+.check header { font-size: 14.5px; }
+.check header b { font: 600 20px var(--serif); margin-right: 4px; }
+.check header small { display: block; margin-top: 2px; color: var(--faint); font-size: 13px; }
+.check p { margin: 10px 0; font-size: 14px; color: var(--muted); }
+
+/* every number */
+.all-numbers { margin-top: 48px; border: 1px solid var(--line); border-radius: var(--r); background: var(--card); }
+.all-numbers summary { cursor: pointer; padding: 16px 20px; font-weight: 600; list-style: none; }
+.all-numbers summary::-webkit-details-marker { display: none; }
+.all-numbers summary::after { content: " +"; color: var(--faint); }
+.all-numbers[open] summary::after { content: " −"; }
+.lb-scroll { overflow-x: auto; border-top: 1px solid var(--line); isolation: isolate; }
+.lb { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+.lb th, .lb td { border-bottom: 1px solid var(--line); padding: 0; }
+.lb thead th { position: sticky; top: 0; z-index: 1; background: var(--card); padding: 10px; font-size: 13px; text-align: right; }
+.paper-col { position: sticky; left: 0; z-index: 1; background: var(--card); text-align: left !important; min-width: 240px; padding: 8px 14px !important; border-right: 1px solid var(--line); font-weight: 500; font-size: 13.5px; }
+.paper-col small { display: block; color: var(--faint); font-size: 12px; font-weight: 400; }
+.cell { position: relative; display: block; width: 100%; padding: 8px 10px; border: 0; background: none; text-align: right; font: 14px var(--sans); color: var(--ink); cursor: pointer; }
+.cell:hover { background: var(--panel); }
+.mark.flag { position: absolute; top: 5px; right: 3px; width: 6px; height: 6px; border-radius: 50%; background: var(--map-hi); }
+.lb-method { max-width: 80ch; margin: 24px 0 0; font-size: 13.5px; line-height: 1.6; color: var(--faint); }
+
+/* drawer content and tooltip */
+.entries { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 14px; }
+.entry-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; margin-bottom: 6px; font-size: 13.5px; color: var(--muted); }
+.entry-top b { font: 600 18px var(--serif); color: var(--ink); }
+.entry-top em { font-style: normal; padding: 1px 7px; border-radius: 999px; background: var(--panel); font-size: 12px; color: var(--muted); }
+.entry-top em.ok { background: var(--accent-soft); color: var(--accent); }
+.entry-top em.no { background: var(--stop-soft); color: var(--stop); }
+.quote { margin: 0; padding: 12px 16px; border-left: 3px solid var(--line); background: var(--panel); border-radius: 0 10px 10px 0; color: var(--ink); line-height: 1.55; font-size: 14px; }
+.entries li.headline .quote { border-left-color: var(--chart-rec); }
+.tip { position: absolute; z-index: 20; max-width: 300px; padding: 7px 10px; border-radius: 8px; background: var(--ink); color: var(--bg); font-size: 12.5px; line-height: 1.35; pointer-events: none; }
+
+@media (max-width: 900px) {
+  .tiles, .detail-grid { grid-template-columns: 1fr; }
+  .srow { grid-template-columns: 110px 1fr; gap: 10px; }
+  .detail { padding: 20px; }
+}

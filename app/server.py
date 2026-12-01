@@ -20,8 +20,8 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI, HTTPException
-from fastapi.responses import FileResponse
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.common import AskRequest, friendly_error, log_offset, spent_since
@@ -32,9 +32,15 @@ from app.docs_api import (
     guard_upload_size,
 )
 from app.graph import layout
+from app.limits import DailyBudget, RateLimiter
 from app.serialize import TIER_NAMES, to_payload
+from app.telemetry import QuestionLog
+from app.usage import Usage, build_usage_router
 from docqa.answer import MATCH_FLOOR
+from docqa.followup import standalone_question
 from docqa.session import SessionStore
+from leaderboard.build import build_leaderboard
+from leaderboard.story import build_story
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -122,17 +128,29 @@ def create_app(
     pipeline_factory: Callable[[], Any] = default_pipeline, data_dir: Path = DATA, cost_log: Path = COST_LOG,
     docs_store: SessionStore | None = None, docs_llm_factory: Callable[[], Any] = default_llm,
     docs_match_floor: float = MATCH_FLOOR, public: bool | None = None,
+    daily_budget_usd: float | None = None, questions_per_hour: int | None = None,
 ) -> FastAPI:
     # Public mode (set PUBLIC_DEPLOY=1 when hosting) hides account details in error messages.
     public = os.environ.get("PUBLIC_DEPLOY") == "1" if public is None else public
+    # Limits for a public deploy, overridable with DAILY_BUDGET_USD and QUESTIONS_PER_HOUR.
+    cap = daily_budget_usd if daily_budget_usd is not None else float(os.environ.get("DAILY_BUDGET_USD", "2"))
+    per_hour = questions_per_hour if questions_per_hour is not None else int(os.environ.get("QUESTIONS_PER_HOUR", "30"))
+    usage = Usage(DailyBudget(cost_log, cap), RateLimiter(per_hour, 60 * 60),
+                  QuestionLog(cost_log.parent / "_questions.jsonl"))
     app = FastAPI(title="Research comprehension", docs_url=None, redoc_url=None)
     state: dict[str, Any] = {"pipeline": None}
     lock = threading.Lock()  # the pipeline and its SQLite handles aren't built for concurrent use
 
     def pipeline() -> Any:
         if state["pipeline"] is None:
-            state["pipeline"] = pipeline_factory()
+            state["pipeline"] = usage.guard(pipeline_factory())
         return state["pipeline"]
+
+    def chat_llm() -> Any:
+        """One model client for both collections: follow-up rewrites and answers about uploads."""
+        if state.get("llm") is None:
+            state["llm"] = usage.guard(docs_llm_factory())
+        return state["llm"]
 
     @app.get("/api/meta")
     def meta() -> dict[str, Any]:
@@ -143,6 +161,19 @@ def create_app(
             "starters": [{"label": label, "question": q} for label, q in STARTERS],
         }
 
+    @app.get("/api/leaderboard")
+    def leaderboard() -> dict[str, Any]:
+        db = data_dir / "facts.db"
+        key = db.stat().st_mtime
+        if state.get("board_key") != key:  # rebuilt only when the facts change
+            conn = sqlite3.connect(str(db))
+            try:
+                board = build_leaderboard(conn)
+                state["board"], state["board_key"] = board | {"story": build_story(board)}, key
+            finally:
+                conn.close()
+        return state["board"]
+
     @app.get("/api/graph")
     def graph() -> dict[str, Any]:
         path = data_dir / "citation_graph.gpickle"
@@ -151,19 +182,24 @@ def create_app(
         return layout(path)
 
     @app.post("/api/ask")
-    def ask(req: AskRequest) -> dict[str, Any]:
+    def ask(req: AskRequest, request: Request) -> dict[str, Any]:
+        usage.admit(request)
         started = time.perf_counter()
         try:
             with lock:
                 offset = log_offset(cost_log)
-                result = pipeline().answer(req.question)
+                question = standalone_question(req.question, req.turns(), chat_llm())[0] if req.history else req.question
+                result = pipeline().answer(question)
                 spent = spent_since(cost_log, offset)
         except Exception as exc:  # surfaced to the UI as a readable message, logged in full here
             log.exception("pipeline failed for question %r", req.question)
             status, message = friendly_error(exc, public=public)
             raise HTTPException(status_code=status, detail=message)
-        payload = to_payload(result, int((time.perf_counter() - started) * 1000))
+        seconds = time.perf_counter() - started
+        payload = to_payload(result, int(seconds * 1000))
         payload["spent_usd"] = round(spent, 5)
+        payload["question"], payload["read_as"] = req.question, question if question != req.question else None
+        payload["event_id"] = usage.log.record(route="papers", kind=payload["kind"], seconds=seconds, spent_usd=spent)
         return payload
 
     @app.get("/api/paper/{paper_id}")
@@ -184,15 +220,25 @@ def create_app(
         return paper
 
     @app.get("/")
-    def index() -> FileResponse:
+    def chat() -> FileResponse:
+        return FileResponse(STATIC / "chat.html")
+
+    @app.get("/tour")
+    def tour() -> FileResponse:
         return FileResponse(STATIC / "index.html")
 
+    @app.get("/results")
+    def results_page() -> FileResponse:
+        return FileResponse(STATIC / "results.html")
+
     @app.get("/upload")
-    def upload_page() -> FileResponse:
-        return FileResponse(STATIC / "upload.html")
+    def upload_page() -> RedirectResponse:
+        return RedirectResponse("/", status_code=308)  # uploading now happens in the chat itself
 
     store = docs_store or SessionStore(default_embed)
-    app.include_router(build_docs_router(store, docs_llm_factory, lock, cost_log, docs_match_floor, public))
+    app.include_router(build_docs_router(store, chat_llm, lock, cost_log, usage,
+                                         docs_match_floor, public))
+    app.include_router(build_usage_router(usage))
     guard_upload_size(app, store)
 
     app.mount("/static", StaticFiles(directory=STATIC), name="static")
@@ -204,8 +250,9 @@ def main() -> None:
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     port = int(os.environ.get("PORT", "8000"))
-    print(f"Research comprehension UI: http://127.0.0.1:{port}")
-    uvicorn.run(create_app(), host="127.0.0.1", port=port, log_level="warning")
+    host = os.environ.get("HOST", "127.0.0.1")  # the container sets 0.0.0.0; locally it stays private
+    print(f"Research comprehension UI: http://{host}:{port}")
+    uvicorn.run(create_app(), host=host, port=port, log_level="warning", proxy_headers=True)
 
 
 if __name__ == "__main__":

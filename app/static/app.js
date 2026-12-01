@@ -1,6 +1,7 @@
 // Research comprehension UI: a map of the papers, and a question box that lights it up.
 import { createMap } from "/static/map.js";
 import { esc, markdown } from "/static/md.js";
+import { feedbackHTML, wireFeedback } from "/static/feedback.js";
 
 const $ = (id) => document.getElementById(id);
 const input = $("q");
@@ -43,7 +44,8 @@ function answerHTML(r, plain, isExample) {
     ${banner}
     <div class="answer">${markdown(r.answer)}</div>
     ${sources ? `<section class="block"><h4 class="eyebrow">Papers it used</h4>${sources}</section>` : ""}
-    <details class="work"><summary>See how it got this answer</summary><div class="work-body">${work.join("")}</div></details>`;
+    <details class="work"><summary>See how it got this answer</summary><div class="work-body">${work.join("")}</div></details>
+    ${feedbackHTML(r.event_id)}`;
 }
 
 function showOnMap(r) {
@@ -120,6 +122,7 @@ resultEl.addEventListener("pointerover", (e) => {
   if (src && tryMap) tryMap.focus(src.dataset.paper);
 });
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") $("drawer").hidden = true; });
+wireFeedback(resultEl);
 
 async function getJSON(url) {
   const res = await fetch(url);

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What 100 papers report on reading facial expressions</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f5d8a'/%3E%3Cpath d='M8 22V14M14 22V9M20 22V16M26 22V12' stroke='%23fbfaf7' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/styles.css">
+<link rel="stylesheet" href="/static/results.css">
+</head>
+<body>
+
+<header class="wrap lb-head">
+  <a class="back" href="/?example">← Ask these papers a question</a>
+  <h1>How well can computers read facial expressions? Here's what 100 papers report.</h1>
+  <p class="lead">Every number on this page was pulled out of one of the papers and checked against the sentence it came from. Click any result to read that sentence.</p>
+  <div class="tiles" id="tiles"></div>
+</header>
+
+<main class="wrap">
+  <section class="block-lg">
+    <h2>Posed lab photos usually score higher. The hardest sets are everyday photos.</h2>
+    <p class="section-lead">Each row is a benchmark: a shared set of face photos that papers test on. Each dot is one paper's best result on it, and the line marks the typical result. Pick a row to see who did best and how results improved over time.</p>
+    <div class="strip" id="strip" role="list"></div>
+    <p class="chart-note"><i class="key dot"></i>one paper's result <i class="key tick"></i>typical result (median) · Numbers that need a second look are left out here and listed below.</p>
+  </section>
+
+  <section class="block-lg detail" id="detail" aria-live="polite"></section>
+
+  <section class="block-lg" id="check-section">
+    <h2>Numbers to double-check</h2>
+    <p class="section-lead">These came out of the papers, but something about them doesn't add up. Each shows why, and the sentence it came from.</p>
+    <div class="checks" id="checks"></div>
+  </section>
+
+  <details class="all-numbers">
+    <summary>See every number as a table</summary>
+    <div class="lb-scroll"><table class="lb"><thead><tr id="lb-head"></tr></thead><tbody id="lb-body"></tbody></table></div>
+  </details>
+
+  <p class="lb-method">How it's built: results already extracted from each paper are grouped by benchmark. Spellings of the same benchmark are merged (FER2013, FER-2013, FER 2013), different benchmarks are kept apart (CK is not CK+), and results that measure something else are left out, such as training on one set and testing on another, or a single emotion's accuracy. Each paper's best top-1 accuracy is shown, preferring numbers its own sentence confirms. No AI model is involved, so the page is the same every time. <span id="method-stats"></span></p>
+</main>
+
+<footer class="wrap foot">Built by Shivani Jagannatham.</footer>
+
+<div class="tip" id="tip" role="tooltip" hidden></div>
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+  <div class="drawer-card">
+    <button class="close" id="drawer-close" aria-label="Close">×</button>
+    <div id="drawer-body"></div>
+  </div>
+</div>
+
+<script type="module" src="/static/results.js"></script>
+</body>
+</html>

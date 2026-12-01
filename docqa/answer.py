@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import json
 import re
+import time
 from typing import Any, Protocol
 
 from docqa.index import Hit, PassageIndex
@@ -118,33 +119,46 @@ def _result(question: str, kind: str, text: str, route: dict[str, Any], cost: fl
         "router": {"reasoning": route.get("reason", ""), "sub_category": route.get("sub_category"), "fallbacks": []},
         "confidence": extra.pop("confidence", 0.0), "citations": extra.pop("citations", []),
         "evidence": extra.pop("evidence", []), "sql": None, "underlying": "", "cost_usd": round(cost, 5),
+        "timings": extra.pop("timings", {}),
     }
 
 
 def answer_question(question: str, index: PassageIndex, llm: LLM, floor: float = MATCH_FLOOR) -> dict[str, Any]:
+    timings: dict[str, float] = {}
+    clock = time.perf_counter()
+
+    def lap(name: str) -> None:
+        nonlocal clock
+        now = time.perf_counter()
+        timings[name] = round(now - clock, 3)
+        clock = now
+
     route, cost = _route(llm, question)
+    lap("route_s")
     if route["kind"] == "out_of_scope":
         what = route.get("sub_category") or "a judgment"
         text = (f"This asks for {what}, which your documents can't settle on their own. "
                 "Try asking what they say about it instead.")
-        return _result(question, "refusal", text, route, cost)
+        return _result(question, "refusal", text, route, cost, timings=timings)
     if route["kind"] == "count":
         text = ("Counting across every document isn't supported yet. Search finds the most relevant "
                 "passages, not every match, so a count could be wrong. Try asking about a specific topic instead.")
-        return _result(question, "limited", text, route, cost)
+        return _result(question, "limited", text, route, cost, timings=timings)
 
     hits = index.search(question, k=TOP_K)
+    lap("search_s")
     if not hits or hits[0].score < floor:
         text = "Your documents don't seem to cover this. The closest passages are under \"See how it got this answer\"."
-        return _result(question, "limited", text, route, cost, evidence=_evidence(hits[:3]))
+        return _result(question, "limited", text, route, cost, evidence=_evidence(hits[:3]), timings=timings)
 
     user = f"Passages:\n\n{_passages(hits)}\n\nQuestion: {question}"
     resp = llm.call(ANSWER_MODEL, ANSWER_SYSTEM, user, max_tokens=500)
     cost += resp.cost_usd
+    lap("write_s")
     text = resp.text.strip()
     citations = _cited(text, hits)
     if text == NOT_FOUND or not citations:
         text = "The closest passages don't answer this directly, so it won't guess."
-        return _result(question, "limited", text, route, cost, evidence=_evidence(hits[:3]))
+        return _result(question, "limited", text, route, cost, evidence=_evidence(hits[:3]), timings=timings)
     return _result(question, "answer", text, route, cost, citations=citations,
-                   confidence=_confidence(hits[0].score), evidence=_evidence(hits))
+                   confidence=_confidence(hits[0].score), evidence=_evidence(hits), timings=timings)

@@ -42,3 +42,6 @@ venv/
 *.swp
 .DS_Store
 .Rhistory
+
+# Assembled deploy bundle (deploy/build_space.sh)
+build/

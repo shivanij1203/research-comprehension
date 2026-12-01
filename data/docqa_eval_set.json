@@ -1,0 +1,278 @@
+{
+ "about": "Questions for the upload-your-own-documents path, asked over all PDFs in data/pdfs. Answerable questions name the one paper that answers them; unanswerable ones should be declined. Written from paper abstracts and paraphrased so they don't copy the paper's wording; review by hand before trusting the numbers.",
+ "questions": [
+  {
+   "id": "A01",
+   "kind": "answerable",
+   "question": "How does the neural-AdaBoost system follow facial landmarks from one video frame to the next?",
+   "gold_paper": "P00fd11840c",
+   "gold_answer": "elastic bunch graph matching displacement"
+  },
+  {
+   "id": "A02",
+   "kind": "answerable",
+   "question": "What network was proposed to cope with low input resolution in a single in-the-wild face image?",
+   "gold_paper": "P062013fcd1",
+   "gold_answer": "pyramid with super-resolution (PSR) network"
+  },
+  {
+   "id": "A03",
+   "kind": "answerable",
+   "question": "Which label smoothing variant is introduced together with the super-resolution pyramid network?",
+   "gold_paper": "P062013fcd1",
+   "gold_answer": "prior distribution label smoothing (PDLS)"
+  },
+  {
+   "id": "A04",
+   "kind": "answerable",
+   "question": "How are the salient face patches located before their appearance features are extracted?",
+   "gold_paper": "P0ba49b4074",
+   "gold_answer": "from the positions of detected facial landmarks"
+  },
+  {
+   "id": "A05",
+   "kind": "answerable",
+   "question": "According to the Deep-Emotion paper, which hand-crafted features did traditional expression recognition rely on?",
+   "gold_paper": "P1570433ef6",
+   "gold_answer": "SIFT, HOG and LBP"
+  },
+  {
+   "id": "A06",
+   "kind": "answerable",
+   "question": "What network was proposed to deal with ambiguous or wrongly labeled expression annotations in large datasets?",
+   "gold_paper": "P1b329ea2a3",
+   "gold_answer": "Self-Cure Network (SCN)"
+  },
+  {
+   "id": "A07",
+   "kind": "answerable",
+   "question": "Which image descriptor does the 2015 comprehensive study apply to facial expression recognition?",
+   "gold_paper": "P1e095e1f3d",
+   "gold_answer": "histogram of oriented gradients (HOG)"
+  },
+  {
+   "id": "A08",
+   "kind": "answerable",
+   "question": "What kind of convolutional network is proposed for recognizing expressions in video clips?",
+   "gold_paper": "P2055c094c3",
+   "gold_answer": "a 3D convolutional neural network"
+  },
+  {
+   "id": "A09",
+   "kind": "answerable",
+   "question": "How many people tagged each image in the crowd-sourced label distribution study?",
+   "gold_paper": "P29a8d4a2c1",
+   "gold_answer": "10 taggers"
+  },
+  {
+   "id": "A10",
+   "kind": "answerable",
+   "question": "Which image processing step is combined with a CNN so that features don't have to be extracted by hand?",
+   "gold_paper": "P2ffc8f8392",
+   "gold_answer": "image edge detection"
+  },
+  {
+   "id": "A11",
+   "kind": "answerable",
+   "question": "Which three stages of automatic facial affect analysis does the 2014 survey review?",
+   "gold_paper": "P36fd9fd9e8",
+   "gold_answer": "registration, representation and recognition"
+  },
+  {
+   "id": "A12",
+   "kind": "answerable",
+   "question": "What are the three main components of MA-Net?",
+   "gold_paper": "P3a1d483919",
+   "gold_answer": "a feature pre-extractor, a multi-scale module and a local attention module"
+  },
+  {
+   "id": "A13",
+   "kind": "answerable",
+   "question": "Which two problems does MA-Net target for expressions in the wild?",
+   "gold_paper": "P3a1d483919",
+   "gold_answer": "occlusion and pose variation"
+  },
+  {
+   "id": "A14",
+   "kind": "answerable",
+   "question": "Which parts of the face are described as typically active when an expression is shown?",
+   "gold_paper": "P423b844e0b",
+   "gold_answer": "areas around the mouth and the eyes"
+  },
+  {
+   "id": "A15",
+   "kind": "answerable",
+   "question": "What two key issues does dynamic expression recognition have to handle, according to the expressionlet paper?",
+   "gold_paper": "P4e9ec01c27",
+   "gold_answer": "temporal alignment and semantics-aware dynamic representation"
+  },
+  {
+   "id": "A16",
+   "kind": "answerable",
+   "question": "Which two related tasks does JAA-Net perform together?",
+   "gold_paper": "P566885e737",
+   "gold_answer": "facial action unit detection and face alignment"
+  },
+  {
+   "id": "A17",
+   "kind": "answerable",
+   "question": "How does the 2022 action unit paper describe the relationship between each pair of AUs?",
+   "gold_paper": "P682aa12a26",
+   "gold_answer": "a learned graph with multi-dimensional edge features"
+  },
+  {
+   "id": "A18",
+   "kind": "answerable",
+   "question": "What two kinds of imagery does the natural expression database record?",
+   "gold_paper": "P75d22df76a",
+   "gold_answer": "visible and infrared"
+  },
+  {
+   "id": "A19",
+   "kind": "answerable",
+   "question": "About how many subjects are in the visible and infrared expression database?",
+   "gold_paper": "P75d22df76a",
+   "gold_answer": "more than 100"
+  },
+  {
+   "id": "A20",
+   "kind": "answerable",
+   "question": "What does the name DAN stand for in the multi-head cross attention paper?",
+   "gold_paper": "P8a38375a82",
+   "gold_answer": "Distract your Attention Network"
+  },
+  {
+   "id": "A21",
+   "kind": "answerable",
+   "question": "What problem caused by limited training data do deep FER systems have to deal with, according to the deep FER survey?",
+   "gold_paper": "P96b0f6a53d",
+   "gold_answer": "overfitting from a lack of sufficient training data"
+  },
+  {
+   "id": "A22",
+   "kind": "answerable",
+   "question": "Which temporal database was SFEW extracted from?",
+   "gold_paper": "Pa6eed926f8",
+   "gold_answer": "Acted Facial Expressions in the Wild (AFEW)"
+  },
+  {
+   "id": "A23",
+   "kind": "answerable",
+   "question": "Which two learning approaches are combined for facial action unit detection in the deep region paper?",
+   "gold_paper": "Pb28f1825e3",
+   "gold_answer": "region learning and multi-label learning"
+  },
+  {
+   "id": "A24",
+   "kind": "answerable",
+   "question": "Roughly how many images does RAF-DB contain?",
+   "gold_paper": "Pcbfd0c6549",
+   "gold_answer": "about 30,000"
+  },
+  {
+   "id": "A25",
+   "kind": "answerable",
+   "question": "What is combined with deep neural networks for group emotion recognition in the wild?",
+   "gold_paper": "Pd2968be19e",
+   "gold_answer": "Bayesian classifiers"
+  },
+  {
+   "id": "A26",
+   "kind": "answerable",
+   "question": "Which kind of input does the brief review of facial emotion recognition restrict itself to?",
+   "gold_paper": "Pdccbf395b3",
+   "gold_answer": "facial images only (visual information)"
+  },
+  {
+   "id": "A27",
+   "kind": "answerable",
+   "question": "What does FERC stand for?",
+   "gold_paper": "Pe4bd37588d",
+   "gold_answer": "facial emotion recognition using convolutional neural networks"
+  },
+  {
+   "id": "A28",
+   "kind": "answerable",
+   "question": "What does each of the two deep networks extract in the joint fine-tuning method?",
+   "gold_paper": "Pe91a7c2d18",
+   "gold_answer": "temporal appearance features from image sequences and temporal geometry features from facial landmarks"
+  },
+  {
+   "id": "A29",
+   "kind": "answerable",
+   "question": "Which three training stages does the Boosted Deep Belief Network bring together?",
+   "gold_paper": "Pf5be759574",
+   "gold_answer": "feature learning, feature selection and classifier construction"
+  },
+  {
+   "id": "U01",
+   "kind": "unanswerable",
+   "question": "What is the recommended dose of ibuprofen for adults?",
+   "gold_paper": null,
+   "gold_answer": null
+  },
+  {
+   "id": "U02",
+   "kind": "unanswerable",
+   "question": "How do I file a home insurance claim after a flood?",
+   "gold_paper": null,
+   "gold_answer": null
+  },
+  {
+   "id": "U03",
+   "kind": "unanswerable",
+   "question": "What was Apple's revenue in 2023?",
+   "gold_paper": null,
+   "gold_answer": null
+  },
+  {
+   "id": "U04",
+   "kind": "unanswerable",
+   "question": "What are the visa requirements for traveling to Japan?",
+   "gold_paper": null,
+   "gold_answer": null
+  },
+  {
+   "id": "U05",
+   "kind": "unanswerable",
+   "question": "How do I reset a forgotten Wi-Fi router password?",
+   "gold_paper": null,
+   "gold_answer": null
+  },
+  {
+   "id": "U06",
+   "kind": "unanswerable",
+   "question": "Which recipe makes the fluffiest pancakes?",
+   "gold_paper": null,
+   "gold_answer": null
+  },
+  {
+   "id": "U07",
+   "kind": "unanswerable",
+   "question": "What causes inflation to rise?",
+   "gold_paper": null,
+   "gold_answer": null
+  },
+  {
+   "id": "U08",
+   "kind": "unanswerable",
+   "question": "How do self-driving cars detect pedestrians with lidar?",
+   "gold_paper": null,
+   "gold_answer": null
+  },
+  {
+   "id": "U09",
+   "kind": "unanswerable",
+   "question": "How is machine translation used for legal contracts?",
+   "gold_paper": null,
+   "gold_answer": null
+  },
+  {
+   "id": "U10",
+   "kind": "unanswerable",
+   "question": "What is the best way to train for a marathon?",
+   "gold_paper": null,
+   "gold_answer": null
+  }
+ ]
+}

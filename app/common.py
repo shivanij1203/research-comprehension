@@ -7,9 +7,22 @@ from pathlib import Path
 
 from pydantic import BaseModel, Field, field_validator
 
+from app.limits import BudgetExceeded
+
+
+class Turn(BaseModel):
+    """One earlier question and answer in the same chat."""
+
+    question: str = Field(max_length=500)
+    answer: str = Field(max_length=4000)
+
 
 class AskRequest(BaseModel):
     question: str = Field(min_length=3, max_length=500)
+    history: list[Turn] = Field(default_factory=list, max_length=6)
+
+    def turns(self) -> list[dict[str, str]]:
+        return [t.model_dump() for t in self.history]
 
     @field_validator("question")
     @classmethod
@@ -29,8 +42,12 @@ def friendly_error(exc: Exception, public: bool = False) -> tuple[int, str]:
     In public mode, account problems (no credit, bad key) get a generic message:
     visitors can't fix them, and the details are logged for the owner instead.
     """
+    if isinstance(exc, BudgetExceeded):
+        return 429, ("Today's budget for new questions is used up. Questions asked before still work, "
+                     "and new ones open again tomorrow.")
     text = str(exc).lower()
-    if public and ("credit balance" in text or "authentication" in text or "api key" in text or "x-api-key" in text):
+    account_problem = any(s in text for s in ("credit balance", "authentication", "api key", "api_key", "x-api-key"))
+    if public and account_problem:
         return 503, PUBLIC_UNAVAILABLE
     if "credit balance" in text:
         return 402, ("The API account is out of credit, so new questions can't be answered right now. "
