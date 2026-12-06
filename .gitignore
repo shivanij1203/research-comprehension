@@ -45,3 +45,4 @@ venv/
 
 # Assembled deploy bundle (deploy/build_space.sh)
 build/
+data/claimcheck_runs/
