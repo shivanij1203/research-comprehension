@@ -18,6 +18,7 @@ import time
 from typing import Any, Protocol
 
 from docqa.index import Hit, PassageIndex
+from docqa.preview import cited_numbers, claims_citing, preview
 from src.judge import (
     JUDGE_MODEL as ANSWER_MODEL,  # same models as the paper pipeline: the larger one writes
 )
@@ -72,22 +73,6 @@ def _passages(hits: list[Hit]) -> str:
     return "\n\n".join(f"[{n}] ({h.doc.title}, page {h.chunk.page})\n{h.chunk.text}" for n, h in enumerate(hits, start=1))
 
 
-# [1], [1, 2], [1; 2], [1-3], [Passage 2]: the forms models use when told to cite by number.
-_CITE = re.compile(r"\[(?:passages?\s*)?(\d+(?:\s*[,;\u2013-]\s*\d+)*)\]", re.IGNORECASE)
-
-
-def cited_numbers(text: str) -> list[int]:
-    """Passage numbers in order of first mention, with ranges like 1-3 expanded."""
-    out: list[int] = []
-    for group in _CITE.findall(text):
-        for part in re.split(r"\s*[,;]\s*", group):
-            bounds = [int(x) for x in re.split(r"\s*[\u2013-]\s*", part)]
-            for n in range(bounds[0], bounds[-1] + 1) if bounds[-1] - bounds[0] < 20 else bounds:
-                if n not in out:
-                    out.append(n)
-    return out
-
-
 def _cited(text: str, hits: list[Hit]) -> list[dict[str, Any]]:
     """One source per (document, page). Every passage number that points at it is kept in "ns"."""
     by_key: dict[tuple[str, int], dict[str, Any]] = {}
@@ -97,7 +82,7 @@ def _cited(text: str, hits: list[Hit]) -> list[dict[str, Any]]:
             key = (h.doc.id, h.chunk.page)
             if key not in by_key:
                 by_key[key] = {"paper_id": h.doc.id, "title": h.doc.title, "name": h.doc.name,
-                               "page": h.chunk.page, "snippet": h.chunk.text[:SNIPPET_CHARS], "ns": []}
+                               "page": h.chunk.page, "snippet": preview(h.chunk.text, claims_citing(text, n), SNIPPET_CHARS), "ns": []}
             by_key[key]["ns"].append(n)
     return list(by_key.values())
 

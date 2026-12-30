@@ -13,6 +13,8 @@ from pathlib import PurePath
 
 import fitz
 
+from docqa.titles import JUNK_TITLE, looks_like_title, title_from_layout
+
 ALLOWED_TYPES = {".pdf", ".txt", ".md"}
 TEXT_PAGE_CHARS = 3000      # plain-text files have no pages; split them into page-sized pieces
 CHUNK_CHARS = 900
@@ -48,7 +50,8 @@ def _clean(text: str) -> str:
     return re.sub(r"[ \t]+", " ", re.sub(r"\n{3,}", "\n\n", text)).strip()
 
 
-def _pdf_pages(data: bytes) -> tuple[list[str], str]:
+def _pdf_pages(name: str, data: bytes) -> tuple[list[str], str]:
+    """Page texts and the title: the PDF's own if it's usable, else the largest text on page one."""
     try:
         pdf = fitz.open(stream=data, filetype="pdf")
     except Exception as exc:  # PyMuPDF raises several types for corrupt input
@@ -65,7 +68,10 @@ def _pdf_pages(data: bytes) -> tuple[list[str], str]:
             if total > MAX_DOC_CHARS:
                 raise IngestError("has too much text for one document")
             pages.append(text)
-        title = (pdf.metadata or {}).get("title", "").strip()
+        title = ((pdf.metadata or {}).get("title") or "").strip()
+        # PDF metadata is often empty, a file code, or a template leftover.
+        if pages and (not title or title == PurePath(name).stem or JUNK_TITLE.search(title)):
+            title = title_from_layout(pdf[0]) or _first_line(pages[0])
     return pages, title
 
 
@@ -86,27 +92,20 @@ def read_document(name: str, data: bytes) -> Document:
     suffix = PurePath(name).suffix.lower()
     if suffix not in ALLOWED_TYPES:
         raise IngestError(f"is not a supported type (use {', '.join(sorted(ALLOWED_TYPES))})")
-    pages, title = _pdf_pages(data) if suffix == ".pdf" else _text_pages(data)
+    pages, title = _pdf_pages(name, data) if suffix == ".pdf" else _text_pages(data)
     if sum(len(p) for p in pages) < MIN_TEXT_CHARS:
         raise IngestError("has no readable text (a scanned PDF needs OCR first)")
     stem = PurePath(name).stem
-    if suffix == ".pdf" and (not title or title == stem or _JUNK_TITLE.search(title)):
-        title = _first_line(pages[0])  # PDF metadata is often empty, a file code, or a template leftover
     title = " ".join((title or stem).split())[:MAX_TITLE_CHARS]
     doc_id = "D" + hashlib.sha256(data).hexdigest()[:10]
     return Document(id=doc_id, name=name, title=title, pages=tuple(pages))
-
-
-# Metadata titles left behind by templates, word processors and repositories.
-_JUNK_TITLE = re.compile(r"latex|paper title|untitled|microsoft word|\.docx?\b|\.pdf\b|archive ouverte|^title$", re.IGNORECASE)
 
 
 def _first_line(page: str) -> str:
     """The first line that reads like a title: a few words, not a page number or a header code."""
     for line in page.splitlines()[:15]:
         line = line.strip().lstrip("#").strip()
-        words = line.split()
-        if 3 <= len(words) <= 20 and sum(ch.isalpha() for ch in line) > len(line) * 0.6 and not _JUNK_TITLE.search(line):
+        if looks_like_title(line):
             return line
     return ""
 
