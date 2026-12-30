@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Research Comprehension: ask your documents</title>
+<title>Lemma: ask your documents</title>
 <meta name="description" content="Add your documents and ask questions about them. Every answer points to the page it came from.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f5d8a'/%3E%3Ccircle cx='11' cy='12' r='3' fill='%23fbfaf7'/%3E%3Ccircle cx='22' cy='10' r='2' fill='%23fbfaf7'/%3E%3Ccircle cx='18' cy='22' r='4' fill='%23fbfaf7'/%3E%3C/svg%3E">
@@ -16,12 +16,12 @@
 <body class="chat-app">
 
 <aside class="side" id="side" aria-label="Your documents">
-  <a class="brand" href="/">Research Comprehension</a>
+  <a class="brand" href="/">Lemma</a>
   <button type="button" class="new-chat" id="new-chat">New chat</button>
 
   <h2 class="side-h">Documents</h2>
   <div id="docs-panel" class="docs-panel">
-    <p class="side-empty">Nothing added yet. Add files, or try the example.</p>
+    <p class="side-empty">Nothing added yet. Add files to start.</p>
   </div>
   <div class="side-actions">
     <button type="button" class="side-btn" data-pick>Add files</button>
@@ -29,10 +29,12 @@
   </div>
   <p class="side-note" id="side-note">Your files stay in this server's memory for 3 hours, then they're deleted. They're never saved to disk. Only the few passages that match a question are sent to the AI that writes the answer.</p>
 
+  <!-- example -->
   <nav class="side-links">
     <a href="/tour">How it works</a>
     <a href="/results" id="results-link" hidden>Results reported across the example papers</a>
   </nav>
+  <!-- /example -->
   <p class="side-foot">Built by Shivani Jagannatham</p>
 </aside>
 <div class="scrim" id="scrim" hidden></div>
@@ -54,10 +56,12 @@
           <b>Add your documents</b>
           <span>Papers, reports, policies or notes. PDF, .txt or .md, up to 100 files.</span>
         </button>
+        <!-- example -->
         <button type="button" class="start" id="try-example">
           <b>Try an example first</b>
           <span>100 research papers on how computers read facial expressions, ready to ask.</span>
         </button>
+        <!-- /example -->
       </div>
       <ol class="how-short">
         <li><b>1</b>Add files. They're read in a minute or two.</li>
@@ -74,7 +78,7 @@
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 11.5l-7.8 7.8a5 5 0 01-7.1-7.1l8.5-8.5a3.3 3.3 0 014.7 4.7l-8.5 8.5a1.7 1.7 0 01-2.4-2.4l7.8-7.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
       <label for="q" class="sr">Your question</label>
-      <textarea id="q" rows="1" maxlength="500" placeholder="Add documents, or try the example"></textarea>
+      <textarea id="q" rows="1" maxlength="500" placeholder="Add documents to start asking"></textarea>
       <button type="submit" id="send" aria-label="Ask" disabled>
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>

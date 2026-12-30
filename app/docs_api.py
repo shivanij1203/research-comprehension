@@ -20,6 +20,7 @@ from typing import Any
 
 import numpy as np
 from fastapi import APIRouter, File, HTTPException, Request, Response, UploadFile
+from starlette.formparsers import MultiPartParser
 
 from app.common import AskRequest, friendly_error, log_offset, spent_since
 from app.usage import Usage
@@ -47,14 +48,15 @@ def default_embed(texts: list[str]) -> np.ndarray:
     return embed_texts(texts)
 
 
-def default_llm() -> Any:
+def default_llm(keep_answers: bool = False) -> Any:
+    """Model client for uploads. Prompts and answers quote private files, so by default only costs are saved."""
     from dotenv import load_dotenv
 
-    from src.cache import APICache
+    from src.cache import APICache, CostOnlyCache
     from src.llm_client import LLMClient
 
     load_dotenv(ROOT / ".env")
-    return LLMClient(APICache(ROOT / "cache"))
+    return LLMClient((APICache if keep_answers else CostOnlyCache)(ROOT / "cache"))
 
 
 def build_docs_router(store: SessionStore, llm_factory: Callable[[], Any], lock: threading.Lock,
@@ -121,8 +123,8 @@ def build_docs_router(store: SessionStore, llm_factory: Callable[[], Any], lock:
                 body = answer_question(question, session.index, llm(), floor=match_floor)
                 spent = spent_since(cost_log, offset)
         except Exception as exc:  # shown to the person as a readable message, logged in full here
-            log.exception("document question failed: %r", req.question)
-            code, message = friendly_error(exc, public=public)
+            log.exception("document question failed")  # never the question: it can quote a private file
+            code, message = friendly_error(exc, public=public, saved_answers=False)
             raise HTTPException(status_code=code, detail=message)
         body["spent_usd"] = round(spent, 5)
         body["question"], body["read_as"] = req.question, question if question != req.question else None
@@ -139,7 +141,9 @@ def build_docs_router(store: SessionStore, llm_factory: Callable[[], Any], lock:
 
 
 def guard_upload_size(app: Any, store: SessionStore) -> None:
-    """Refuse an upload by its Content-Length before any of it is received or spooled."""
+    """Refuse an upload by its Content-Length before any of it is received, and keep accepted ones in memory."""
+    # The parser moves files over 1 MB to a temporary file on disk; the page promises uploads never go there.
+    MultiPartParser.max_file_size = store.max_session_bytes + MULTIPART_OVERHEAD
 
     @app.middleware("http")
     async def check_length(request: Request, call_next: Callable[..., Any]) -> Any:

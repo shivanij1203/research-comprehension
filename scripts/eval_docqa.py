@@ -58,7 +58,7 @@ def main() -> None:
     llm = None
     if args.answers:
         from app.docs_api import default_llm
-        llm = default_llm()
+        llm = default_llm(keep_answers=True)  # public papers, so reruns can be free
 
     rows = []
     for q in questions:

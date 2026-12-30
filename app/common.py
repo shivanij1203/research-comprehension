@@ -36,19 +36,24 @@ class AskRequest(BaseModel):
 PUBLIC_UNAVAILABLE = "Answers are unavailable right now. Please try again later."
 
 
-def friendly_error(exc: Exception, public: bool = False) -> tuple[int, str]:
+def friendly_error(exc: Exception, public: bool = False, saved_answers: bool = True) -> tuple[int, str]:
     """Map pipeline failures to something a person can act on.
 
     In public mode, account problems (no credit, bad key) get a generic message:
     visitors can't fix them, and the details are logged for the owner instead.
+    saved_answers is False for uploads, where nothing is kept to answer a repeat from.
     """
     if isinstance(exc, BudgetExceeded):
+        if not saved_answers:
+            return 429, "Today's budget for questions is used up. It opens again tomorrow."
         return 429, ("Today's budget for new questions is used up. Questions asked before still work, "
                      "and new ones open again tomorrow.")
     text = str(exc).lower()
     account_problem = any(s in text for s in ("credit balance", "authentication", "api key", "api_key", "x-api-key"))
     if public and account_problem:
         return 503, PUBLIC_UNAVAILABLE
+    if "credit balance" in text and not saved_answers:
+        return 402, "The API account is out of credit, so questions can't be answered right now. Add credit to the API account."
     if "credit balance" in text:
         return 402, ("The API account is out of credit, so new questions can't be answered right now. "
                      "Questions asked before are cached and still work. Add credit to the API account to ask new ones.")

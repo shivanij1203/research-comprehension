@@ -104,21 +104,24 @@ class APICache:
             "timestamp": time.time(),
         }
         path.write_text(json.dumps(entry, indent=2))
+        self._log_cost(key, provider, model, cost_usd, entry["timestamp"])
+        return CacheEntry(
+            key=key, provider=provider, model=model,
+            params_hash=entry["params_hash"], response=response,
+            cost_usd=cost_usd, timestamp=entry["timestamp"], cached=False,
+        )
+
+    def _log_cost(self, key: str, provider: str, model: str, cost_usd: float, timestamp: float) -> None:
         with self._cost_log_path.open("a") as f:
             f.write(json.dumps({
                 "key": key,
                 "provider": provider,
                 "model": model,
                 "cost_usd": cost_usd,
-                "timestamp": entry["timestamp"],
+                "timestamp": timestamp,
                 "cached": False,
             }) + "\n")
         self._total_cost = None  # invalidate cache
-        return CacheEntry(
-            key=key, provider=provider, model=model,
-            params_hash=entry["params_hash"], response=response,
-            cost_usd=cost_usd, timestamp=entry["timestamp"], cached=False,
-        )
 
     def get_or_call(
         self,
@@ -169,3 +172,20 @@ class APICache:
                 except (json.JSONDecodeError, KeyError, ValueError):
                     continue
         return breakdown
+
+
+class CostOnlyCache(APICache):
+    """For questions about someone's own documents: logs what a call cost and keeps nothing else.
+
+    APICache saves the prompt and the answer, and here both quote private files.
+    The price of keeping nothing is that asking the same question again costs again.
+    """
+
+    def get(self, provider: str, model: str, params: dict[str, Any]) -> CacheEntry | None:
+        return None
+
+    def put(self, provider: str, model: str, params: dict[str, Any], response: Any, cost_usd: float) -> CacheEntry:
+        now = time.time()
+        self._log_cost("", provider, model, cost_usd, now)
+        return CacheEntry(key="", provider=provider, model=model, params_hash="", response=response,
+                          cost_usd=cost_usd, timestamp=now, cached=False)

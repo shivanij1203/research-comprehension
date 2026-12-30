@@ -1,5 +1,5 @@
 ---
-title: Research Comprehension System
+title: Lemma
 emoji: 📄
 colorFrom: blue
 colorTo: gray
@@ -8,6 +8,6 @@ app_port: 7860
 pinned: false
 ---
 
-Ask 100 research papers a question, or upload your own documents. Each answer lists the sources it came from.
+Add your own documents and ask questions about them. Each answer points to the page it came from.
 
 Built by Shivani Jagannatham.

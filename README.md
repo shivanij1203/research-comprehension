@@ -76,7 +76,9 @@ The two unanswerable questions that pass the floor are near the topic (lidar ped
 
 ## Deploying
 
-`deploy/build_space.sh` assembles a Hugging Face Docker Space in `build/space` without the source PDFs or `.env`. Set the API key as a Space secret. The container runs in public mode: a $2 daily cap on new model calls (saved answers keep working), 30 questions per visitor per hour, and generic error messages. `/api/stats` shows today's questions, spend, latency, refusal rate and helpful ratings; question text is never stored.
+`deploy/build_space.sh` assembles a Hugging Face Docker Space in `build/space`: the uploads-only version, called Lemma. It contains code only. The example collection, the source PDFs, saved answers and `.env` stay out. Set the API key as a Space secret. The container runs with `UPLOADS_ONLY=1` (no example collection, tour or results page) and `PUBLIC_DEPLOY=1`: a $2 daily cap on model calls, 30 questions per visitor per hour, and generic error messages. `/api/stats` shows today's questions, spend, latency, refusal rate and helpful ratings.
+
+Uploaded files, questions and answers are held in memory only. The one thing written to disk about a question is its cost, timing and outcome, so asking the same question about an upload twice costs twice.
 
 ## Project layout
 

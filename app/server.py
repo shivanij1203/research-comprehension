@@ -20,8 +20,8 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
-from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse, RedirectResponse
+from fastapi import APIRouter, FastAPI, HTTPException, Request
+from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
 from app.common import AskRequest, friendly_error, log_offset, spent_since
@@ -124,35 +124,22 @@ def clean_abstract(text: str | None) -> str:
     return text
 
 
-def create_app(
-    pipeline_factory: Callable[[], Any] = default_pipeline, data_dir: Path = DATA, cost_log: Path = COST_LOG,
-    docs_store: SessionStore | None = None, docs_llm_factory: Callable[[], Any] = default_llm,
-    docs_match_floor: float = MATCH_FLOOR, public: bool | None = None,
-    daily_budget_usd: float | None = None, questions_per_hour: int | None = None,
-) -> FastAPI:
-    # Public mode (set PUBLIC_DEPLOY=1 when hosting) hides account details in error messages.
-    public = os.environ.get("PUBLIC_DEPLOY") == "1" if public is None else public
-    # Limits for a public deploy, overridable with DAILY_BUDGET_USD and QUESTIONS_PER_HOUR.
-    cap = daily_budget_usd if daily_budget_usd is not None else float(os.environ.get("DAILY_BUDGET_USD", "2"))
-    per_hour = questions_per_hour if questions_per_hour is not None else int(os.environ.get("QUESTIONS_PER_HOUR", "30"))
-    usage = Usage(DailyBudget(cost_log, cap), RateLimiter(per_hour, 60 * 60),
-                  QuestionLog(cost_log.parent / "_questions.jsonl"))
-    app = FastAPI(title="Research comprehension", docs_url=None, redoc_url=None)
-    state: dict[str, Any] = {"pipeline": None}
-    lock = threading.Lock()  # the pipeline and its SQLite handles aren't built for concurrent use
+_EXAMPLE_PART = re.compile(r"\s*<!-- example -->.*?<!-- /example -->", re.DOTALL)
 
-    def pipeline() -> Any:
-        if state["pipeline"] is None:
-            state["pipeline"] = usage.guard(pipeline_factory())
-        return state["pipeline"]
 
-    def chat_llm() -> Any:
-        """One model client for both collections: follow-up rewrites and answers about uploads."""
-        if state.get("llm") is None:
-            state["llm"] = usage.guard(docs_llm_factory())
-        return state["llm"]
+def chat_page(uploads_only: bool) -> str:
+    """The chat screen. Parts marked as example are left out when only uploads are offered."""
+    html = (STATIC / "chat.html").read_text(encoding="utf-8")
+    return _EXAMPLE_PART.sub("", html) if uploads_only else html
 
-    @app.get("/api/meta")
+
+def build_example_router(data_dir: Path, cost_log: Path, usage: Usage, lock: threading.Lock,
+                         pipeline: Callable[[], Any], chat_llm: Callable[[], Any], public: bool) -> APIRouter:
+    """Everything about the example collection of 100 papers: its data, its questions and its pages."""
+    router = APIRouter()
+    state: dict[str, Any] = {}
+
+    @router.get("/api/meta")
     def meta() -> dict[str, Any]:
         return {
             "corpus": corpus_meta(data_dir / "facts.db"),
@@ -161,7 +148,7 @@ def create_app(
             "starters": [{"label": label, "question": q} for label, q in STARTERS],
         }
 
-    @app.get("/api/leaderboard")
+    @router.get("/api/leaderboard")
     def leaderboard() -> dict[str, Any]:
         db = data_dir / "facts.db"
         key = db.stat().st_mtime
@@ -174,14 +161,14 @@ def create_app(
                 conn.close()
         return state["board"]
 
-    @app.get("/api/graph")
+    @router.get("/api/graph")
     def graph() -> dict[str, Any]:
         path = data_dir / "citation_graph.gpickle"
         if not path.exists():
             raise HTTPException(status_code=404, detail="No citation graph has been built yet.")
         return layout(path)
 
-    @app.post("/api/ask")
+    @router.post("/api/ask")
     def ask(req: AskRequest, request: Request) -> dict[str, Any]:
         usage.admit(request)
         started = time.perf_counter()
@@ -202,7 +189,7 @@ def create_app(
         payload["event_id"] = usage.log.record(route="papers", kind=payload["kind"], seconds=seconds, spent_usd=spent)
         return payload
 
-    @app.get("/api/paper/{paper_id}")
+    @router.get("/api/paper/{paper_id}")
     def paper(paper_id: str) -> dict[str, Any]:
         conn = sqlite3.connect(str(data_dir / "facts.db"))
         conn.row_factory = sqlite3.Row
@@ -219,22 +206,59 @@ def create_app(
         paper["abstract"] = clean_abstract(paper.get("abstract"))
         return paper
 
-    @app.get("/")
-    def chat() -> FileResponse:
-        return FileResponse(STATIC / "chat.html")
-
-    @app.get("/tour")
+    @router.get("/tour")
     def tour() -> FileResponse:
         return FileResponse(STATIC / "index.html")
 
-    @app.get("/results")
+    @router.get("/results")
     def results_page() -> FileResponse:
         return FileResponse(STATIC / "results.html")
+
+    return router
+
+
+def create_app(
+    pipeline_factory: Callable[[], Any] = default_pipeline, data_dir: Path = DATA, cost_log: Path = COST_LOG,
+    docs_store: SessionStore | None = None, docs_llm_factory: Callable[[], Any] = default_llm,
+    docs_match_floor: float = MATCH_FLOOR, public: bool | None = None,
+    daily_budget_usd: float | None = None, questions_per_hour: int | None = None, uploads_only: bool | None = None,
+) -> FastAPI:
+    # Public mode (set PUBLIC_DEPLOY=1 when hosting) hides account details in error messages.
+    public = os.environ.get("PUBLIC_DEPLOY") == "1" if public is None else public
+    # UPLOADS_ONLY=1 leaves out the example collection: its pages, its data and its questions.
+    uploads_only = os.environ.get("UPLOADS_ONLY") == "1" if uploads_only is None else uploads_only
+    # Limits for a public deploy, overridable with DAILY_BUDGET_USD and QUESTIONS_PER_HOUR.
+    cap = daily_budget_usd if daily_budget_usd is not None else float(os.environ.get("DAILY_BUDGET_USD", "2"))
+    per_hour = questions_per_hour if questions_per_hour is not None else int(os.environ.get("QUESTIONS_PER_HOUR", "30"))
+    usage = Usage(DailyBudget(cost_log, cap), RateLimiter(per_hour, 60 * 60),
+                  QuestionLog(cost_log.parent / "_questions.jsonl"))
+    app = FastAPI(title="Research comprehension", docs_url=None, redoc_url=None)
+    state: dict[str, Any] = {"pipeline": None}
+    lock = threading.Lock()  # the pipeline and its SQLite handles aren't built for concurrent use
+
+    def pipeline() -> Any:
+        if state["pipeline"] is None:
+            state["pipeline"] = usage.guard(pipeline_factory())
+        return state["pipeline"]
+
+    def chat_llm() -> Any:
+        """One model client for both collections: follow-up rewrites and answers about uploads."""
+        if state.get("llm") is None:
+            state["llm"] = usage.guard(docs_llm_factory())
+        return state["llm"]
+
+    page = chat_page(uploads_only)
+
+    @app.get("/")
+    def chat() -> HTMLResponse:
+        return HTMLResponse(page)
 
     @app.get("/upload")
     def upload_page() -> RedirectResponse:
         return RedirectResponse("/", status_code=308)  # uploading now happens in the chat itself
 
+    if not uploads_only:
+        app.include_router(build_example_router(data_dir, cost_log, usage, lock, pipeline, chat_llm, public))
     store = docs_store or SessionStore(default_embed)
     app.include_router(build_docs_router(store, chat_llm, lock, cost_log, usage,
                                          docs_match_floor, public))

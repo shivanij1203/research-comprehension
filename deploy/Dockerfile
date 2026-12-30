@@ -1,4 +1,4 @@
-# Hugging Face Docker Space for the research comprehension demo.
+# Hugging Face Docker Space for Lemma, uploads only.
 FROM python:3.12-slim
 
 RUN useradd -m -u 1000 user
@@ -15,6 +15,7 @@ ENV HOME=/home/user \
     HOST=0.0.0.0 \
     PORT=7860 \
     PUBLIC_DEPLOY=1 \
+    UPLOADS_ONLY=1 \
     DAILY_BUDGET_USD=2 \
     QUESTIONS_PER_HOUR=30 \
     OMP_NUM_THREADS=1 \

@@ -66,8 +66,8 @@ function setMode(mode) {
   const files = mode === "files";
   $("forget").hidden = !files;
   $("side-note").hidden = mode === "example";
-  $("results-link").hidden = mode !== "example";
-  input.placeholder = mode ? "Ask about your documents" : "Add documents, or try the example";
+  $("results-link")?.toggleAttribute("hidden", mode !== "example");
+  input.placeholder = mode ? "Ask about your documents" : "Add documents to start asking";
   $("collection-label").textContent = mode === "example" ? "Example: 100 research papers"
     : files ? "Your documents" : "No documents yet";
   updateSend();
@@ -143,7 +143,7 @@ async function poll(card) {
 function forgetLocally() {
   sessionStorage.removeItem(KEY);
   state.sid = null;
-  $("docs-panel").innerHTML = `<p class="side-empty">Nothing added yet. Add files, or try the example.</p>`;
+  $("docs-panel").innerHTML = `<p class="side-empty">Nothing added yet. Add files to start.</p>`;
 }
 
 async function forget() {
@@ -168,7 +168,7 @@ function grow() {
 async function ask(label, question = label, fresh = false) {
   label = label.trim();
   if (label.length < 3 || state.busy) return;
-  if (!state.mode) { append(noteHTML(`<p>Add a document first, or try the example collection. Then ask away.</p>`)); return; }
+  if (!state.mode) { append(noteHTML(`<p>Add a document first, then ask away.</p>`)); return; }
   state.busy = true;
   input.value = "";
   grow();
@@ -260,7 +260,7 @@ window.addEventListener("drop", (e) => { e.preventDefault(); depth = 0; overlay.
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") setSide(false); });
 
 wireStarts();
-if (new URLSearchParams(location.search).has("example")) {
+if ($("try-example") && new URLSearchParams(location.search).has("example")) {
   startExample();  // links from the results page ask for the example, even if files were added earlier
 } else if (state.sid) {
   setMode("files");
